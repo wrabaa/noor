@@ -1,4 +1,4 @@
-# QIYAM (was NOOR) — handoff for a new chat (4 Dec 2026, live release `2026-12-04.35`)
+# QIYAM (was NOOR) — handoff for a new chat (4 Dec 2026, live release `2026-12-04.35`, RISEN `2026-12-04.2`)
 
 You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain words, real ideas: lead, and flag problems before they happen. Build only after my "go".
 **Start working at once. Do NOT re-read everything.** Read ONLY: repo `CLAUDE.md` (rules + release log), then this file.
@@ -32,11 +32,16 @@ You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain
 - **Card order now:** Ramadan · Prayer · Quran · Dhikr · Asma al-Husna · Fasting · Week · Qibla (I can change it myself by dragging).
 - Colours: fine for now. We MAY change them later, but not yet.
 
-## Waiting on ME (Siza)
-- Test on the iPhone: finger-drag of the cards, the Qibla compass for real, the location question (if it asks EVERY time, tell Claude), Ramadan preview (switch it OFF after).
+## Waiting on ME (Siza) — after the break
+- Test QIYAM on the iPhone: finger-drag of the cards, the Qibla compass for real, the location question (if it asks EVERY time, tell Claude), Ramadan preview (switch it OFF after), no more flicker (Settings version line = latest).
+- Test the RISEN Deen page (crescent tab on me.html): same cards in lime, my RISEN data, back arrow, offline after one visit.
 - Read the 99 names + meanings and the Azkar wording; send only what's wrong.
-- Decide: rename the repo to `qiyam` (Backup first → rename on GitHub → add the icon again → Restore). Link becomes wrabaa.github.io/qiyam.
-- Maybe: lattice on the Prayer and Week cards too.
+- Decide: rename the repo `noor` → `qiyam` (Backup first → rename on GitHub → add the icon again → Restore). ⚠️ RISEN's Deen page loads `/noor/`: if the repo is renamed, RISEN's loader + sw.js must change to `/qiyam/` in the SAME step.
+- Maybe: lattice on the Prayer and Week cards (QIYAM).
+
+## Not done yet (open)
+- Raspberry Pi sync server (RISEN ↔ QIYAM ↔ other phones) — plan first.
+- Adhan / prayer alerts: impossible in a web app on iPhone without a server (the Pi could do it later, or a native app).
 
 ## The plan: upgrade list — ALL DONE (4 Dec)
 1. ~~Prayer tracker~~ DONE (`.11`): tap a prayer's time to tick it; 5/5 today, week dots, streak.
