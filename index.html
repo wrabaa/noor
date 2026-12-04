@@ -44,12 +44,15 @@
   .greet h1 .yr{color:#8A4512}
   .tile.ramadan .rline{font-size:12.5px}
   /* pictures on black cards: their black melts into the card (lighten), so no cut-out is needed; lattice = ::before, lantern = ::after */
-  .tile.ramadan::after,.tile.dhikr::after,.tile.qibla::after{content:"";position:absolute;top:0;right:0;pointer-events:none;mix-blend-mode:lighten;border-top-right-radius:inherit;z-index:0}
+  .tile.ramadan::after,.tile.dhikr::after,.tile.qibla::after,.tile.quran::after{content:"";position:absolute;top:0;right:0;pointer-events:none;mix-blend-mode:lighten;border-top-right-radius:inherit;z-index:0}
   .tile.ramadan::after{width:60px;height:112px;right:22px;background:url(assets/ui/lantern.jpg) center top/auto 112px no-repeat;border-radius:0}
+  .tile.quran::after{width:96px;height:96px;background:url(assets/ui/lattice.jpg) right top/96px 96px no-repeat}
+  .tile.quran .qsura{padding-right:40px}
+  html.ar .tile.quran .qsura{padding-right:0}
   .tile.qibla::after{width:104px;height:104px;background:url(assets/ui/lattice.jpg) right top/104px 104px no-repeat}
   .tile.dhikr::after{width:96px;height:96px;background:url(assets/ui/lattice.jpg) right top/96px 96px no-repeat;opacity:.9}
   .tile.ramadan .rtx{padding-right:56px}
-  html.ar .tile.dhikr::after,html.ar .tile.qibla::after{right:auto;left:0;transform:scaleX(-1)}
+  html.ar .tile.dhikr::after,html.ar .tile.qibla::after,html.ar .tile.quran::after{right:auto;left:0;transform:scaleX(-1)}
   html.ar .tile.ramadan::after{right:auto;left:22px}
   html.ar .tile.ramadan .rtx{padding-right:0;padding-left:56px}
   .tile.min::after{display:none}
