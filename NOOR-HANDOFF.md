@@ -1,4 +1,4 @@
-# QIYAM (was NOOR) — handoff for a new chat (4 Dec 2026, live release `2026-12-04.19`)
+# QIYAM (was NOOR) — handoff for a new chat (4 Dec 2026, live release `2026-12-04.21`)
 
 You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain words, real ideas: lead, and flag problems before they happen. Build only after my "go".
 **Start working at once. Do NOT re-read everything.** Read ONLY: repo `CLAUDE.md` (rules + release log), then this file.
@@ -38,7 +38,7 @@ You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain
 2. ~~Qibla compass~~ DONE (`.12`): 162° from Baabda, turns with the phone, glows when facing Makkah.
 3. ~~Ramadan mode~~ DONE (`.18`): Iftar / Imsak countdown, Fasted + Taraweeh ticks, 30-day strip, last 10 nights, Quran goal 20 pages a day. Settings → Preview Ramadan mode to see it now.
 4. ~~Sunnah fasting card~~ DONE (`.19`): today / tomorrow, next 3 Sunnah fasts, ✓ Fasted today, month count, Six of Shawwal.
-5. **Asma al-Husna**: 99 names with meanings, one a day on Home.
+5. ~~Asma al-Husna~~ DONE (`.21`): one name a day under Dhikr, ‹ › to browse, ALL 99 list. Source: Sunan al-Tirmidhi 3507.
 6. **Week summary**: prayers, azkar, Quran pages.
 7. ~~Arabic~~ DONE (.6) as a switch in Settings. From now on every new feature ships in both languages.
 - Maybe: a new look beyond colours.

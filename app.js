@@ -80,6 +80,7 @@
     }},
     {title:'Quran', cls:'quran', html(){ return Quran.tileHtml(); }},
     {title:'Dhikr', cls:'dhikr', html(){ return Dhikr.tileHtml(); }},
+    {title:'Asma al-Husna', cls:'asma', html(){ return Asma.tileHtml(); }},
     {title:'Fasting', cls:'fasting', html(){ return Fasting.tileHtml(); }},
     {title:'Qibla', cls:'qibla', html(){ return Qibla.tileHtml(); }},
   ];
@@ -95,6 +96,7 @@
       if(t.title==='Prayer'){ const now=new Date(), nx=Prayer.next(now,prayerPlace(),prayerOffs()); return {red:true,html:'<small>to go</small> '+Prayer.left(nx.inMin)}; }
       if(t.title==='Ramadan'){ const r=Ramadan.peek(); return r?{html:`${r.n}<small>${r.w}</small>`,center:true,red:r.red}:null; }
       if(t.title==='Qibla') return {html:e(Qibla.peek())};
+      if(t.title==='Asma al-Husna') return {html:'<span dir="rtl" lang="ar">'+e(Asma.peek())+'</span>'};
       if(t.title==='Fasting'){ const p=Fasting.peek(); return p?{html:e(p)}:null; }
       if(t.title==='Dhikr') return {html:e(Dhikr.peek())};
       if(t.title==='Quran') return {html:e(Quran.peek())};
@@ -149,6 +151,7 @@
     const mt=e.target.closest('.tile.min'); if(mt){ toggleTile(mt.dataset.tile); return; }
     const dk=e.target.closest('[data-dhikr]'); if(dk){ Dhikr.click(dk); return; }
     const qn=e.target.closest('[data-quran]'); if(qn){ Quran.click(qn); return; }
+    const as=e.target.closest('[data-asma]'); if(as){ Asma.click(as); return; }
     if(e.target.closest('[data-fast]')){ Fasting.click(); return; }
     const rm=e.target.closest('[data-rmd]'); if(rm){ Ramadan.click(rm); return; }
     const qb=e.target.closest('[data-qibla]'); if(qb){ Qibla.click(qb); return; }
@@ -181,8 +184,11 @@
   };
 
   // ---- Start ----
+  // .21: wait until every card file (scripts after app.js) has run, or the Home could draw before ramadan.js exists
+  const allLoaded=new Promise(r=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',r,{once:true}):r());
   (async()=>{
     try{ S.settings=await RisenDB.getSettings(); }catch(e){ toast('Storage is not available: '+e.message); }
+    await allLoaded;
     I18N.sync(S.settings.lang);
     drawHome();
     setInterval(tickHome,30000);

@@ -33,7 +33,8 @@ const AR = {
   // Prayer sheet
   'Prayer times': 'مواقيت الصلاة', 'Tap − / + to move a time by one minute (hold to go faster). Everything saves by itself.':
     'اضغط − / + لتحريك الوقت دقيقة (اضغط مطوّلاً للإسراع). كل شيء يُحفظ تلقائياً.',
-  'Islamic date': 'التاريخ الهجري', 'move it if your month starts a day off': 'حرّكه إن بدأ الشهر عندك بفارق يوم', 'Place': 'المكان', 'Fasting': 'الصيام', 'Tomorrow': 'غداً', 'Coming up': 'القادم', 'No Sunnah fast': 'لا صيام سنّة', 'FASTED TODAY': 'صُمت اليوم',
+  'Islamic date': 'التاريخ الهجري', 'move it if your month starts a day off': 'حرّكه إن بدأ الشهر عندك بفارق يوم', 'Place': 'المكان', 'Asma al-Husna': 'أسماء الله الحسنى', 'ALL 99': 'الأسماء الـ٩٩', 'Previous name': 'الاسم السابق', 'Next name': 'الاسم التالي',
+  'Source: Sunan al-Tirmidhi 3507': 'المصدر: سنن الترمذي ٣٥٠٧', 'Fasting': 'الصيام', 'Tomorrow': 'غداً', 'Coming up': 'القادم', 'No Sunnah fast': 'لا صيام سنّة', 'FASTED TODAY': 'صُمت اليوم',
   'This month': 'هذا الشهر', 'Monday': 'الاثنين', 'Thursday': 'الخميس', 'White Days': 'الأيام البيض', 'Day of Arafah': 'يوم عرفة',
   'First days of Dhul-Hijjah': 'أوائل ذي الحجة', "Tasu'a": 'تاسوعاء', 'Ashura': 'عاشوراء', 'Six of Shawwal': 'ست من شوال',
   'Ramadan (obligatory)': 'رمضان (فرض)', 'Eid al-Fitr: no fasting': 'عيد الفطر: لا صيام', 'Eid al-Adha: no fasting': 'عيد الأضحى: لا صيام',
@@ -90,7 +91,7 @@ const PAT = [
   [/^Juz (\d+) · (.+)$/, (_, n, s) => 'الجزء ' + n + ' · ' + s],
   [/^(.+) · Juz (\d+)( · Page (\d+))?$/, (_, s, j, _p, p) => s + ' · الجزء ' + j + (p ? ' · صفحة ' + p : '')],
   [/^(\d+)\/(\d+) · Azkar (\d+)\/(\d+)$/, (_, a, b, c, d) => a + '/' + b + ' · الأذكار ' + c + '/' + d],
-  [/^(Show|Minimize) (\w+)$/, (_, a, t) => (a === 'Show' ? 'أظهر ' : 'صغّر ') + (AR[t] || t)],
+  [/^(Show|Minimize) (.+)$/, (_, a, t) => (a === 'Show' ? 'أظهر ' : 'صغّر ') + (AR[t] || t)],
   [/^Your location · (.+)$/, (_, c) => 'موقعي · \u2066' + c + '\u2069'], [/^Baabda, Lebanon · (.+)$/, (_, c) => 'بعبدا، لبنان · \u2066' + c + '\u2069'],
   [/^([+−-]?\d+) (min|days?)$/, (_, n, u) => n + ' ' + (u === 'min' ? 'د' : 'يوم')],
   [/^(\w+) one minute (earlier|later)$/, (_, p, w) => (AR[p] || p) + ' دقيقة ' + (w === 'earlier' ? 'قبل' : 'بعد')],
@@ -101,6 +102,7 @@ const PAT = [
   [/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d+) (\w+)$/, (_, w, d, m) => AR_WEEKDAY[w] + ' ' + d + ' ' + (AR_MONTH[m] || m)],
   [/^(Today|Tomorrow): (.+)$/, (_, a, b) => (a === 'Today' ? 'اليوم: ' : 'غداً: ') + b.split(' · ').map(x => AR[x] || x).join(' · ')],
   [/^(.+ · .+)$/, (_, s) => s.split(' · ').every(x => AR[x]) ? s.split(' · ').map(x => AR[x]).join(' · ') : s],
+  [/^Today · (\d+) \/ 99$/, (_, n) => 'اليوم · ' + n + ' / 99'],
   [/^of (\d+)$/, (_, n) => 'من ' + n],
   [/^(\d+) (days?) to Eid$/, (_, n, u) => n + ' ' + AR[u] + ' على العيد'],
   [/^Could not save: (.*)$/, (_, e) => 'تعذّر الحفظ: ' + e], [/^Storage is not available: (.*)$/, (_, e) => 'التخزين غير متاح: ' + e]

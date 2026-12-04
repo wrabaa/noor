@@ -1,7 +1,7 @@
 // NOOR offline copy. RELEASE: change VERSION every time you push a change (YYYY-MM-DD.N). A new version = a fresh copy on the phone.
-const VERSION = '2026-12-04.20';
+const VERSION = '2026-12-04.21';
 const CACHE = 'noor-' + VERSION;
-const FILES = ['./', 'index.html', 'manifest.json', 'styles.css', 'db.js', 'i18n.js', 'shared.js', 'prayer.js', 'app.js', 'dhikr.js', 'quran.js', 'ramadan.js', 'qibla.js', 'fasting.js',
+const FILES = ['./', 'index.html', 'manifest.json', 'styles.css', 'db.js', 'i18n.js', 'shared.js', 'prayer.js', 'app.js', 'dhikr.js', 'quran.js', 'ramadan.js', 'qibla.js', 'fasting.js', 'asma.js',
   'assets/fonts/oswald.woff2', 'assets/fonts/inter.woff2', 'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png',
   'assets/ui/header.jpg', 'assets/ui/lantern.jpg', 'assets/ui/lattice.jpg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
