@@ -1,0 +1,135 @@
+// NOOR .6 — English / Arabic. The language is a setting (`lang`: 'en' | 'ar'), kept in the database (so Backup carries it) AND in localStorage
+// (`noor.lang`), so Arabic is on from the very first paint. Switching language reloads the app once.
+// How it works: the card files stay in English (they are RISEN's files). In Arabic, every English text on the screen is swapped for its Arabic one:
+// exact phrases from AR, then the patterns in PAT (texts with numbers). A watcher (MutationObserver) translates anything the app draws later.
+// TO ADD A TEXT: put its exact English (as it shows, before CSS upper-casing) in AR. A text with numbers goes in PAT.
+const AR = {
+  // Home + cards
+  'Noor': 'نور', 'NOOR': 'نور', 'Ramadan': 'رمضان', 'Prayer': 'الصلاة', 'Dhikr': 'الذكر', 'Quran': 'القرآن', 'Azkar': 'الأذكار', 'Tasbih': 'التسبيح',
+  'Days to Ramadan': 'يوماً على رمضان', 'DAYS': 'يوماً', 'DAY': 'يوم', 'LEFT': 'متبقّية', 'to go': 'يتبقّى', 'TO GO': 'يتبقّى',
+  'Fajr': 'الفجر', 'Sunrise': 'الشروق', 'Dhuhr': 'الظهر', 'Asr': 'العصر', 'Maghrib': 'المغرب', 'Isha': 'العشاء',
+  'Morning': 'الصباح', 'Evening': 'المساء', 'Open ›': '‹ افتح', 'Free count': 'عدّ حر', '✓ DONE': '✓ تمّ',
+  'Page': 'صفحة', 'Juz': 'الجزء', 'of': 'من', 'Today': 'اليوم', 'page': 'صفحة', 'pages': 'صفحات', 'juz': 'جزء', 'day': 'يوم', 'days': 'أيام',
+  'Finish in': 'الختمة خلال', 'Khatma': 'الختمة', '+1 PAGE': '+١ صفحة', '+1 JUZ': '+١ جزء', '+5 pages': '+٥ صفحات',
+  'This phone cannot show the Islamic calendar.': 'هذا الهاتف لا يعرض التقويم الهجري.',
+  // Azkar page
+  'MORNING': 'الصباح', 'EVENING': 'المساء', 'BBT': 'قبل النوم', 'CUSTOM': 'أذكاري',
+  'Tap a card each time you say it: it counts down and turns bronze when done. Source: Hisn al-Muslim (Saeed al-Qahtani).':
+    'اضغط البطاقة كلّما قلت الذكر: يتناقص العدد وتتلوّن البطاقة عند الانتهاء. المصدر: حصن المسلم (سعيد القحطاني).',
+  'Your own azkar. Tap a card each time you say it; they start full again every day. The pencil edits one, the bin deletes one.':
+    'أذكارك الخاصة. اضغط البطاقة كلّما قلت الذكر، وتعود كاملة كل يوم. القلم للتعديل، والسلّة للحذف.',
+  'Once': 'مرة واحدة', 'Once a day, morning': 'مرة في اليوم، صباحاً', 'Ayat al-Kursi': 'آية الكرسي', 'Al-Ikhlas': 'الإخلاص', 'Al-Falaq': 'الفلق',
+  'An-Nas': 'الناس', 'Sayyid al-Istighfar': 'سيّد الاستغفار', 'Al-Baqarah 285–286': 'البقرة ٢٨٥–٢٨٦',
+  'Start morning again': 'ابدأ أذكار الصباح من جديد', 'Start evening again': 'ابدأ أذكار المساء من جديد', 'Start before bed again': 'ابدأ أذكار النوم من جديد',
+  'Start custom again': 'ابدأ أذكاري من جديد', 'Start again?': 'البدء من جديد؟', 'START AGAIN': 'ابدأ من جديد',
+  'Every card of the morning goes back to its full count.': 'كل بطاقات الصباح تعود إلى عددها الكامل.',
+  'Every card of the evening goes back to its full count.': 'كل بطاقات المساء تعود إلى عددها الكامل.',
+  'Every card of the before bed goes back to its full count.': 'كل بطاقات أذكار النوم تعود إلى عددها الكامل.',
+  'Every card of the custom goes back to its full count.': 'كل بطاقات أذكاري تعود إلى عددها الكامل.',
+  '+ ADD DHIKR': '+ أضف ذكراً', '+ ADD': '+ أضف', 'SAVE': 'حفظ', 'DELETE': 'حذف', 'Cancel': 'إلغاء', 'OK': 'حسناً', 'DONE': 'تمّ',
+  'Delete this dhikr?': 'حذف هذا الذكر؟', 'It leaves your custom azkar.': 'سيُحذف من أذكارك.', 'Write the dhikr first': 'اكتب الذكر أولاً',
+  'Tap one to count it on Home. The number on the right is its target. Swipe right to close.': 'اختر ذكراً لتعدّه في الصفحة الرئيسية. الرقم بجانبه هو الهدف. اسحب لليمين للإغلاق.',
+  'Hold to reset': 'اضغط مطوّلاً للتصفير',
+  // Prayer sheet
+  'Prayer times': 'مواقيت الصلاة', 'Tap − / + to move a time by one minute (hold to go faster). Everything saves by itself.':
+    'اضغط − / + لتحريك الوقت دقيقة (اضغط مطوّلاً للإسراع). كل شيء يُحفظ تلقائياً.',
+  'Islamic date': 'التاريخ الهجري', 'move it if your month starts a day off': 'حرّكه إن بدأ الشهر عندك بفارق يوم', 'Place': 'المكان', 'tomorrow': 'غداً',
+  'USE MY LOCATION': 'استخدم موقعي', 'BAABDA': 'بعبدا', 'Your location': 'موقعي', 'Baabda, Lebanon': 'بعبدا، لبنان', '✓ Saved': '✓ حُفظ',
+  'This phone cannot give a location': 'هذا الهاتف لا يعطي الموقع', 'Could not get the location (needs internet and permission)': 'تعذّر تحديد الموقع (يحتاج إنترنت وإذناً)',
+  // Quran sheet
+  'BY PAGE': 'بالصفحة', 'BY JUZ': 'بالجزء', 'Page (1–604, Madinah Mushaf)': 'الصفحة (١–٦٠٤، مصحف المدينة)', 'Juz (1–30)': 'الجزء (١–٣٠)',
+  'Daily goal (pages, empty = none)': 'الورد اليومي (صفحات، فارغ = بلا ورد)', 'Daily goal (juz, empty = none)': 'الورد اليومي (أجزاء، فارغ = بلا ورد)',
+  'Khatma complete': 'تمّت الختمة', 'You reached the end of the Quran. Start a new khatma from the beginning?': 'وصلت إلى آخر القرآن. أتبدأ ختمة جديدة من البداية؟',
+  // Settings / backup
+  'Settings': 'الإعدادات', 'Language': 'اللغة', 'Backup': 'النسخ الاحتياطي',
+  'NOOR keeps everything on this phone only. Save a backup file now and then (to Files / iCloud), and use it to restore on a new phone.':
+    'يحفظ نور كل شيء على هذا الهاتف فقط. احفظ نسخة احتياطية من وقت لآخر (في الملفات / iCloud)، واستعملها للاسترجاع على هاتف جديد.',
+  'SAVE BACKUP FILE': 'حفظ نسخة احتياطية', 'RESTORE FROM FILE': 'استرجاع من ملف', 'Restore this backup?': 'استرجاع هذه النسخة؟',
+  'Everything in NOOR on this phone is replaced by the file.': 'كل ما في نور على هذا الهاتف سيُستبدل بمحتوى الملف.', 'RESTORE': 'استرجاع',
+  'Restored': 'تمّ الاسترجاع', 'This is not a NOOR backup file': 'هذا ليس ملف نسخة احتياطية لنور',
+  // buttons read by VoiceOver
+  'Back': 'رجوع', 'Back one': 'خطوة للخلف', 'Change place': 'غيّر الموضع', 'Read one more': 'قرأت المزيد', 'Count one': 'عُدّ واحدة', 'Delete': 'حذف',
+  'Hold to reset the counter': 'اضغط مطوّلاً لتصفير العدّاد', 'New dhikr': 'ذكر جديد', 'One day earlier': 'يوم قبل', 'One day later': 'يوم بعد',
+  'Open morning azkar': 'افتح أذكار الصباح', 'Open evening azkar': 'افتح أذكار المساء', 'Prayer times settings': 'إعدادات المواقيت', 'Take one back': 'أنقص واحدة',
+  'Tasabih list': 'قائمة التسابيح', 'Write your dhikr': 'اكتب ذكرك', 'How many times (e.g. 3)': 'كم مرة (مثلاً ٣)', 'Target (e.g. 100)': 'الهدف (مثلاً ١٠٠)', 'e.g. 5': 'مثلاً ٥'
+};
+const AR_MONTH = { January: 'كانون الثاني', February: 'شباط', March: 'آذار', April: 'نيسان', May: 'أيار', June: 'حزيران', July: 'تموز', August: 'آب',
+  September: 'أيلول', October: 'تشرين الأول', November: 'تشرين الثاني', December: 'كانون الأول',
+  Jan: 'كانون الثاني', Feb: 'شباط', Mar: 'آذار', Apr: 'نيسان', Jun: 'حزيران', Jul: 'تموز', Aug: 'آب', Sep: 'أيلول', Sept: 'أيلول', Oct: 'تشرين الأول', Nov: 'تشرين الثاني', Dec: 'كانون الأول' };
+const AR_WEEKDAY = { Monday: 'الاثنين', Tuesday: 'الثلاثاء', Wednesday: 'الأربعاء', Thursday: 'الخميس', Friday: 'الجمعة', Saturday: 'السبت', Sunday: 'الأحد',
+  Mon: 'الاثنين', Tue: 'الثلاثاء', Wed: 'الأربعاء', Thu: 'الخميس', Fri: 'الجمعة', Sat: 'السبت', Sun: 'الأحد' };
+const AR_HIJRI = [['Muharram', 'محرّم'], ['Safar', 'صفر'], ['Rabiʻ I', 'ربيع الأول'], ['Rabiʻ II', 'ربيع الآخر'], ['Rabi I', 'ربيع الأول'], ['Rabi II', 'ربيع الآخر'],
+  ['Jumada I', 'جمادى الأولى'], ['Jumada II', 'جمادى الآخرة'], ['Rajab', 'رجب'], ['Shaʻban', 'شعبان'], ['Shaban', 'شعبان'], ['Ramadan', 'رمضان'],
+  ['Shawwal', 'شوّال'], ['Dhuʻl-Qiʻdah', 'ذو القعدة'], ['Dhuʻl-Hijjah', 'ذو الحجة'], ['Dhu al-Qidah', 'ذو القعدة'], ['Dhu al-Hijjah', 'ذو الحجة']];
+const arDate = s => s.replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\b/g, m => AR_MONTH[m])
+  .replace(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b,?/g, m => AR_WEEKDAY[m.replace(',', '')] + '،');
+const PAT = [
+  [/^(\d+) times$/, (_, n) => n === '2' ? 'مرتان' : n + ' مرات'],
+  [/^(\d+)\s+(.+?)\s+(\d+) AH$/, (_, d, m, y) => { const h = AR_HIJRI.find(x => x[0] === m); return d + ' ' + (h ? h[1] : m) + ' ' + y + ' هـ'; }],
+  [/^Expected (.+)$/, (_, d) => 'المتوقّع ' + arDate(d)],
+  [/^Eid al-Fitr expected (.+)$/, (_, d) => 'عيد الفطر المتوقّع ' + arDate(d)],
+  [/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) (\d+) (\w+)$/, (_, w, d, m) => AR_WEEKDAY[w] + ' ' + d + ' ' + (AR_MONTH[m] || m)],
+  [/^of (\d+) · Juz (\d+)$/, (_, a, b) => 'من ' + a + ' · الجزء ' + b],
+  [/^of (\d+) · Page (\d+)$/, (_, a, b) => 'من ' + a + ' · صفحة ' + b],
+  [/^Today (\d+) (pages?|juz)( ✓)?$/, (_, n, u, ok) => 'اليوم ' + n + ' ' + AR[u] + (ok || '')],
+  [/^Today (\d+) \/ (\d+) (pages?|juz)( ✓)?$/, (_, n, g, u, ok) => 'اليوم ' + n + ' / ' + g + ' ' + AR[u] + (ok || '')],
+  [/^Finish in (\d+) (days?)(?: · Khatma (\d+))?$/, (_, n, u, k) => 'الختمة خلال ' + n + ' ' + AR[u] + (k ? ' · الختمة ' + k : '')],
+  [/^Khatma (\d+)$/, (_, k) => 'الختمة ' + k],
+  [/^p\.(\d+) · (.+)$/, (_, n, s) => 'ص' + n + ' · ' + s],
+  [/^Juz (\d+) · (.+)$/, (_, n, s) => 'الجزء ' + n + ' · ' + s],
+  [/^(.+) · Juz (\d+)( · Page (\d+))?$/, (_, s, j, _p, p) => s + ' · الجزء ' + j + (p ? ' · صفحة ' + p : '')],
+  [/^(\d+)\/(\d+) · Azkar (\d+)\/(\d+)$/, (_, a, b, c, d) => a + '/' + b + ' · الأذكار ' + c + '/' + d],
+  [/^(Show|Minimize) (\w+)$/, (_, a, t) => (a === 'Show' ? 'أظهر ' : 'صغّر ') + (AR[t] || t)],
+  [/^Your location · (.+)$/, (_, c) => 'موقعي · \u2066' + c + '\u2069'], [/^Baabda, Lebanon · (.+)$/, (_, c) => 'بعبدا، لبنان · \u2066' + c + '\u2069'],
+  [/^([+−-]?\d+) (min|days?)$/, (_, n, u) => n + ' ' + (u === 'min' ? 'د' : 'يوم')],
+  [/^(\w+) one minute (earlier|later)$/, (_, p, w) => (AR[p] || p) + ' دقيقة ' + (w === 'earlier' ? 'قبل' : 'بعد')],
+  [/^Could not save: (.*)$/, (_, e) => 'تعذّر الحفظ: ' + e], [/^Storage is not available: (.*)$/, (_, e) => 'التخزين غير متاح: ' + e]
+];
+const I18N = (() => {
+  let lang = 'en';
+  try { lang = localStorage.getItem('noor.lang') === 'ar' ? 'ar' : 'en'; } catch (_) {}
+  function tr(s) {
+    if (lang !== 'ar' || !s) return s;
+    const lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], t = s.trim();
+    if (!t || !/[A-Za-z]/.test(t)) return s;
+    if (Object.prototype.hasOwnProperty.call(AR, t)) return lead + AR[t] + trail;
+    for (const [re, fn] of PAT) { const m = t.match(re); if (m) return lead + fn(...m) + trail; }
+    return s;
+  }
+  const ATTRS = ['aria-label', 'placeholder', 'title'];
+  function node(n) {
+    if (n.nodeType === 3) { const v = tr(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; return; }
+    if (n.nodeType !== 1 || n.closest('script,style')) return;
+    for (const a of ATTRS) { const v = n.getAttribute(a); if (v) { const t = tr(v); if (t !== v) n.setAttribute(a, t); } }
+    const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT); let x;
+    while ((x = w.nextNode())) {
+      if (x.nodeType === 3) { const v = tr(x.nodeValue); if (v !== x.nodeValue) x.nodeValue = v; }
+      else for (const a of ATTRS) { const v = x.getAttribute(a); if (v) { const t = tr(v); if (t !== v) x.setAttribute(a, t); } }
+    }
+  }
+  function start() {
+    const h = document.documentElement;
+    h.lang = lang; h.dir = lang === 'ar' ? 'rtl' : 'ltr'; h.classList.toggle('ar', lang === 'ar');
+    document.title = lang === 'ar' ? 'نور' : 'NOOR';
+    if (lang !== 'ar') return;
+    node(document.body);
+    new MutationObserver(ms => { for (const m of ms) {
+      if (m.type === 'characterData') node(m.target);
+      else if (m.type === 'attributes') node(m.target);
+      else m.addedNodes.forEach(node);
+    } }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  }
+  async function setLang(l) {                                  // from Settings: save, then reload once
+    l = l === 'ar' ? 'ar' : 'en'; if (l === lang) return;
+    try { localStorage.setItem('noor.lang', l); } catch (_) {}
+    try { await RisenDB.setSetting('lang', l); } catch (_) {}
+    location.reload();
+  }
+  function sync(saved) {                                       // after a Restore or on a phone where localStorage was cleared: the database wins
+    const l = saved === 'ar' ? 'ar' : saved === 'en' ? 'en' : null;
+    if (l && l !== lang) { try { localStorage.setItem('noor.lang', l); } catch (_) {} location.reload(); }
+  }
+  return { get lang() { return lang; }, tr, start, setLang, sync };
+})();
+const L = s => I18N.tr(s);
+I18N.start();

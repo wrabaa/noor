@@ -1,4 +1,4 @@
-# NOOR — handoff for a new chat (4 Dec 2026, live release `2026-12-04.4`)
+# NOOR — handoff for a new chat (4 Dec 2026, live release `2026-12-04.6`)
 
 You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain words, real ideas: lead, and flag problems before they happen. Build only after my "go".
 **Start working at once. Do NOT re-read everything.** Read ONLY: repo `CLAUDE.md` (rules + release log), then this file.
@@ -21,6 +21,8 @@ You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain
 - `.2` Palette "Ramadan 2026 — Modern Luxury" (Obsidian, Deep Olive, Warm Taupe, Oat Beige, Soft Sand, Porcelain, Muted Bronze; Sage not used yet).
 - `.3` My own icon (embossed mosque, crescent, Quran, lantern, misbaha).
 - `.4` Brighter text + eye candy: gold-bronze accent `#C9A86E`, gold gradient headline, gold glow on rings, olive light in the cards.
+- `.5` Quran BY PAGE or BY JUZ (✏️ on the Quran card).
+- `.6` Language switch ENGLISH / العربية (gear → Settings). Arabic = right-to-left, Lebanese month names. Any new text needs its Arabic in `i18n.js`.
 - Colours: fine for now. We MAY change them later, but not yet.
 
 ## Waiting on ME (Siza)
@@ -34,7 +36,7 @@ You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain
 4. **Sunnah fasting card**: Mon / Thu, White Days (13–15), Arafah, Ashura.
 5. **Asma al-Husna**: 99 names with meanings, one a day on Home.
 6. **Week summary**: prayers, azkar, Quran pages.
-7. **ARABIC version**: keep the English one AND make an Arabic one. Same code, a second link (e.g. `ar.html`), every word in a two-language table, right-to-left layout, Arabic fonts. Do it AFTER the features, so nothing is translated twice.
+7. ~~Arabic~~ DONE (.6) as a switch in Settings. From now on every new feature ships in both languages.
 - Maybe: a new look beyond colours.
 
 ## Limits to remember

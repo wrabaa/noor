@@ -108,7 +108,9 @@
   };
 
   // ---- Backup (the gear at the top right): every NOOR setting to one JSON file, and back ----
-  const openBackup=()=>{ $('backupSheet').hidden=false; };
+  const paintLang=()=>document.querySelectorAll('#langSeg button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lang===I18N.lang)));
+  $('langSeg').onclick=e=>{ const b=e.target.closest('[data-lang]'); if(b) I18N.setLang(b.dataset.lang); };
+  const openBackup=()=>{ paintLang(); $('backupSheet').hidden=false; };
   const closeBackup=()=>{ $('backupSheet').hidden=true; };
   $('gearBtn').onclick=openBackup; $('bkDone').onclick=closeBackup;
   $('backupSheet').addEventListener('click',e=>{ if(e.target===$('backupSheet')) closeBackup(); });
@@ -124,12 +126,13 @@
     let d; try{ d=JSON.parse(await f.text()); }catch(_){ return toast('This is not a NOOR backup file'); }
     if(!d||d.app!=='noor'||!d.settings||typeof d.settings!=='object') return toast('This is not a NOOR backup file');
     if(!(await ask({title:'Restore this backup?',text:'Everything in NOOR on this phone is replaced by the file.',ok:'RESTORE',danger:true}))) return;
-    await RisenDB.replaceAll(d.settings); S.settings=await RisenDB.getSettings(); closeBackup(); renderHome(); toast('Restored');
+    await RisenDB.replaceAll(d.settings); S.settings=await RisenDB.getSettings(); closeBackup(); renderHome(); toast('Restored'); I18N.sync(S.settings.lang);
   };
 
   // ---- Start ----
   (async()=>{
     try{ S.settings=await RisenDB.getSettings(); }catch(e){ toast('Storage is not available: '+e.message); }
+    I18N.sync(S.settings.lang);
     drawHome();
     setInterval(tickHome,30000);
     document.addEventListener('visibilitychange',()=>{ if(!document.hidden) tickHome(); });

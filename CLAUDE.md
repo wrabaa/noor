@@ -23,6 +23,7 @@ Once NOOR's look starts to change, these files will drift from RISEN: note here 
 - `2026-12-04.3` Siza's own icon (embossed mosque, crescent, Quran, lantern, misbaha): cropped to the tile and stretched ~4 % to square so the iPhone's rounding hides its own corners.
 - `2026-12-04.4` Brighter + eye candy: muted text #CDBFA9, accent lifted to gold-bronze #C9A86E, gold gradient Hijri headline, olive light in each card's top-left, gold glow on rings and big numbers, bronze card numbers (CSS in index.html <style> + styles.css colours).
 - `2026-12-04.5` Quran BY PAGE or BY JUZ (sheet switch). Setting `quranMode`; place always stored as a page (Juz mode = first page of the juz, from QPAGE_JUZ), goals `quranGoal` (pages) / `quranGoalJuz`; +1 JUZ / − one juz; hold +5 only in page mode. quran.js now CHANGED from RISEN.
+- `2026-12-04.6` ENGLISH / العربية switch (gear → Settings → Language; the gear sheet is now Settings: Language + Backup). `i18n.js`: setting `lang` in DB + localStorage `noor.lang`, switching reloads once; Arabic = dir rtl + every English text swapped from the `AR` table / `PAT` patterns by a MutationObserver, so card files stay English. Lebanese month names (كانون الثاني…), Western digits, no letter-spacing in Arabic. NEW TEXT IN ANY FILE = add its Arabic to `AR` (or `PAT` if it has numbers).
 
 ## Ideas (wait for Siza's go)
 - Maybe a new look beyond colours. Sage #899486 not used yet.
@@ -33,5 +34,5 @@ Once NOOR's look starts to change, these files will drift from RISEN: note here 
   4. Sunnah fasting card: Mon/Thu, White Days 13–15, Arafah, Ashura.
   5. Asma al-Husna: 99 names with meanings, one a day on Home.
   6. Week summary: prayers, azkar, Quran pages.
-  7. ARABIC version (Siza, 4 Dec): keep this English one AND make an Arabic one. Plan: same code, a second link (e.g. ar.html, like RISEN's me.html), all words in a two-language table, right-to-left layout, Arabic-friendly fonts. Build the features first, then translate once, so nothing is done twice.
+  7. ARABIC: DONE in .6 as a Language switch in Settings (Siza chose a switch now, not a second link). Every new feature must add its Arabic to i18n.js.
 - Limits to remember: no adhan / prayer-time alerts without a server; no tasbih vibration in iPhone Safari.
