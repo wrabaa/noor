@@ -1,6 +1,7 @@
 # NOOR — rules for Claude
 
 Siza's Islamic companion PWA, a spin-off of RISEN (repo wrabaa/risen). Plain HTML/CSS/JS, no build step, offline, IndexedDB ('noor', store 'settings').
+New chat? Read `NOOR-HANDOFF.md` (plan, status, what is next).
 Siza is not a developer: short plain answers, flag problems before building, build only after his "go".
 
 ## Origin (4 Dec 2026)

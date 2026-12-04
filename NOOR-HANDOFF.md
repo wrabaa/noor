@@ -1,0 +1,45 @@
+# NOOR — handoff for a new chat (4 Dec 2026, live release `2026-12-04.4`)
+
+You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain words, real ideas: lead, and flag problems before they happen. Build only after my "go".
+**Start working at once. Do NOT re-read everything.** Read ONLY: repo `CLAUDE.md` (rules + release log), then this file.
+
+## What NOOR is
+- My Islamic companion app, a spin-off of RISEN's Islamic cards (Ramadan, Prayer, Dhikr, Quran). It is a SEPARATE project, so RISEN (`me.html`) stays as it is: simple and to the point.
+- NOOR is where we expand and fine-tune. If we like where it goes, we may copy pieces back into RISEN later.
+- Link: https://wrabaa.github.io/noor/ · Repo: `wrabaa/noor` (public, branch `main`, GitHub Pages from `main` / root).
+- Plain HTML/CSS/JS, offline, no account, all data on the phone (IndexedDB `noor`). Backup = gear → save / restore a JSON file.
+- NOOR keeps its own data: tasbih, Quran page and custom azkar are NOT shared with RISEN.
+
+## How to work on it (for Claude)
+- Clone: `git clone --depth 1 https://github.com/wrabaa/noor /home/claude/noor`. Attach with `add_repo` wrabaa/noor, access push (the Claude GitHub app has noor, risen, watchtower).
+- Test: `python3 -m http.server 8766` in the repo, Playwright headless Chrome at 390 and 375 wide, `service_workers='block'`.
+- Every release: bump `VERSION` in `sw.js`, log line in `CLAUDE.md`, commit with the trailers, push.
+- RISEN source (read-only): `https://github.com/wrabaa/risen`. NOOR started from RISEN release `2026-12-03.6`.
+
+## Where we are (done, 4 Dec)
+- `.1` First release: 4 cards (Ramadan · Prayer · Dhikr · Quran), Hijri date as the Home headline, Backup.
+- `.2` Palette "Ramadan 2026 — Modern Luxury" (Obsidian, Deep Olive, Warm Taupe, Oat Beige, Soft Sand, Porcelain, Muted Bronze; Sage not used yet).
+- `.3` My own icon (embossed mosque, crescent, Quran, lantern, misbaha).
+- `.4` Brighter text + eye candy: gold-bronze accent `#C9A86E`, gold gradient headline, gold glow on rings, olive light in the cards.
+- Colours: fine for now. We MAY change them later, but not yet.
+
+## Waiting on ME (Siza)
+- Use NOOR on the iPhone for a day or two, then send fine-tunes.
+- Pick which upgrade we start with.
+
+## The plan: upgrade list (Claude's suggested order 1 → 2 → 3)
+1. **Prayer tracker**: tick each of the 5 prayers, 5/5 today, streak, week dots.
+2. **Qibla compass**: gold, turns with the phone (one compass permission tap on iPhone).
+3. **Ramadan mode** (Ramadan expected Mon 8 Feb 2027): Imsak / Iftar countdowns, fasting + Taraweeh ticks, last 10 nights with the odd nights marked, 30-day khatma goal (~20 pages a day).
+4. **Sunnah fasting card**: Mon / Thu, White Days (13–15), Arafah, Ashura.
+5. **Asma al-Husna**: 99 names with meanings, one a day on Home.
+6. **Week summary**: prayers, azkar, Quran pages.
+7. **ARABIC version**: keep the English one AND make an Arabic one. Same code, a second link (e.g. `ar.html`), every word in a two-language table, right-to-left layout, Arabic fonts. Do it AFTER the features, so nothing is translated twice.
+- Maybe: a new look beyond colours.
+
+## Limits to remember
+- No adhan / prayer-time alerts: a web app on iPhone can't ring without a server.
+- No tasbih vibration: iPhone Safari doesn't allow it.
+
+## Start of every new session
+Open with this list: where we are, what's waiting on me, and the upgrade list, so I can pick where to start.
