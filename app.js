@@ -12,6 +12,24 @@
   // ---- Prayer times (.108, me.html only): the settings are `prayerOffsets` {fajr:+2,…} (minutes, any number), `prayerHijri` (±days), `prayerLat` / `prayerLon` (default Baabda) ----
   const prayerOffs=()=>S.settings.prayerOffsets||{};
   const prayerPlace=()=>({lat:S.settings.prayerLat!=null?S.settings.prayerLat:Prayer.DEF.lat,lon:S.settings.prayerLon!=null?S.settings.prayerLon:Prayer.DEF.lon});
+  // .27 WORLDWIDE: method (setting prayerMethod 'auto' | key), Asr (prayerAsr 'auto' | 'std' | 'hanafi'), auto location (prayerAuto, default on)
+  function prayerCfg(){
+    const p=prayerPlace(), reg=Prayer.region(p.lat,p.lon), pm=S.settings.prayerMethod, method=pm&&pm!=='auto'&&Prayer.METHODS[pm]?pm:reg.key;
+    const pa=S.settings.prayerAsr, asr=pa==='hanafi'?2:pa==='std'?1:(Prayer.HANAFI_AUTO.includes(method)?2:1);
+    Prayer.config({method,asr,ramadan:typeof Ramadan!=='undefined'&&Ramadan.active()});
+    return {method,asr,where:reg.where,auto:!pm||pm==='auto'};
+  }
+  function placeLine(){ const c=prayerCfg(); return (c.where?c.where:'Your location')+' · '+Prayer.METHODS[c.method].name; }
+  const kmBetween=(a,b)=>{ const r=x=>x*Math.PI/180, d=Math.sin(r(b.lat-a.lat)/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(r(b.lon-a.lon)/2)**2; return 6371*2*Math.atan2(Math.sqrt(d),Math.sqrt(1-d)); };
+  function autoLocate(){                                              // on open: moved more than 30 km → follow (times, Qibla, method)
+    if(S.settings.prayerAuto===false||!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(pos=>{
+      const here={lat:pos.coords.latitude,lon:pos.coords.longitude}; if(kmBetween(prayerPlace(),here)<30) return;
+      S.settings.prayerLat=here.lat; S.settings.prayerLon=here.lon;
+      RisenDB.setSetting('prayerLat',here.lat).then(()=>RisenDB.setSetting('prayerLon',here.lon)).catch(()=>{});
+      const c=prayerCfg(); renderHome(); toast('📍 '+L('Prayer times updated for where you are')+(c.where?' · '+L(c.where):''));
+    },()=>{},{timeout:15000,maximumAge:30*60000,enableHighAccuracy:false});
+  }
   const savePrayer=(k,v)=>{ S.settings[k]=v; RisenDB.setSetting(k,v).then(()=>savedFlash('prSaved')).catch(e=>toast('Could not save: '+e.message)); };
   function paintPrayer(){
     const o=prayerOffs(), t=Prayer.times(new Date(),prayerPlace(),o);
@@ -19,6 +37,10 @@
     const a=Number(S.settings.prayerHijri)||0; $('prHijri').textContent=(a>0?'+':'')+a+' day'+(Math.abs(a)===1?'':'s');
     $('prHijriDate').textContent=Prayer.hijri(new Date(),prayerPlace(),o,a);
     const p=prayerPlace(); $('prPlace').textContent=(S.settings.prayerLat!=null?'Your location':'Baabda, Lebanon')+' · '+p.lat.toFixed(2)+', '+p.lon.toFixed(2);
+    const c=prayerCfg(); $('prMethod').value=S.settings.prayerMethod||'auto';
+    $('prMethodNow').textContent=(c.auto?'Using: ':'')+Prayer.METHODS[c.method].name+(c.auto&&c.where&&!Prayer.METHODS[c.method].name.startsWith(c.where)?' ('+c.where+')':'')+' · Asr '+(c.asr===2?'Hanafi':'Standard');
+    document.querySelectorAll('#prAutoSeg button').forEach(b=>b.setAttribute('aria-selected',String((b.dataset.v==='on')===(S.settings.prayerAuto!==false))));
+    document.querySelectorAll('#prAsrSeg button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===(S.settings.prayerAsr||'auto'))));
   }
   function stepPrayer(n,d){ const o={...prayerOffs()}, v=Math.max(-120,Math.min(120,(Number(o[n])||0)+d)); if(v) o[n]=v; else delete o[n]; S.settings.prayerOffsets=o; paintPrayer(); clearTimeout(stepPrayer.t); stepPrayer.pend=o; stepPrayer.t=setTimeout(flushPrayer,350); }
   function flushPrayer(){ clearTimeout(stepPrayer.t); if(stepPrayer.pend){ const o=stepPrayer.pend; stepPrayer.pend=null; savePrayer('prayerOffsets',o); } }       // a pending minute change is saved at once when the sheet closes or the app is hidden
@@ -33,7 +55,10 @@
   $('prGps').onclick=()=>{ if(!navigator.geolocation) return toast('This phone cannot give a location'); $('prGps').disabled=true;
     navigator.geolocation.getCurrentPosition(p=>{ $('prGps').disabled=false; S.settings.prayerLat=p.coords.latitude; S.settings.prayerLon=p.coords.longitude; RisenDB.setSetting('prayerLat',p.coords.latitude).then(()=>RisenDB.setSetting('prayerLon',p.coords.longitude)).then(()=>savedFlash('prSaved')).catch(e=>toast('Could not save: '+e.message)); paintPrayer(); },
       ()=>{ $('prGps').disabled=false; toast('Could not get the location (needs internet and permission)'); },{timeout:15000,maximumAge:600000}); };
-  $('prBaabda').onclick=()=>{ delete S.settings.prayerLat; delete S.settings.prayerLon; Promise.all([RisenDB.setSetting('prayerLat',null),RisenDB.setSetting('prayerLon',null)]).then(()=>savedFlash('prSaved')); paintPrayer(); };
+  $('prMethod').onchange=e=>{ savePrayer('prayerMethod',e.target.value); paintPrayer(); };
+  $('prAutoSeg').onclick=e=>{ const b=e.target.closest('[data-v]'); if(!b) return; savePrayer('prayerAuto',b.dataset.v==='on'); paintPrayer(); if(b.dataset.v==='on') autoLocate(); };
+  $('prAsrSeg').onclick=e=>{ const b=e.target.closest('[data-v]'); if(!b) return; savePrayer('prayerAsr',b.dataset.v); paintPrayer(); };
+  $('prBaabda').onclick=()=>{ S.settings.prayerAuto=false; RisenDB.setSetting('prayerAuto',false).catch(()=>{}); delete S.settings.prayerLat; delete S.settings.prayerLon; Promise.all([RisenDB.setSetting('prayerLat',null),RisenDB.setSetting('prayerLon',null)]).then(()=>savedFlash('prSaved')); paintPrayer(); };
   const closePrayer=()=>{ flushPrayer(); $('prayerSheet').hidden=true; renderHome(); };
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) flushPrayer(); }); addEventListener('pagehide',flushPrayer);
   $('prDone').onclick=closePrayer; $('prDone2').onclick=closePrayer;
@@ -76,7 +101,7 @@
         :`<button type="button" class="pcol${n===nx.name&&!nx.tomorrow?' next':''}${did.includes(n)?' done':''}" data-pray="${n}" aria-pressed="${did.includes(n)}" aria-label="${Prayer.LABEL[n]}"><span>${Prayer.LABEL[n]}</span><b>${clk12(t[n])}</b><i class="pck">${did.includes(n)?'✓':''}</i></button>`).join('');
       return `<div class="wtools"><button type="button" class="wgear" data-prayer="set" aria-label="Prayer times settings"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
         <div class="pbody"><div class="pline"><div><div class="pnext">${Prayer.LABEL[nx.name]}${nx.tomorrow?' <small>tomorrow</small>':''}</div><div class="ptime">${clk12(nx.time)}<small class="pampm">${ampm(nx.time)}</small></div></div><div class="pleft"><span>to go</span><b>${Prayer.left(nx.inMin)}</b></div></div>
-        <div class="prow">${cols}</div>${trackHtml(now)}</div>`;
+        <div class="prow">${cols}</div>${trackHtml(now)}${S.settings.prayerLat!=null?`<div class="pwhere">📍 ${esc(placeLine())}</div>`:''}</div>`;
     }},
     {title:'Quran', cls:'quran', html(){ return Quran.tileHtml(); }},
     {title:'Dhikr', cls:'dhikr', html(){ return Dhikr.tileHtml(); }},
@@ -183,6 +208,7 @@
   function renderHome(){ drawHome(); }
   // the minute timer: a card is redrawn only when what it says has really changed; a new day redraws everything
   function tickHome(){
+    prayerCfg();
     if(dayKey(new Date())!==homeDay) return drawHome();
     paintHello(new Date());
     if(arranging) return;
@@ -238,9 +264,11 @@
     try{ S.settings=await RisenDB.getSettings(); }catch(e){ toast('Storage is not available: '+e.message); }
     await allLoaded;
     I18N.sync(S.settings.lang);
+    prayerCfg();
     drawHome();
+    autoLocate();
     setInterval(tickHome,30000);
-    document.addEventListener('visibilitychange',()=>{ if(!document.hidden) tickHome(); });
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ tickHome(); autoLocate(); } });
   })();
 
   // ---- Offline + updates: a new release reloads the app once, by itself ----

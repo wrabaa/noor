@@ -1,4 +1,4 @@
-# QIYAM (was NOOR) — handoff for a new chat (4 Dec 2026, live release `2026-12-04.23`)
+# QIYAM (was NOOR) — handoff for a new chat (4 Dec 2026, live release `2026-12-04.27`)
 
 You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain words, real ideas: lead, and flag problems before they happen. Build only after my "go".
 **Start working at once. Do NOT re-read everything.** Read ONLY: repo `CLAUDE.md` (rules + release log), then this file.
@@ -43,6 +43,9 @@ You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain
 7. ~~Arabic~~ DONE (.6) as a switch in Settings. From now on every new feature ships in both languages.
 - ~~Drag cards~~ DONE (`.23`): hold a card's title, or Settings → ARRANGE CARDS, drag, DONE.
 - Maybe: a new look beyond colours.
+
+## Worldwide (`.27`)
+- Prayer times work anywhere: auto location on open (> 30 km moved), method picked by region (18 methods, Muslim World League elsewhere), Hanafi Asr option, high-latitude + midnight-sun rules. Prayer settings: method / Asr / auto location ON-OFF. BAABDA button = back home, auto OFF.
 
 ## Limits to remember
 - No adhan / prayer-time alerts: a web app on iPhone can't ring without a server.

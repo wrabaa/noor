@@ -33,7 +33,41 @@ const AR = {
   // Prayer sheet
   'Prayer times': 'مواقيت الصلاة', 'Tap − / + to move a time by one minute (hold to go faster). Everything saves by itself.':
     'اضغط − / + لتحريك الوقت دقيقة (اضغط مطوّلاً للإسراع). كل شيء يُحفظ تلقائياً.',
-  'Islamic date': 'التاريخ الهجري', 'move it if your month starts a day off': 'حرّكه إن بدأ الشهر عندك بفارق يوم', 'Place': 'المكان', 'Drag the cards to change their order': 'اسحب البطاقات لتغيير ترتيبها', 'Home cards': 'بطاقات الرئيسية', 'ARRANGE CARDS': 'رتّب البطاقات',
+  'Islamic date': 'التاريخ الهجري', 'move it if your month starts a day off': 'حرّكه إن بدأ الشهر عندك بفارق يوم', 'Place': 'المكان', 'Qatar': 'قطر',
+  'UAE': 'الإمارات',
+  'Kuwait': 'الكويت',
+  'Saudi Arabia': 'السعودية',
+  'Yemen': 'اليمن',
+  'Jordan': 'الأردن',
+  'Egypt': 'مصر',
+  'Sudan': 'السودان',
+  'Libya': 'ليبيا',
+  'Tunisia': 'تونس',
+  'Morocco': 'المغرب',
+  'Algeria': 'الجزائر',
+  'Turkey': 'تركيا',
+  'Iran': 'إيران',
+  'Pakistan': 'باكستان',
+  'Afghanistan': 'أفغانستان',
+  'Bangladesh': 'بنغلادش',
+  'India': 'الهند',
+  'Malaysia / Indonesia / Singapore': 'ماليزيا / إندونيسيا / سنغافورة',
+  'North America': 'أمريكا الشمالية',
+  'Russia': 'روسيا',
+  'Muslim World League': 'رابطة العالم الإسلامي',
+  'North America (ISNA)': 'أمريكا الشمالية (ISNA)',
+  'Egypt (General Authority)': 'الهيئة المصرية العامة للمساحة',
+  'Umm al-Qura, Makkah': 'أم القرى، مكة',
+  'Karachi (Islamic Sciences)': 'جامعة العلوم الإسلامية، كراتشي',
+  'Turkey (Diyanet)': 'تركيا (ديانت)',
+  'Tehran (Geophysics)': 'طهران (معهد الجيوفيزياء)',
+  'Shia Ithna-Ashari (Qum)': 'الشيعة الإثنا عشرية (قم)',
+  'UAE (Dubai)': 'الإمارات (دبي)',
+  'SE Asia (MUIS / JAKIM / Kemenag)': 'جنوب شرق آسيا',
+  'France (UOIF 12°)': 'فرنسا (١٢°)',
+  'Prayer times updated for where you are': 'حُدّثت المواقيت لمكانك الحالي', 'Update location by itself': 'حدّث الموقع تلقائياً',
+  'When you open the app somewhere new (more than 30 km away), the times, the Qibla and the method follow you.': 'عندما تفتح التطبيق في مكان جديد (أبعد من ٣٠ كم)، تتبعك المواقيت والقبلة وطريقة الحساب.',
+  'Calculation method': 'طريقة الحساب', 'Automatic (by region)': 'تلقائي (حسب المنطقة)', 'AUTO': 'تلقائي', 'STANDARD': 'الجمهور', 'HANAFI': 'الحنفي', 'Drag the cards to change their order': 'اسحب البطاقات لتغيير ترتيبها', 'Home cards': 'بطاقات الرئيسية', 'ARRANGE CARDS': 'رتّب البطاقات',
   "Or hold any card's title for half a second.": 'أو اضغط مطوّلاً على عنوان أي بطاقة.', 'Week': 'الأسبوع', 'Prayers': 'الصلوات', 'Fast': 'الصيام', 'prayers': 'صلاة', 'azkar': 'أذكار', 'fasts': 'صيام', 'Asma al-Husna': 'أسماء الله الحسنى', 'ALL 99': 'الأسماء الـ٩٩', 'Previous name': 'الاسم السابق', 'Next name': 'الاسم التالي',
   'Source: Sunan al-Tirmidhi 3507': 'المصدر: سنن الترمذي ٣٥٠٧', 'Fasting': 'الصيام', 'Tomorrow': 'غداً', 'Coming up': 'القادم', 'No Sunnah fast': 'لا صيام سنّة', 'FASTED TODAY': 'صُمت اليوم',
   'This month': 'هذا الشهر', 'Monday': 'الاثنين', 'Thursday': 'الخميس', 'White Days': 'الأيام البيض', 'Day of Arafah': 'يوم عرفة',
@@ -107,6 +141,9 @@ const PAT = [
   [/^(\d+)\/35 prayers$/, (_, n) => n + '/35 صلاة'],
   [/^\/(\d+) (prayers|azkar)$/, (_, n, w) => '/' + n + ' ' + AR[w]],
   [/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)$/, (_, w) => ({ Mon: 'ن', Tue: 'ث', Wed: 'ر', Thu: 'خ', Fri: 'ج', Sat: 'س', Sun: 'ح' })[w]],
+  [/^(Using: )?(.+?)( \((.+)\))? · Asr (Standard|Hanafi)$/, (_, u, m, _w, w, a) => (u ? 'المعتمد: ' : '') + (AR[m] || m) + (w ? ' (' + (AR[w] || w) + ')' : '') + ' · العصر ' + (a === 'Hanafi' ? 'الحنفي' : 'الجمهور')],
+  [/^📍 (.+) · (.+)$/, (_, w, m) => '📍 ' + (AR[w] || (w === 'Your location' ? 'موقعي' : w)) + ' · ' + (AR[m] || m)],
+  [/^📍 (.+?)( · (.+))?$/, (_, a, _b, c) => '📍 ' + (AR[a] || a) + (c ? ' · ' + (AR[c] || c) : '')],
   [/^of (\d+)$/, (_, n) => 'من ' + n],
   [/^(\d+) (days?) to Eid$/, (_, n, u) => n + ' ' + AR[u] + ' على العيد'],
   [/^Could not save: (.*)$/, (_, e) => 'تعذّر الحفظ: ' + e], [/^Storage is not available: (.*)$/, (_, e) => 'التخزين غير متاح: ' + e]
@@ -119,7 +156,7 @@ const I18N = (() => {
     const lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], t = s.trim();
     if (!t || !/[A-Za-z]/.test(t)) return s;
     if (Object.prototype.hasOwnProperty.call(AR, t)) return lead + AR[t] + trail;
-    for (const [re, fn] of PAT) { const m = t.match(re); if (m) return lead + fn(...m) + trail; }
+    for (const [re, fn] of PAT) { const m = t.match(re); if (m) { const v = fn(...m); if (v !== t) return lead + v + trail; } }   // a rule that changes nothing lets the next one try
     return s;
   }
   const ATTRS = ['aria-label', 'placeholder', 'title'];

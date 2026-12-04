@@ -83,6 +83,10 @@
   .pcol.next{background:linear-gradient(180deg,#EDBD8A,#C98A52);box-shadow:0 4px 10px rgba(0,0,0,.35)}
   .pcol.next span,.pcol.next b{color:#1A1310}
   .tile.min{background:var(--glass-tile)}
+  /* .27 worldwide prayer settings */
+  .prsel{width:100%;margin-top:8px;-webkit-appearance:none;appearance:none;background:var(--field);color:var(--text);font:500 16px Inter,sans-serif;padding:0 14px;min-height:46px;border-radius:12px;border:1px solid var(--line)}
+  .pwhere{margin-top:6px;font-size:11.5px;color:var(--muted)}
+  html.ar #prPlace{unicode-bidi:plaintext}
   /* .23 arrange cards */
   .arrbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:10px 12px 10px 16px;border-radius:16px;background:#1A1916;border:1px solid rgba(236,184,129,.42);color:#FBF1E1;font-size:13.5px}
   .arrbar[hidden]{display:none}
@@ -264,6 +268,14 @@
       <div class="label" style="margin-top:14px">Place</div>
       <p class="wgl" id="prPlace" style="margin:4px 0 8px"></p>
       <div class="prbtns"><button class="ghost" type="button" id="prGps">USE MY LOCATION</button><button class="ghost" type="button" id="prBaabda">BAABDA</button></div>
+      <div class="label" style="margin-top:16px">Update location by itself</div>
+      <div class="segs qseg langseg" id="prAutoSeg" role="tablist"><button type="button" role="tab" data-v="on">ON</button><button type="button" role="tab" data-v="off">OFF</button></div>
+      <p class="hint" style="margin-top:6px">When you open the app somewhere new (more than 30 km away), the times, the Qibla and the method follow you.</p>
+      <div class="label" style="margin-top:16px">Calculation method</div>
+      <select class="field prsel" id="prMethod"><option value="auto">Automatic (by region)</option><option value="MWL">Muslim World League</option><option value="ISNA">North America (ISNA)</option><option value="EGYPT">Egypt (General Authority)</option><option value="MAKKAH">Umm al-Qura, Makkah</option><option value="KARACHI">Karachi (Islamic Sciences)</option><option value="TURKEY">Turkey (Diyanet)</option><option value="TEHRAN">Tehran (Geophysics)</option><option value="JAFARI">Shia Ithna-Ashari (Qum)</option><option value="DUBAI">UAE (Dubai)</option><option value="QATAR">Qatar</option><option value="KUWAIT">Kuwait</option><option value="JORDAN">Jordan</option><option value="SINGAPORE">SE Asia (MUIS / JAKIM / Kemenag)</option><option value="RUSSIA">Russia</option><option value="MOROCCO">Morocco</option><option value="ALGERIA">Algeria</option><option value="TUNISIA">Tunisia</option><option value="FRANCE">France (UOIF 12°)</option></select>
+      <p class="hint" id="prMethodNow" style="margin-top:6px"></p>
+      <div class="label" style="margin-top:16px">Asr</div>
+      <div class="segs qseg langseg" id="prAsrSeg" role="tablist"><button type="button" role="tab" data-v="auto">AUTO</button><button type="button" role="tab" data-v="std">STANDARD</button><button type="button" role="tab" data-v="hanafi">HANAFI</button></div>
       <button class="primary nogl" type="button" id="prDone">DONE</button>
     </div>
   </div>
