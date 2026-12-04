@@ -276,7 +276,11 @@
   // ---- Offline + updates: a new release reloads the app once, by itself ----
   if('serviceWorker' in navigator){
     let reloading=false;
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(reloading||!hadController) return; reloading=true; location.reload(); });
+    // .34 no more reload in front of Siza: a new release waits until the app is hidden (home button, lock, other app), then reloads unseen
+    let pending=false;
+    const reloadNow=()=>{ if(reloading) return; reloading=true; location.reload(); };
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!hadController) return; if(document.hidden) reloadNow(); else pending=true; });
+    document.addEventListener('visibilitychange',()=>{ if(document.hidden&&pending) reloadNow(); });
     const hadController=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').then(r=>{ document.addEventListener('visibilitychange',()=>{ if(!document.hidden) r.update().catch(()=>{}); }); }).catch(()=>{});
   }
