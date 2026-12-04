@@ -27,7 +27,8 @@ const Week = (() => {
     let pr = 0, pg = 0, fs = 0, az = 0;
     const cols = days.map((d, i) => {
       const k = dkey(d), later = k > tk;
-      if (later) return `<div class="wkcol later"><span class="wkd">${T(d.toLocaleDateString('en-GB', { weekday: 'short' }))}</span><span></span><span></span><span></span><span></span></div>`;
+      if (later) return `<div class="wkcol later"><span class="wkd">${T(d.toLocaleDateString('en-GB', { weekday: 'short' }))}</span>
+        <span class="wkp">0</span><span class="wka"><i>☀</i><i>☾</i></span><span class="wkq">·</span><span class="wkf">·</span></div>`;   // days to come: same layout, faded
       const p = (pl[k] || []).filter(n => FIVE.includes(n)).length, w = wl[k] || {}, f = !!(fl[k] || (rl[k] && rl[k].f));
       pr += p; pg += w.q || 0; fs += f ? 1 : 0; az += (w.am ? 1 : 0) + (w.pm ? 1 : 0);
       const wd = d.toLocaleDateString('en-GB', { weekday: 'short' });
