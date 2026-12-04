@@ -84,8 +84,11 @@
   .pcol.next span,.pcol.next b{color:#1A1310}
   .tile.min{background:var(--glass-tile)}
   /* .28 Settings (and every other sheet) scroll inside when taller than the screen */
-  #backupSheet .sheet,#quranSheet .sheet,#tasbihSheet .sheet,#askSheet .sheet{max-height:calc(100vh - env(safe-area-inset-top) - 20px);max-height:calc(100dvh - env(safe-area-inset-top) - 20px);
-    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  #backupSheet,#quranSheet,#tasbihSheet,#asmaSheet{padding-top:calc(env(safe-area-inset-top) + 12px);padding-bottom:calc(env(safe-area-inset-bottom) + 12px)}
+  #backupSheet .sheet,#quranSheet .sheet,#tasbihSheet .sheet,#askSheet .sheet,#asmaSheet .sheet{
+    max-height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+  #askSheet .sheet{max-height:calc(86dvh - env(safe-area-inset-top))}
   /* .30 sadaqa line in Settings */
   .sadaqa{margin:22px 0 4px;text-align:center;font:600 17px/1.6 "SF Arabic","Geeza Pro",serif;color:#ECB881;letter-spacing:0}
   /* .27 worldwide prayer settings */
