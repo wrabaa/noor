@@ -73,6 +73,26 @@
   .pcol.next{background:linear-gradient(180deg,#EDBD8A,#C98A52);box-shadow:0 4px 10px rgba(0,0,0,.35)}
   .pcol.next span,.pcol.next b{color:#1A1310}
   .tile.min{background:var(--glass-tile)}
+  /* .22 Week card */
+  .wkwrap{width:100%;min-width:0}
+  .wk{display:flex;gap:8px}
+  .wkhead{display:flex;flex-direction:column;flex:none;padding-top:22px}
+  .wkhead span,.wkcol>span{height:28px;display:flex;align-items:center}
+  .wkhead span{font:500 11px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .wkgrid{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+  .wkcol{display:flex;flex-direction:column;align-items:center;border-radius:10px}
+  .wkcol>span{justify-content:center}
+  .wkcol.now{background:rgba(221,160,104,.1)}
+  .wkcol .wkd{height:22px;font:500 11px Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .wkcol.now .wkd{color:#ECB881}
+  .wkp{width:24px;font:600 14px Oswald,sans-serif;color:#5A5148}
+  .wkp.part{color:#FBF1E1}
+  .wkp.full{width:24px;height:24px!important;margin:2px 0;border-radius:50%;background:linear-gradient(180deg,#EDBD8A,#C98A52);color:#1A1310}
+  .wka{gap:1px;font-size:11px}.wka i{font-style:normal;color:#4A443C}.wka i.on{color:#ECB881}
+  .wkq,.wkf{font:600 14px Oswald,sans-serif;color:#5A5148}.wkq.on,.wkf.on{color:#ECB881}
+  .wktot{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  .wktot b{font:600 16px Oswald,sans-serif;color:#FBF1E1}
+  html.ar .wktot span{direction:rtl}
   /* .21 Asma al-Husna */
   .asma{text-align:center}
   .asname{font:700 44px/1.35 "SF Arabic","Geeza Pro","Noto Naskh Arabic",serif;color:#ECB881;text-shadow:0 0 22px rgba(221,160,104,.35)}
@@ -290,6 +310,7 @@
 <script src="qibla.js"></script>
 <script src="fasting.js"></script>
 <script src="asma.js"></script>
+<script src="week.js"></script>
 <script src="dhikr.js"></script>
 <script src="quran.js"></script>
 <script src="ramadan.js"></script>

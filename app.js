@@ -82,6 +82,7 @@
     {title:'Dhikr', cls:'dhikr', html(){ return Dhikr.tileHtml(); }},
     {title:'Asma al-Husna', cls:'asma', html(){ return Asma.tileHtml(); }},
     {title:'Fasting', cls:'fasting', html(){ return Fasting.tileHtml(); }},
+    {title:'Week', cls:'week', html(){ return Week.tileHtml(); }},
     {title:'Qibla', cls:'qibla', html(){ return Qibla.tileHtml(); }},
   ];
   let homeDrawn=false, homeDay=dayKey(new Date());
@@ -96,6 +97,7 @@
       if(t.title==='Prayer'){ const now=new Date(), nx=Prayer.next(now,prayerPlace(),prayerOffs()); return {red:true,html:'<small>to go</small> '+Prayer.left(nx.inMin)}; }
       if(t.title==='Ramadan'){ const r=Ramadan.peek(); return r?{html:`${r.n}<small>${r.w}</small>`,center:true,red:r.red}:null; }
       if(t.title==='Qibla') return {html:e(Qibla.peek())};
+      if(t.title==='Week') return {html:e(Week.peek())};
       if(t.title==='Asma al-Husna') return {html:'<span dir="rtl" lang="ar">'+e(Asma.peek())+'</span>'};
       if(t.title==='Fasting'){ const p=Fasting.peek(); return p?{html:e(p)}:null; }
       if(t.title==='Dhikr') return {html:e(Dhikr.peek())};
