@@ -24,6 +24,7 @@ Once NOOR's look starts to change, these files will drift from RISEN: note here 
 - `2026-12-04.4` Brighter + eye candy: muted text #CDBFA9, accent lifted to gold-bronze #C9A86E, gold gradient Hijri headline, olive light in each card's top-left, gold glow on rings and big numbers, bronze card numbers (CSS in index.html <style> + styles.css colours).
 - `2026-12-04.5` Quran BY PAGE or BY JUZ (sheet switch). Setting `quranMode`; place always stored as a page (Juz mode = first page of the juz, from QPAGE_JUZ), goals `quranGoal` (pages) / `quranGoalJuz`; +1 JUZ / − one juz; hold +5 only in page mode. quran.js now CHANGED from RISEN.
 - `2026-12-04.6` ENGLISH / العربية switch (gear → Settings → Language; the gear sheet is now Settings: Language + Backup). `i18n.js`: setting `lang` in DB + localStorage `noor.lang`, switching reloads once; Arabic = dir rtl + every English text swapped from the `AR` table / `PAT` patterns by a MutationObserver, so card files stay English. Lebanese month names (كانون الثاني…), Western digits, no letter-spacing in Arabic. NEW TEXT IN ANY FILE = add its Arabic to `AR` (or `PAT` if it has numbers).
+- `2026-12-04.19` FASTING card (upgrade #4, `fasting.js`, before Qibla): Today / Tomorrow status, next 3 Sunnah fasts (45 days ahead), ✓ FASTED TODAY (setting `fastLog`), count this Hijri month, Six of Shawwal n/6 in Shawwal. Rules: Mon, Thu, White Days 13–15, Arafah 9 DhH, first days of DhH, Tasu'a/Ashura 9–10 Muharram, Shawwal from day 2 until 6 done; no fasting: Eid al-Fitr, Eid al-Adha, Tashreeq 11–13 DhH; Ramadan = obligatory. Source line: Riyad as-Salihin, Book of Fasting. Checked: Arafah 1448 = Sat 15 May 2027, Ashura 1449 = Tue 15 Jun 2027.
 - `2026-12-04.18` RAMADAN MODE (upgrade #3, ramadan.js now CHANGED from RISEN): during Ramadan the card shows DAY n of 30 ring, the next of IFTAR (Maghrib) / IMSAK (Fajr − 10 min) with its time and a red countdown, days to Eid, FASTED + TARAWEEH tick buttons (setting `ramadanLog` {date: {f, t}}), a 30-day strip (copper = fasted, outline = today, dot = odd nights 21–29), and from day 20 a Laylat al-Qadr line. Quran daily goal becomes 20 pages / 1 juz during Ramadan (quran.js). Settings → Preview Ramadan mode (setting `ramadanPreview`) fakes day 23 to see it now. Minimized card shows the countdown.
 - `2026-12-04.17` Card order: Ramadan · Prayer · Quran · Dhikr · Qibla (compass last, Siza).
 - `2026-12-04.16` Qibla card gets the carved lattice corner (104 px, top-right; left in Arabic).
@@ -42,7 +43,7 @@ Once NOOR's look starts to change, these files will drift from RISEN: note here 
   1. ~~Prayer tracker~~ DONE .11
   2. ~~Qibla compass~~ DONE .12
   3. ~~Ramadan mode~~ DONE .18
-  4. Sunnah fasting card: Mon/Thu, White Days 13–15, Arafah, Ashura.
+  4. ~~Sunnah fasting card~~ DONE .19
   5. Asma al-Husna: 99 names with meanings, one a day on Home.
   6. Week summary: prayers, azkar, Quran pages.
   7. ARABIC: DONE in .6 as a Language switch in Settings (Siza chose a switch now, not a second link). Every new feature must add its Arabic to i18n.js.

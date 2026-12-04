@@ -80,6 +80,7 @@
     }},
     {title:'Quran', cls:'quran', html(){ return Quran.tileHtml(); }},
     {title:'Dhikr', cls:'dhikr', html(){ return Dhikr.tileHtml(); }},
+    {title:'Fasting', cls:'fasting', html(){ return Fasting.tileHtml(); }},
     {title:'Qibla', cls:'qibla', html(){ return Qibla.tileHtml(); }},
   ];
   let homeDrawn=false, homeDay=dayKey(new Date());
@@ -94,6 +95,7 @@
       if(t.title==='Prayer'){ const now=new Date(), nx=Prayer.next(now,prayerPlace(),prayerOffs()); return {red:true,html:'<small>to go</small> '+Prayer.left(nx.inMin)}; }
       if(t.title==='Ramadan'){ const r=Ramadan.peek(); return r?{html:`${r.n}<small>${r.w}</small>`,center:true,red:r.red}:null; }
       if(t.title==='Qibla') return {html:e(Qibla.peek())};
+      if(t.title==='Fasting'){ const p=Fasting.peek(); return p?{html:e(p)}:null; }
       if(t.title==='Dhikr') return {html:e(Dhikr.peek())};
       if(t.title==='Quran') return {html:e(Quran.peek())};
     }catch(_){}
@@ -147,6 +149,7 @@
     const mt=e.target.closest('.tile.min'); if(mt){ toggleTile(mt.dataset.tile); return; }
     const dk=e.target.closest('[data-dhikr]'); if(dk){ Dhikr.click(dk); return; }
     const qn=e.target.closest('[data-quran]'); if(qn){ Quran.click(qn); return; }
+    if(e.target.closest('[data-fast]')){ Fasting.click(); return; }
     const rm=e.target.closest('[data-rmd]'); if(rm){ Ramadan.click(rm); return; }
     const qb=e.target.closest('[data-qibla]'); if(qb){ Qibla.click(qb); return; }
     const pr=e.target.closest('[data-pray]'); if(pr){ togglePray(pr.dataset.pray); return; }

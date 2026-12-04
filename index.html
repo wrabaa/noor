@@ -70,6 +70,24 @@
   .pcol.next{background:linear-gradient(180deg,#EDBD8A,#C98A52);box-shadow:0 4px 10px rgba(0,0,0,.35)}
   .pcol.next span,.pcol.next b{color:#1A1310}
   .tile.min{background:var(--glass-tile)}
+  /* .19 Fasting card */
+  .fswrap{width:100%;min-width:0}
+  .fs{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}
+  .fsday{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .fslab{font:500 11px Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .fsbig{font:600 22px/1.1 Oswald,sans-serif;color:#FBF1E1}
+  .fsmid{font:600 17px/1.15 Oswald,sans-serif;color:#FBF1E1}
+  .fsday.yes .fsbig,.fsday.yes .fsmid{color:#ECB881}
+  .fsday.no .fsbig,.fsday.no .fsmid{color:var(--clock-red)}
+  .fsnext{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+  .fsrow{display:flex;gap:12px;font-size:13.5px}
+  .fsd{flex:none;width:92px;color:#ECB881;font-weight:600}
+  .fsr{min-width:0;color:#FBF1E1}
+  .fsfoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+  .fsbtn{flex:none;padding:0 16px}
+  .fsline{font-size:13px;color:var(--muted)}.fsline b{font:600 15px Oswald,sans-serif;color:#FBF1E1}
+  .fssrc{margin:10px 0 0;font-size:11px;color:#8F8476}
+  html.ar .fsd{width:158px}
   /* .18 Ramadan mode */
   .rmode .rin small{margin:1px 0}
   .rwhat{font:600 22px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#ECB881}
@@ -237,6 +255,7 @@
 <script src="prayer.js"></script>
 <script src="app.js"></script>
 <script src="qibla.js"></script>
+<script src="fasting.js"></script>
 <script src="dhikr.js"></script>
 <script src="quran.js"></script>
 <script src="ramadan.js"></script>

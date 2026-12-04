@@ -33,7 +33,11 @@ const AR = {
   // Prayer sheet
   'Prayer times': 'مواقيت الصلاة', 'Tap − / + to move a time by one minute (hold to go faster). Everything saves by itself.':
     'اضغط − / + لتحريك الوقت دقيقة (اضغط مطوّلاً للإسراع). كل شيء يُحفظ تلقائياً.',
-  'Islamic date': 'التاريخ الهجري', 'move it if your month starts a day off': 'حرّكه إن بدأ الشهر عندك بفارق يوم', 'Place': 'المكان', 'Iftar': 'الإفطار', 'Imsak': 'الإمساك', 'FASTED': 'صُمت', 'TARAWEEH': 'التراويح', 'to Eid': 'على العيد', 'Eid tomorrow': 'العيد غداً',
+  'Islamic date': 'التاريخ الهجري', 'move it if your month starts a day off': 'حرّكه إن بدأ الشهر عندك بفارق يوم', 'Place': 'المكان', 'Fasting': 'الصيام', 'Tomorrow': 'غداً', 'Coming up': 'القادم', 'No Sunnah fast': 'لا صيام سنّة', 'FASTED TODAY': 'صُمت اليوم',
+  'This month': 'هذا الشهر', 'Monday': 'الاثنين', 'Thursday': 'الخميس', 'White Days': 'الأيام البيض', 'Day of Arafah': 'يوم عرفة',
+  'First days of Dhul-Hijjah': 'أوائل ذي الحجة', "Tasu'a": 'تاسوعاء', 'Ashura': 'عاشوراء', 'Six of Shawwal': 'ست من شوال',
+  'Ramadan (obligatory)': 'رمضان (فرض)', 'Eid al-Fitr: no fasting': 'عيد الفطر: لا صيام', 'Eid al-Adha: no fasting': 'عيد الأضحى: لا صيام',
+  'Days of Tashreeq: no fasting': 'أيام التشريق: لا صيام', 'Source: Riyad as-Salihin, Book of Fasting': 'المصدر: رياض الصالحين، كتاب الصيام', 'Iftar': 'الإفطار', 'Imsak': 'الإمساك', 'FASTED': 'صُمت', 'TARAWEEH': 'التراويح', 'to Eid': 'على العيد', 'Eid tomorrow': 'العيد غداً',
   'PREVIEW': 'معاينة', 'Odd night tonight: seek Laylat al-Qadr': 'الليلة وتر: تحرَّ ليلة القدر', 'The last 10 nights': 'العشر الأواخر',
   'Preview Ramadan mode': 'معاينة وضع رمضان', 'OFF': 'إيقاف', 'ON': 'تشغيل', 'IFTAR': 'الإفطار', 'IMSAK': 'الإمساك',
   'Shows the Ramadan card as on day 23, to see it before Ramadan. Turn it off after.': 'يعرض بطاقة رمضان كأنه اليوم ٢٣، لتراها قبل رمضان. أوقفه بعدها.', 'AM': 'ص', 'PM': 'م', 'Qibla': 'القبلة', 'from North': 'من الشمال', 'START COMPASS': 'شغّل البوصلة', 'Hold the phone flat': 'أمسك الهاتف مسطّحاً',
@@ -94,6 +98,9 @@ const PAT = [
   [/^([\d,]+) km to Makkah$/, (_, n) => n + ' كم إلى مكة'],
   [/^(Turn right|Turn left) (\d+)°$/, (_, t, n) => (t === 'Turn right' ? 'استدر يميناً ' : 'استدر يساراً ') + n + '°'],
   [/^(\d+)° · Qibla$/, (_, n) => n + '° · القبلة'],
+  [/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d+) (\w+)$/, (_, w, d, m) => AR_WEEKDAY[w] + ' ' + d + ' ' + (AR_MONTH[m] || m)],
+  [/^(Today|Tomorrow): (.+)$/, (_, a, b) => (a === 'Today' ? 'اليوم: ' : 'غداً: ') + b.split(' · ').map(x => AR[x] || x).join(' · ')],
+  [/^(.+ · .+)$/, (_, s) => s.split(' · ').every(x => AR[x]) ? s.split(' · ').map(x => AR[x]).join(' · ') : s],
   [/^of (\d+)$/, (_, n) => 'من ' + n],
   [/^(\d+) (days?) to Eid$/, (_, n, u) => n + ' ' + AR[u] + ' على العيد'],
   [/^Could not save: (.*)$/, (_, e) => 'تعذّر الحفظ: ' + e], [/^Storage is not available: (.*)$/, (_, e) => 'التخزين غير متاح: ' + e]
