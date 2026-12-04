@@ -24,16 +24,21 @@ You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain
 - `.5` Quran BY PAGE or BY JUZ (✏️ on the Quran card).
 - `.6` Language switch ENGLISH / العربية (gear → Settings). Arabic = right-to-left, Lebanese month names. Any new text needs its Arabic in `i18n.js`.
 - `.7`–`.9` WARM look from my mockup: peach sunset page, black cards with copper rim, my GPT pictures (mosque header, lantern, lattice), countdown in Ferrari red.
-- `.14`–`.17` Ramadan card: lantern only. Qibla card gets the carved corner. Card order: Ramadan · Prayer · Quran · Dhikr · Qibla.
-- `.13` Prayer times in 12-hour format; only the big next-prayer time shows a small AM / PM.
 - `.10` Renamed to **QIYAM** (قيام). Repo and link still `noor`.
+- `.11` Prayer tracker · `.12` Qibla compass · `.13` 12-hour times (small AM/PM only on the big time).
+- `.14`–`.17`, `.20`, `.25`–`.26` Carved lattice on Quran, Dhikr, Asma (both corners), Fasting, Qibla; Ramadan has the lantern only. Prayer + Week are plain.
+- `.18` Ramadan mode (+ preview switch) · `.19` Fasting card · `.21` Asma al-Husna · `.22` Week card · `.23` drag to arrange cards.
+- `.27` Worldwide prayer times (see below).
+- **Card order now:** Ramadan · Prayer · Quran · Dhikr · Asma al-Husna · Fasting · Week · Qibla (I can change it myself by dragging).
 - Colours: fine for now. We MAY change them later, but not yet.
 
 ## Waiting on ME (Siza)
-- Use NOOR on the iPhone for a day or two, then send fine-tunes.
-- Pick which upgrade we start with.
+- Test on the iPhone: finger-drag of the cards, the Qibla compass for real, the location question (if it asks EVERY time, tell Claude), Ramadan preview (switch it OFF after).
+- Read the 99 names + meanings and the Azkar wording; send only what's wrong.
+- Decide: rename the repo to `qiyam` (Backup first → rename on GitHub → add the icon again → Restore). Link becomes wrabaa.github.io/qiyam.
+- Maybe: lattice on the Prayer and Week cards too.
 
-## The plan: upgrade list (Claude's suggested order 1 → 2 → 3)
+## The plan: upgrade list — ALL DONE (4 Dec)
 1. ~~Prayer tracker~~ DONE (`.11`): tap a prayer's time to tick it; 5/5 today, week dots, streak.
 2. ~~Qibla compass~~ DONE (`.12`): 162° from Baabda, turns with the phone, glows when facing Makkah.
 3. ~~Ramadan mode~~ DONE (`.18`): Iftar / Imsak countdown, Fasted + Taraweeh ticks, 30-day strip, last 10 nights, Quran goal 20 pages a day. Settings → Preview Ramadan mode to see it now.

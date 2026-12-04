@@ -8,7 +8,7 @@ Siza is not a developer: short plain answers, flag problems before building, bui
 Started from RISEN release 2026-12-03.6. These files are RISEN's own, UNCHANGED, so fixes can be copied either way:
 `shared.js`, `prayer.js`, `dhikr.js`, `quran.js`, `ramadan.js`, `styles.css` (NOOR-only styles sit in a <style> block in index.html).
 `db.js` is NOOR's own but exposes `RisenDB.getSettings / setSetting` so the card files work as they are.
-`app.js` = the Home (5 cards, minimize chevron, peek line), the Prayer sheet code (copied from RISEN app.js) and the Backup sheet.
+`app.js` = the Home (8 cards in TILES, order by `homeOrder`, minimize chevron, peek line), the Prayer sheet code (copied from RISEN app.js) and the Backup sheet.
 Once NOOR's look starts to change, these files will drift from RISEN: note here which ones were changed.
 - CHANGED from RISEN: `styles.css` (colours, .2 / .4), `quran.js` (.5 Juz mode, .18 Ramadan goal), `ramadan.js` (.18 Ramadan mode), `prayer.js` (.27 worldwide).
 
