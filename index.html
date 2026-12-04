@@ -71,6 +71,22 @@
   .pcol.next{background:linear-gradient(180deg,#EDBD8A,#C98A52);box-shadow:0 4px 10px rgba(0,0,0,.35)}
   .pcol.next span,.pcol.next b{color:#1A1310}
   .tile.min{background:var(--glass-tile)}
+  /* .11 prayer tracker */
+  button.pcol{border:0;background:none;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .pcol{padding:6px 0 4px;min-height:58px}
+  .pcol .pck{display:block;height:14px;margin-top:2px;font-style:normal;font-size:12px;font-weight:700;line-height:14px;color:#ECB881}
+  .pcol.done b{color:#ECB881}
+  .pcol.next .pck{color:#1A1310}
+  .pcol:active{transform:scale(.94)}
+  .ptrack{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+  .ptrack b{font:600 15px Oswald,sans-serif;color:#FBF1E1}
+  .pweek{display:flex;gap:5px}
+  .pweek i{width:9px;height:9px;border-radius:50%;background:#34302A}
+  .pweek i.part{background:linear-gradient(90deg,#DDA068 50%,#34302A 50%)}
+  .pweek i.full{background:#DDA068;box-shadow:0 0 6px rgba(221,160,104,.6)}
+  .pweek i.now{outline:1.5px solid #ECB881;outline-offset:1.5px}
+  html.ar .pweek{flex-direction:row-reverse}
+  html.ar .pcount{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>

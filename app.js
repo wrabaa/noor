@@ -35,15 +35,44 @@
   $('prDone').onclick=closePrayer; $('prDone2').onclick=closePrayer;
   $('prayerSheet').addEventListener('click',e=>{ if(e.target===$('prayerSheet')) closePrayer(); });          // a tap on the dark area closes it too
 
+  // ---- .11 Prayer tracker: setting prayLog {'YYYY-MM-DD': ['fajr','dhuhr',…]} (kept ~400 days, in Backup) ----
+  const FIVE=['fajr','dhuhr','asr','maghrib','isha'];
+  const prayedOn=k=>((S.settings.prayLog||{})[k]||[]).filter(n=>FIVE.includes(n));
+  const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+  function streak(now){
+    let d=addDays(now,0), n=0; if(prayedOn(dayKey(d)).length<5) d=addDays(d,-1);
+    while(prayedOn(dayKey(d)).length>=5 && n<1000){ n++; d=addDays(d,-1); }
+    return n;
+  }
+  function trackHtml(now){
+    const c=prayedOn(dayKey(now)).length, st=streak(now);
+    let dots=''; for(let i=6;i>=0;i--){ const d=addDays(now,-i), k=prayedOn(dayKey(d)).length;
+      dots+=`<i class="${k>=5?'full':k?'part':''}${i===0?' now':''}" title="${d.toLocaleDateString('en-GB',{weekday:'short'})} ${k}/5"></i>`; }
+    return `<div class="ptrack"><span class="pcount"><b>${c}</b>/5 today</span><span class="pweek" aria-hidden="true">${dots}</span><span class="pstreak">Streak <b>${st}</b></span></div>`;
+  }
+  async function togglePray(n){
+    const now=new Date(), t=Prayer.times(now,prayerPlace(),prayerOffs());
+    if(now.getHours()*60+now.getMinutes()<t[n]) return toast('Not time yet');
+    const k=dayKey(now), log={...(S.settings.prayLog||{})}, cur=prayedOn(k);
+    log[k]=cur.includes(n)?cur.filter(x=>x!==n):[...cur,n];
+    const keys=Object.keys(log).sort(); while(keys.length>400) delete log[keys.shift()];
+    S.settings.prayLog=log; renderHome();
+    if(log[k].length===5&&!cur.includes(n)) toast('5/5 today ✓');
+    try{ await RisenDB.setSetting('prayLog',log); }catch(e){ toast('Could not save: '+e.message); }
+  }
+
   // ---- The cards: add a new card by adding an entry here ----
   const TILES=[
     {title:'Ramadan', cls:'ramadan', html(){ return Ramadan.tileHtml(); }},
     {title:'Prayer', cls:'prayer', html(){       // .108 (Siza's Home only): the next prayer big with the minutes left, then the six times; the gear fine-tunes each time
       const now=new Date(), place=prayerPlace(), offs=prayerOffs(), t=Prayer.times(now,place,offs), nx=Prayer.next(now,place,offs), hj=Prayer.hijri(now,place,offs,S.settings.prayerHijri);
-      const cols=Prayer.NAMES.map(n=>`<div class="pcol${n===nx.name&&!nx.tomorrow?' next':''}${n==='sunrise'?' sun':''}"><span>${Prayer.LABEL[n]}</span><b>${Prayer.clock(t[n])}</b></div>`).join('');
+      const did=prayedOn(dayKey(now));        // .11 tracker: tap a prayer's time to tick it prayed (sunrise is not a prayer)
+      const cols=Prayer.NAMES.map(n=>n==='sunrise'
+        ?`<div class="pcol sun"><span>${Prayer.LABEL[n]}</span><b>${Prayer.clock(t[n])}</b><i class="pck"></i></div>`
+        :`<button type="button" class="pcol${n===nx.name&&!nx.tomorrow?' next':''}${did.includes(n)?' done':''}" data-pray="${n}" aria-pressed="${did.includes(n)}" aria-label="${Prayer.LABEL[n]}"><span>${Prayer.LABEL[n]}</span><b>${Prayer.clock(t[n])}</b><i class="pck">${did.includes(n)?'✓':''}</i></button>`).join('');
       return `<div class="wtools"><button type="button" class="wgear" data-prayer="set" aria-label="Prayer times settings"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
         <div class="pbody"><div class="pline"><div><div class="pnext">${Prayer.LABEL[nx.name]}${nx.tomorrow?' <small>tomorrow</small>':''}</div><div class="ptime">${Prayer.clock(nx.time)}</div></div><div class="pleft"><span>to go</span><b>${Prayer.left(nx.inMin)}</b></div></div>
-        <div class="prow">${cols}</div>${hj?`<div class="phij">${esc(hj)}</div>`:''}</div>`;
+        <div class="prow">${cols}</div>${trackHtml(now)}</div>`;
     }},
     {title:'Dhikr', cls:'dhikr', html(){ return Dhikr.tileHtml(); }},
     {title:'Quran', cls:'quran', html(){ return Quran.tileHtml(); }},
@@ -110,6 +139,7 @@
     const mt=e.target.closest('.tile.min'); if(mt){ toggleTile(mt.dataset.tile); return; }
     const dk=e.target.closest('[data-dhikr]'); if(dk){ Dhikr.click(dk); return; }
     const qn=e.target.closest('[data-quran]'); if(qn){ Quran.click(qn); return; }
+    const pr=e.target.closest('[data-pray]'); if(pr){ togglePray(pr.dataset.pray); return; }
     if(e.target.closest('[data-prayer]')){ openPrayer(); return; }
   };
 

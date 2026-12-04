@@ -33,7 +33,7 @@ const AR = {
   // Prayer sheet
   'Prayer times': 'مواقيت الصلاة', 'Tap − / + to move a time by one minute (hold to go faster). Everything saves by itself.':
     'اضغط − / + لتحريك الوقت دقيقة (اضغط مطوّلاً للإسراع). كل شيء يُحفظ تلقائياً.',
-  'Islamic date': 'التاريخ الهجري', 'move it if your month starts a day off': 'حرّكه إن بدأ الشهر عندك بفارق يوم', 'Place': 'المكان', 'tomorrow': 'غداً',
+  'Islamic date': 'التاريخ الهجري', 'move it if your month starts a day off': 'حرّكه إن بدأ الشهر عندك بفارق يوم', 'Place': 'المكان', 'Streak': 'متتالية', 'Not time yet': 'لم يحن الوقت بعد', '5/5 today ✓': '٥/٥ اليوم ✓', 'tomorrow': 'غداً',
   'USE MY LOCATION': 'استخدم موقعي', 'BAABDA': 'بعبدا', 'Your location': 'موقعي', 'Baabda, Lebanon': 'بعبدا، لبنان', '✓ Saved': '✓ حُفظ',
   'This phone cannot give a location': 'هذا الهاتف لا يعطي الموقع', 'Could not get the location (needs internet and permission)': 'تعذّر تحديد الموقع (يحتاج إنترنت وإذناً)',
   // Quran sheet
@@ -85,6 +85,7 @@ const PAT = [
   [/^Your location · (.+)$/, (_, c) => 'موقعي · \u2066' + c + '\u2069'], [/^Baabda, Lebanon · (.+)$/, (_, c) => 'بعبدا، لبنان · \u2066' + c + '\u2069'],
   [/^([+−-]?\d+) (min|days?)$/, (_, n, u) => n + ' ' + (u === 'min' ? 'د' : 'يوم')],
   [/^(\w+) one minute (earlier|later)$/, (_, p, w) => (AR[p] || p) + ' دقيقة ' + (w === 'earlier' ? 'قبل' : 'بعد')],
+  [/^\/5 today$/, () => '/5 اليوم'],
   [/^Could not save: (.*)$/, (_, e) => 'تعذّر الحفظ: ' + e], [/^Storage is not available: (.*)$/, (_, e) => 'التخزين غير متاح: ' + e]
 ];
 const I18N = (() => {

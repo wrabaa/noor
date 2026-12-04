@@ -1,4 +1,4 @@
-# QIYAM (was NOOR) — handoff for a new chat (4 Dec 2026, live release `2026-12-04.10`)
+# QIYAM (was NOOR) — handoff for a new chat (4 Dec 2026, live release `2026-12-04.11`)
 
 You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain words, real ideas: lead, and flag problems before they happen. Build only after my "go".
 **Start working at once. Do NOT re-read everything.** Read ONLY: repo `CLAUDE.md` (rules + release log), then this file.
@@ -32,7 +32,7 @@ You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain
 - Pick which upgrade we start with.
 
 ## The plan: upgrade list (Claude's suggested order 1 → 2 → 3)
-1. **Prayer tracker**: tick each of the 5 prayers, 5/5 today, streak, week dots.
+1. ~~Prayer tracker~~ DONE (`.11`): tap a prayer's time to tick it; 5/5 today, week dots, streak.
 2. **Qibla compass**: gold, turns with the phone (one compass permission tap on iPhone).
 3. **Ramadan mode** (Ramadan expected Mon 8 Feb 2027): Imsak / Iftar countdowns, fasting + Taraweeh ticks, last 10 nights with the odd nights marked, 30-day khatma goal (~20 pages a day).
 4. **Sunnah fasting card**: Mon / Thu, White Days (13–15), Arafah, Ashura.
