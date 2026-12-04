@@ -79,8 +79,8 @@
         <div class="prow">${cols}</div>${trackHtml(now)}</div>`;
     }},
     {title:'Quran', cls:'quran', html(){ return Quran.tileHtml(); }},
-    {title:'Qibla', cls:'qibla', html(){ return Qibla.tileHtml(); }},
     {title:'Dhikr', cls:'dhikr', html(){ return Dhikr.tileHtml(); }},
+    {title:'Qibla', cls:'qibla', html(){ return Qibla.tileHtml(); }},
   ];
   let homeDrawn=false, homeDay=dayKey(new Date());
   const tileText=html=>html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();

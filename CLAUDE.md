@@ -24,6 +24,7 @@ Once NOOR's look starts to change, these files will drift from RISEN: note here 
 - `2026-12-04.4` Brighter + eye candy: muted text #CDBFA9, accent lifted to gold-bronze #C9A86E, gold gradient Hijri headline, olive light in each card's top-left, gold glow on rings and big numbers, bronze card numbers (CSS in index.html <style> + styles.css colours).
 - `2026-12-04.5` Quran BY PAGE or BY JUZ (sheet switch). Setting `quranMode`; place always stored as a page (Juz mode = first page of the juz, from QPAGE_JUZ), goals `quranGoal` (pages) / `quranGoalJuz`; +1 JUZ / − one juz; hold +5 only in page mode. quran.js now CHANGED from RISEN.
 - `2026-12-04.6` ENGLISH / العربية switch (gear → Settings → Language; the gear sheet is now Settings: Language + Backup). `i18n.js`: setting `lang` in DB + localStorage `noor.lang`, switching reloads once; Arabic = dir rtl + every English text swapped from the `AR` table / `PAT` patterns by a MutationObserver, so card files stay English. Lebanese month names (كانون الثاني…), Western digits, no letter-spacing in Arabic. NEW TEXT IN ANY FILE = add its Arabic to `AR` (or `PAT` if it has numbers).
+- `2026-12-04.17` Card order: Ramadan · Prayer · Quran · Dhikr · Qibla (compass last, Siza).
 - `2026-12-04.16` Qibla card gets the carved lattice corner (104 px, top-right; left in Arabic).
 - `2026-12-04.15` Card order: Ramadan · Prayer · Quran · Qibla · Dhikr (Quran moved under Prayer).
 - `2026-12-04.14` Ramadan card: lattice removed (Siza), only the lantern stays. Dhikr card keeps its small lattice.
