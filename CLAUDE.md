@@ -10,7 +10,7 @@ Started from RISEN release 2026-12-03.6. These files are RISEN's own, UNCHANGED,
 `db.js` is NOOR's own but exposes `RisenDB.getSettings / setSetting` so the card files work as they are.
 `app.js` = the Home (5 cards, minimize chevron, peek line), the Prayer sheet code (copied from RISEN app.js) and the Backup sheet.
 Once NOOR's look starts to change, these files will drift from RISEN: note here which ones were changed.
-- CHANGED from RISEN: `styles.css` (colours, .2 / .4), `quran.js` (.5 Juz mode).
+- CHANGED from RISEN: `styles.css` (colours, .2 / .4), `quran.js` (.5 Juz mode, .18 Ramadan goal), `ramadan.js` (.18 Ramadan mode).
 
 ## Every release
 1. Bump `VERSION` in `sw.js` (YYYY-MM-DD.N); add any new file to `FILES` there.
@@ -24,6 +24,7 @@ Once NOOR's look starts to change, these files will drift from RISEN: note here 
 - `2026-12-04.4` Brighter + eye candy: muted text #CDBFA9, accent lifted to gold-bronze #C9A86E, gold gradient Hijri headline, olive light in each card's top-left, gold glow on rings and big numbers, bronze card numbers (CSS in index.html <style> + styles.css colours).
 - `2026-12-04.5` Quran BY PAGE or BY JUZ (sheet switch). Setting `quranMode`; place always stored as a page (Juz mode = first page of the juz, from QPAGE_JUZ), goals `quranGoal` (pages) / `quranGoalJuz`; +1 JUZ / − one juz; hold +5 only in page mode. quran.js now CHANGED from RISEN.
 - `2026-12-04.6` ENGLISH / العربية switch (gear → Settings → Language; the gear sheet is now Settings: Language + Backup). `i18n.js`: setting `lang` in DB + localStorage `noor.lang`, switching reloads once; Arabic = dir rtl + every English text swapped from the `AR` table / `PAT` patterns by a MutationObserver, so card files stay English. Lebanese month names (كانون الثاني…), Western digits, no letter-spacing in Arabic. NEW TEXT IN ANY FILE = add its Arabic to `AR` (or `PAT` if it has numbers).
+- `2026-12-04.18` RAMADAN MODE (upgrade #3, ramadan.js now CHANGED from RISEN): during Ramadan the card shows DAY n of 30 ring, the next of IFTAR (Maghrib) / IMSAK (Fajr − 10 min) with its time and a red countdown, days to Eid, FASTED + TARAWEEH tick buttons (setting `ramadanLog` {date: {f, t}}), a 30-day strip (copper = fasted, outline = today, dot = odd nights 21–29), and from day 20 a Laylat al-Qadr line. Quran daily goal becomes 20 pages / 1 juz during Ramadan (quran.js). Settings → Preview Ramadan mode (setting `ramadanPreview`) fakes day 23 to see it now. Minimized card shows the countdown.
 - `2026-12-04.17` Card order: Ramadan · Prayer · Quran · Dhikr · Qibla (compass last, Siza).
 - `2026-12-04.16` Qibla card gets the carved lattice corner (104 px, top-right; left in Arabic).
 - `2026-12-04.15` Card order: Ramadan · Prayer · Quran · Qibla · Dhikr (Quran moved under Prayer).
@@ -40,7 +41,7 @@ Once NOOR's look starts to change, these files will drift from RISEN: note here 
 - Upgrade list (4 Dec, Siza picks the order; my suggestion 1 → 2 → 3):
   1. ~~Prayer tracker~~ DONE .11
   2. ~~Qibla compass~~ DONE .12
-  3. Ramadan mode: Imsak / Iftar countdowns, fasting + Taraweeh ticks, last 10 nights (odd nights marked), 30-day khatma goal (~20 pages/day).
+  3. ~~Ramadan mode~~ DONE .18
   4. Sunnah fasting card: Mon/Thu, White Days 13–15, Arafah, Ashura.
   5. Asma al-Husna: 99 names with meanings, one a day on Home.
   6. Week summary: prayers, azkar, Quran pages.

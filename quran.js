@@ -17,7 +17,8 @@ const Quran = (() => {
   const page = () => Math.max(1, Math.min(LAST, Math.round(Number(S.settings.quranPage) || 1)));
   const surah = p => QSURAH_NAMES[QPAGE_SURAH[p - 1] - 1] || '';
   const juz = p => QPAGE_JUZ[p - 1] || 1;
-  const goal = () => mode() === 'juz' ? Math.max(0, Math.min(30, Math.round(Number(S.settings.quranGoalJuz) || 0))) : Math.max(0, Math.min(60, Math.round(Number(S.settings.quranGoal) || 0)));
+  // QIYAM .18: during Ramadan the daily goal is a khatma in 30 days (20 pages, or 1 juz), then back to his own goal
+  const goal = () => (typeof Ramadan !== 'undefined' && Ramadan.active()) ? (mode() === 'juz' ? 1 : 20) : mode() === 'juz' ? Math.max(0, Math.min(30, Math.round(Number(S.settings.quranGoalJuz) || 0))) : Math.max(0, Math.min(60, Math.round(Number(S.settings.quranGoal) || 0)));
   function day() { let d = S.settings.quranDay; if (!d || d.date !== todayKey()) d = { date: todayKey(), from: page() }; return d; }
   const readToday = () => mode() === 'juz' ? Math.max(0, juz(page()) - juz(day().from)) : Math.max(0, page() - day().from);
   const T = t => typeof L === 'function' ? L(t) : t;

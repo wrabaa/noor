@@ -70,6 +70,21 @@
   .pcol.next{background:linear-gradient(180deg,#EDBD8A,#C98A52);box-shadow:0 4px 10px rgba(0,0,0,.35)}
   .pcol.next span,.pcol.next b{color:#1A1310}
   .tile.min{background:var(--glass-tile)}
+  /* .18 Ramadan mode */
+  .rmode .rin small{margin:1px 0}
+  .rwhat{font:600 22px/1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#ECB881}
+  .rwhat em{font-style:normal;font-weight:500;font-size:16px;color:#CDB8A0;margin-left:4px}
+  .rcount{font:700 44px/1 Oswald,sans-serif;color:var(--clock-red)}
+  .rticks{display:flex;gap:10px;margin-top:16px}
+  .rtick{flex:1;min-height:42px;border-radius:999px;border:1px solid #DDA068;background:none;color:#ECB881;font:600 13px Oswald,sans-serif;letter-spacing:.1em;cursor:pointer;touch-action:manipulation}
+  .rtick.on{background:linear-gradient(180deg,#EDBD8A,#C98A52);border-color:transparent;color:#1A1310}
+  .rstrip i{position:relative}
+  .rstrip i.later{opacity:.55}
+  .rstrip i.odd::after{content:"";position:absolute;left:50%;top:-6px;width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:#ECB881}
+  .rqadr{margin-top:12px;font-size:13px;color:#ECB881}
+  html.ar .rcount,html.ar .rin{direction:ltr}
+  html.ar .rin small{direction:rtl;unicode-bidi:isolate}
+  html.ar .rwhat em{margin-left:0;margin-right:4px}
   /* .13 small AM / PM after the big next-prayer time */
   .ptime .pampm{margin-left:5px;font:600 15px Oswald,sans-serif;letter-spacing:.06em;color:#CDB8A0}
   html.ar .ptime{direction:ltr;text-align:right}
@@ -203,6 +218,9 @@
       <button class="prtopdone" type="button" id="bkDone">DONE</button>
       <div class="label" style="margin-top:18px">Language</div>
       <div class="segs qseg langseg" id="langSeg" role="tablist"><button type="button" role="tab" data-lang="en">ENGLISH</button><button type="button" role="tab" data-lang="ar" lang="ar">العربية</button></div>
+      <div class="label" style="margin-top:22px">Preview Ramadan mode</div>
+      <div class="segs qseg langseg" id="rprevSeg" role="tablist"><button type="button" role="tab" data-p="off">OFF</button><button type="button" role="tab" data-p="on">ON</button></div>
+      <p class="hint" style="margin-top:6px">Shows the Ramadan card as on day 23, to see it before Ramadan. Turn it off after.</p>
       <div class="label" style="margin-top:22px">Backup</div>
       <p style="margin-top:6px">QIYAM keeps everything on this phone only. Save a backup file now and then (to Files / iCloud), and use it to restore on a new phone.</p>
       <div class="bkbtns">

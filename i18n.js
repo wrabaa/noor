@@ -33,7 +33,10 @@ const AR = {
   // Prayer sheet
   'Prayer times': 'مواقيت الصلاة', 'Tap − / + to move a time by one minute (hold to go faster). Everything saves by itself.':
     'اضغط − / + لتحريك الوقت دقيقة (اضغط مطوّلاً للإسراع). كل شيء يُحفظ تلقائياً.',
-  'Islamic date': 'التاريخ الهجري', 'move it if your month starts a day off': 'حرّكه إن بدأ الشهر عندك بفارق يوم', 'Place': 'المكان', 'AM': 'ص', 'PM': 'م', 'Qibla': 'القبلة', 'from North': 'من الشمال', 'START COMPASS': 'شغّل البوصلة', 'Hold the phone flat': 'أمسك الهاتف مسطّحاً',
+  'Islamic date': 'التاريخ الهجري', 'move it if your month starts a day off': 'حرّكه إن بدأ الشهر عندك بفارق يوم', 'Place': 'المكان', 'Iftar': 'الإفطار', 'Imsak': 'الإمساك', 'FASTED': 'صُمت', 'TARAWEEH': 'التراويح', 'to Eid': 'على العيد', 'Eid tomorrow': 'العيد غداً',
+  'PREVIEW': 'معاينة', 'Odd night tonight: seek Laylat al-Qadr': 'الليلة وتر: تحرَّ ليلة القدر', 'The last 10 nights': 'العشر الأواخر',
+  'Preview Ramadan mode': 'معاينة وضع رمضان', 'OFF': 'إيقاف', 'ON': 'تشغيل', 'IFTAR': 'الإفطار', 'IMSAK': 'الإمساك',
+  'Shows the Ramadan card as on day 23, to see it before Ramadan. Turn it off after.': 'يعرض بطاقة رمضان كأنه اليوم ٢٣، لتراها قبل رمضان. أوقفه بعدها.', 'AM': 'ص', 'PM': 'م', 'Qibla': 'القبلة', 'from North': 'من الشمال', 'START COMPASS': 'شغّل البوصلة', 'Hold the phone flat': 'أمسك الهاتف مسطّحاً',
   'Facing the Qibla ✓': 'أنت باتجاه القبلة ✓', 'This phone has no compass': 'هذا الهاتف بلا بوصلة', 'Compass permission was not given': 'لم يُسمح باستخدام البوصلة',
   'No compass reading on this device': 'لا قراءة للبوصلة على هذا الجهاز', 'km to Makkah': 'كم إلى مكة', 'Turn right': 'استدر يميناً', 'Turn left': 'استدر يساراً', 'Streak': 'متتالية', 'Not time yet': 'لم يحن الوقت بعد', '5/5 today ✓': '٥/٥ اليوم ✓', 'tomorrow': 'غداً',
   'USE MY LOCATION': 'استخدم موقعي', 'BAABDA': 'بعبدا', 'Your location': 'موقعي', 'Baabda, Lebanon': 'بعبدا، لبنان', '✓ Saved': '✓ حُفظ',
@@ -91,6 +94,8 @@ const PAT = [
   [/^([\d,]+) km to Makkah$/, (_, n) => n + ' كم إلى مكة'],
   [/^(Turn right|Turn left) (\d+)°$/, (_, t, n) => (t === 'Turn right' ? 'استدر يميناً ' : 'استدر يساراً ') + n + '°'],
   [/^(\d+)° · Qibla$/, (_, n) => n + '° · القبلة'],
+  [/^of (\d+)$/, (_, n) => 'من ' + n],
+  [/^(\d+) (days?) to Eid$/, (_, n, u) => n + ' ' + AR[u] + ' على العيد'],
   [/^Could not save: (.*)$/, (_, e) => 'تعذّر الحفظ: ' + e], [/^Storage is not available: (.*)$/, (_, e) => 'التخزين غير متاح: ' + e]
 ];
 const I18N = (() => {

@@ -147,6 +147,7 @@
     const mt=e.target.closest('.tile.min'); if(mt){ toggleTile(mt.dataset.tile); return; }
     const dk=e.target.closest('[data-dhikr]'); if(dk){ Dhikr.click(dk); return; }
     const qn=e.target.closest('[data-quran]'); if(qn){ Quran.click(qn); return; }
+    const rm=e.target.closest('[data-rmd]'); if(rm){ Ramadan.click(rm); return; }
     const qb=e.target.closest('[data-qibla]'); if(qb){ Qibla.click(qb); return; }
     const pr=e.target.closest('[data-pray]'); if(pr){ togglePray(pr.dataset.pray); return; }
     if(e.target.closest('[data-prayer]')){ openPrayer(); return; }
@@ -155,7 +156,9 @@
   // ---- Backup (the gear at the top right): every NOOR setting to one JSON file, and back ----
   const paintLang=()=>document.querySelectorAll('#langSeg button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.lang===I18N.lang)));
   $('langSeg').onclick=e=>{ const b=e.target.closest('[data-lang]'); if(b) I18N.setLang(b.dataset.lang); };
-  const openBackup=()=>{ paintLang(); $('backupSheet').hidden=false; };
+  const paintPrev=()=>document.querySelectorAll('#rprevSeg button').forEach(b=>b.setAttribute('aria-selected',String((b.dataset.p==='on')===!!S.settings.ramadanPreview)));
+  $('rprevSeg').onclick=async e=>{ const b=e.target.closest('[data-p]'); if(!b) return; S.settings.ramadanPreview=b.dataset.p==='on'; paintPrev(); renderHome(); try{ await RisenDB.setSetting('ramadanPreview',S.settings.ramadanPreview); }catch(_){} };
+  const openBackup=()=>{ paintLang(); paintPrev(); $('backupSheet').hidden=false; };
   const closeBackup=()=>{ $('backupSheet').hidden=true; };
   $('gearBtn').onclick=openBackup; $('bkDone').onclick=closeBackup;
   $('backupSheet').addEventListener('click',e=>{ if(e.target===$('backupSheet')) closeBackup(); });
