@@ -8,7 +8,7 @@ Siza is not a developer: short plain answers, flag problems before building, bui
 Started from RISEN release 2026-12-03.6. These files are RISEN's own, UNCHANGED, so fixes can be copied either way:
 `shared.js`, `prayer.js`, `dhikr.js`, `quran.js`, `ramadan.js`, `styles.css` (NOOR-only styles sit in a <style> block in index.html).
 `db.js` is NOOR's own but exposes `RisenDB.getSettings / setSetting` so the card files work as they are.
-`app.js` = the Home (4 cards, minimize chevron, peek line), the Prayer sheet code (copied from RISEN app.js) and the Backup sheet.
+`app.js` = the Home (5 cards, minimize chevron, peek line), the Prayer sheet code (copied from RISEN app.js) and the Backup sheet.
 Once NOOR's look starts to change, these files will drift from RISEN: note here which ones were changed.
 - CHANGED from RISEN: `styles.css` (colours, .2 / .4), `quran.js` (.5 Juz mode).
 
@@ -24,6 +24,8 @@ Once NOOR's look starts to change, these files will drift from RISEN: note here 
 - `2026-12-04.4` Brighter + eye candy: muted text #CDBFA9, accent lifted to gold-bronze #C9A86E, gold gradient Hijri headline, olive light in each card's top-left, gold glow on rings and big numbers, bronze card numbers (CSS in index.html <style> + styles.css colours).
 - `2026-12-04.5` Quran BY PAGE or BY JUZ (sheet switch). Setting `quranMode`; place always stored as a page (Juz mode = first page of the juz, from QPAGE_JUZ), goals `quranGoal` (pages) / `quranGoalJuz`; +1 JUZ / − one juz; hold +5 only in page mode. quran.js now CHANGED from RISEN.
 - `2026-12-04.6` ENGLISH / العربية switch (gear → Settings → Language; the gear sheet is now Settings: Language + Backup). `i18n.js`: setting `lang` in DB + localStorage `noor.lang`, switching reloads once; Arabic = dir rtl + every English text swapped from the `AR` table / `PAT` patterns by a MutationObserver, so card files stay English. Lebanese month names (كانون الثاني…), Western digits, no letter-spacing in Arabic. NEW TEXT IN ANY FILE = add its Arabic to `AR` (or `PAT` if it has numbers).
+- `2026-12-04.13` 12-hour clock (Siza): every prayer time without AM/PM (`clk12` in app.js, card row + Prayer sheet); only the big next-prayer time has a small AM / PM (`.pampm`, Arabic ص / م). The 'to go' countdown is unchanged.
+- `2026-12-04.12` QIBLA card (upgrade #2, `qibla.js`, 3rd card after Prayer): great-circle bearing + km to the Kaaba from the Prayer place (Baabda = 162°, 1,443 km). START COMPASS asks iPhone motion permission (tap), dial turns with the phone (webkitCompassHeading / deviceorientationabsolute), Kaaba marker on the dial, needle at the top; within ±5° the dial glows 'Facing the Qibla ✓', else 'Turn right/left N°'. Stops when the app is hidden. Nothing saved.
 - `2026-12-04.11` PRAYER TRACKER (upgrade #1): tap a prayer's time on the Prayer card to tick it prayed (✓ under it; only once its time has come, else 'Not time yet'; tap again to untick; Sunrise is not a prayer). Under the row: 'N/5 today', 7 week dots (full = 5/5, half = some, today outlined) and Streak (days in a row with 5/5, counted from today if done else from yesterday). Setting `prayLog` {date: [names]}, last 400 days, in Backup. The Hijri line under the times is gone (it is the Home headline).
 - `2026-12-04.10` App renamed NOOR → QIYAM (قيام) on screen, home-screen name, manifest, backup file (`qiyam-backup-…`, app:'qiyam'; old 'noor' backups still restore). Kept on purpose: repo/link `noor`, database name 'noor', localStorage `noor.lang` (renaming those would lose data on the phone).
 - `2026-12-04.9` Prayer 'to go' countdown in Ferrari red #FF2800 (`--clock-red`).
@@ -33,7 +35,7 @@ Once NOOR's look starts to change, these files will drift from RISEN: note here 
 ## Ideas (wait for Siza's go)
 - Upgrade list (4 Dec, Siza picks the order; my suggestion 1 → 2 → 3):
   1. ~~Prayer tracker~~ DONE .11
-  2. Qibla compass (gold, turns with the phone; iPhone compass permission tap).
+  2. ~~Qibla compass~~ DONE .12
   3. Ramadan mode: Imsak / Iftar countdowns, fasting + Taraweeh ticks, last 10 nights (odd nights marked), 30-day khatma goal (~20 pages/day).
   4. Sunnah fasting card: Mon/Thu, White Days 13–15, Arafah, Ashura.
   5. Asma al-Husna: 99 names with meanings, one a day on Home.

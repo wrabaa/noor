@@ -3,6 +3,10 @@
 // and shared.js are RISEN's own files, unchanged; the Prayer card's code below is copied from RISEN's app.js.
   const S={settings:{}};
   function toast(msg){const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
+  // .13 12-hour clock (Siza): times without AM/PM; only the big next-prayer time gets a small AM / PM
+  const mod=m=>((Math.round(m)%1440)+1440)%1440;
+  const clk12=m=>{ m=mod(m); return (Math.floor(m/60)%12||12)+':'+String(m%60).padStart(2,'0'); };
+  const ampm=m=>mod(m)<720?'AM':'PM';
   const dayKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 
   // ---- Prayer times (.108, me.html only): the settings are `prayerOffsets` {fajr:+2,…} (minutes, any number), `prayerHijri` (±days), `prayerLat` / `prayerLon` (default Baabda) ----
@@ -11,7 +15,7 @@
   const savePrayer=(k,v)=>{ S.settings[k]=v; RisenDB.setSetting(k,v).then(()=>savedFlash('prSaved')).catch(e=>toast('Could not save: '+e.message)); };
   function paintPrayer(){
     const o=prayerOffs(), t=Prayer.times(new Date(),prayerPlace(),o);
-    $('prList').innerHTML=Prayer.NAMES.map(n=>{ const v=Number(o[n])||0; return `<div class="prrow"><div class="prname"><b>${Prayer.LABEL[n]}</b><span>${Prayer.clock(t[n])}</span></div><button type="button" class="stepbtn sm" data-pr="${n}" data-d="-1" aria-label="${Prayer.LABEL[n]} one minute earlier">&minus;</button><div class="prval${v?' on':''}">${v>0?'+':''}${v} min</div><button type="button" class="stepbtn sm" data-pr="${n}" data-d="1" aria-label="${Prayer.LABEL[n]} one minute later">+</button></div>`; }).join('');
+    $('prList').innerHTML=Prayer.NAMES.map(n=>{ const v=Number(o[n])||0; return `<div class="prrow"><div class="prname"><b>${Prayer.LABEL[n]}</b><span>${clk12(t[n])}</span></div><button type="button" class="stepbtn sm" data-pr="${n}" data-d="-1" aria-label="${Prayer.LABEL[n]} one minute earlier">&minus;</button><div class="prval${v?' on':''}">${v>0?'+':''}${v} min</div><button type="button" class="stepbtn sm" data-pr="${n}" data-d="1" aria-label="${Prayer.LABEL[n]} one minute later">+</button></div>`; }).join('');
     const a=Number(S.settings.prayerHijri)||0; $('prHijri').textContent=(a>0?'+':'')+a+' day'+(Math.abs(a)===1?'':'s');
     $('prHijriDate').textContent=Prayer.hijri(new Date(),prayerPlace(),o,a);
     const p=prayerPlace(); $('prPlace').textContent=(S.settings.prayerLat!=null?'Your location':'Baabda, Lebanon')+' · '+p.lat.toFixed(2)+', '+p.lon.toFixed(2);
@@ -68,12 +72,13 @@
       const now=new Date(), place=prayerPlace(), offs=prayerOffs(), t=Prayer.times(now,place,offs), nx=Prayer.next(now,place,offs), hj=Prayer.hijri(now,place,offs,S.settings.prayerHijri);
       const did=prayedOn(dayKey(now));        // .11 tracker: tap a prayer's time to tick it prayed (sunrise is not a prayer)
       const cols=Prayer.NAMES.map(n=>n==='sunrise'
-        ?`<div class="pcol sun"><span>${Prayer.LABEL[n]}</span><b>${Prayer.clock(t[n])}</b><i class="pck"></i></div>`
-        :`<button type="button" class="pcol${n===nx.name&&!nx.tomorrow?' next':''}${did.includes(n)?' done':''}" data-pray="${n}" aria-pressed="${did.includes(n)}" aria-label="${Prayer.LABEL[n]}"><span>${Prayer.LABEL[n]}</span><b>${Prayer.clock(t[n])}</b><i class="pck">${did.includes(n)?'✓':''}</i></button>`).join('');
+        ?`<div class="pcol sun"><span>${Prayer.LABEL[n]}</span><b>${clk12(t[n])}</b><i class="pck"></i></div>`
+        :`<button type="button" class="pcol${n===nx.name&&!nx.tomorrow?' next':''}${did.includes(n)?' done':''}" data-pray="${n}" aria-pressed="${did.includes(n)}" aria-label="${Prayer.LABEL[n]}"><span>${Prayer.LABEL[n]}</span><b>${clk12(t[n])}</b><i class="pck">${did.includes(n)?'✓':''}</i></button>`).join('');
       return `<div class="wtools"><button type="button" class="wgear" data-prayer="set" aria-label="Prayer times settings"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
-        <div class="pbody"><div class="pline"><div><div class="pnext">${Prayer.LABEL[nx.name]}${nx.tomorrow?' <small>tomorrow</small>':''}</div><div class="ptime">${Prayer.clock(nx.time)}</div></div><div class="pleft"><span>to go</span><b>${Prayer.left(nx.inMin)}</b></div></div>
+        <div class="pbody"><div class="pline"><div><div class="pnext">${Prayer.LABEL[nx.name]}${nx.tomorrow?' <small>tomorrow</small>':''}</div><div class="ptime">${clk12(nx.time)}<small class="pampm">${ampm(nx.time)}</small></div></div><div class="pleft"><span>to go</span><b>${Prayer.left(nx.inMin)}</b></div></div>
         <div class="prow">${cols}</div>${trackHtml(now)}</div>`;
     }},
+    {title:'Qibla', cls:'qibla', html(){ return Qibla.tileHtml(); }},
     {title:'Dhikr', cls:'dhikr', html(){ return Dhikr.tileHtml(); }},
     {title:'Quran', cls:'quran', html(){ return Quran.tileHtml(); }},
   ];
@@ -88,6 +93,7 @@
       const e=x=>esc(String(x));
       if(t.title==='Prayer'){ const now=new Date(), nx=Prayer.next(now,prayerPlace(),prayerOffs()); return {red:true,html:'<small>to go</small> '+Prayer.left(nx.inMin)}; }
       if(t.title==='Ramadan'){ const r=Ramadan.peek(); return r?{html:`${r.n}<small>${r.w}</small>`,center:true,red:r.red}:null; }
+      if(t.title==='Qibla') return {html:e(Qibla.peek())};
       if(t.title==='Dhikr') return {html:e(Dhikr.peek())};
       if(t.title==='Quran') return {html:e(Quran.peek())};
     }catch(_){}
@@ -108,6 +114,7 @@
     const art=document.querySelector('#tiles [data-tile="'+title+'"]'); if(!art) return;
     art.outerHTML=tileHtml(TILES[i],i); const n=document.querySelector('#tiles [data-tile="'+title+'"]');
     if(n&&!n.classList.contains('min')){ n.classList.add('tileopen'); Motion.count(n,380); }
+    Qibla.after();
   }
   // the headline: Hijri date, the year part in copper (.7)
   function paintHello(now){
@@ -122,6 +129,7 @@
     homeDay=dayKey(now);
     $('tiles').classList.toggle('still',homeDrawn); homeDrawn=true;
     $('tiles').innerHTML=TILES.map((t,i)=>tileHtml(t,i)).join('');
+    Qibla.after();
   }
   function renderHome(){ drawHome(); }
   // the minute timer: a card is redrawn only when what it says has really changed; a new day redraws everything
@@ -139,6 +147,7 @@
     const mt=e.target.closest('.tile.min'); if(mt){ toggleTile(mt.dataset.tile); return; }
     const dk=e.target.closest('[data-dhikr]'); if(dk){ Dhikr.click(dk); return; }
     const qn=e.target.closest('[data-quran]'); if(qn){ Quran.click(qn); return; }
+    const qb=e.target.closest('[data-qibla]'); if(qb){ Qibla.click(qb); return; }
     const pr=e.target.closest('[data-pray]'); if(pr){ togglePray(pr.dataset.pray); return; }
     if(e.target.closest('[data-prayer]')){ openPrayer(); return; }
   };

@@ -1,4 +1,4 @@
-# QIYAM (was NOOR) — handoff for a new chat (4 Dec 2026, live release `2026-12-04.11`)
+# QIYAM (was NOOR) — handoff for a new chat (4 Dec 2026, live release `2026-12-04.13`)
 
 You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain words, real ideas: lead, and flag problems before they happen. Build only after my "go".
 **Start working at once. Do NOT re-read everything.** Read ONLY: repo `CLAUDE.md` (rules + release log), then this file.
@@ -24,6 +24,7 @@ You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain
 - `.5` Quran BY PAGE or BY JUZ (✏️ on the Quran card).
 - `.6` Language switch ENGLISH / العربية (gear → Settings). Arabic = right-to-left, Lebanese month names. Any new text needs its Arabic in `i18n.js`.
 - `.7`–`.9` WARM look from my mockup: peach sunset page, black cards with copper rim, my GPT pictures (mosque header, lantern, lattice), countdown in Ferrari red.
+- `.13` Prayer times in 12-hour format; only the big next-prayer time shows a small AM / PM.
 - `.10` Renamed to **QIYAM** (قيام). Repo and link still `noor`.
 - Colours: fine for now. We MAY change them later, but not yet.
 
@@ -33,7 +34,7 @@ You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain
 
 ## The plan: upgrade list (Claude's suggested order 1 → 2 → 3)
 1. ~~Prayer tracker~~ DONE (`.11`): tap a prayer's time to tick it; 5/5 today, week dots, streak.
-2. **Qibla compass**: gold, turns with the phone (one compass permission tap on iPhone).
+2. ~~Qibla compass~~ DONE (`.12`): 162° from Baabda, turns with the phone, glows when facing Makkah.
 3. **Ramadan mode** (Ramadan expected Mon 8 Feb 2027): Imsak / Iftar countdowns, fasting + Taraweeh ticks, last 10 nights with the odd nights marked, 30-day khatma goal (~20 pages a day).
 4. **Sunnah fasting card**: Mon / Thu, White Days (13–15), Arafah, Ashura.
 5. **Asma al-Husna**: 99 names with meanings, one a day on Home.
