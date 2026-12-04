@@ -2,14 +2,14 @@
   /* Fonts live in the app (Oswald and Inter, SIL Open Font License), so they work offline from the first launch */
   @font-face{font-family:Oswald;font-weight:200 700;font-display:swap;src:url(assets/fonts/oswald.woff2) format("woff2")}
   @font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter.woff2) format("woff2")}
-  :root{--topb:calc(env(safe-area-inset-top) + 60px);--bg:#191C1B;--card:#222826;--line:#303D32;--text:#F5F2EB;--muted:#A99B89;--volt:#A58A62;--tabh:64px;
+  :root{--topb:calc(env(safe-area-inset-top) + 60px);--bg:#191C1B;--card:#222826;--line:#303D32;--text:#F5F2EB;--muted:#CDBFA9;--volt:#C9A86E;--tabh:64px;
     --tabb:max(12px,calc(env(safe-area-inset-bottom) - 12px));   /* gap under the floating tab bar (above the home bar) */
     --tabspace:calc(var(--tabb) + var(--tabh) + 28px);          /* bottom padding every screen needs so the last item clears the bar */
     --glass:rgba(34,40,37,.84);--glass-hi:rgba(255,255,255,.1);   /* tab bar: dark enough that a lime button scrolling under it only shows as a faint hint */
     /* Supporting colours (not brand colours: greys for depth, and one red for destructive actions only) */
     --danger:#FF6B6B;     /* delete / reset */
     --clock-red:#D8CBB8;
-    --tasbih-orange:#C9A46A;  /* .144 the tasbih ring from 65 % of its target (DHIKR card, Siza's Home) */
+    --tasbih-orange:#E2C27E;  /* .144 the tasbih ring from 65 % of its target (DHIKR card, Siza's Home) */
     --tasbih-red:#B5523F;
     --ramadan-red:#B5523F;    /* .154 the Ramadan count in its last 30 days */     /* .144 the tasbih ring at its target (it turns from orange to this from 80 %) */  /* the minutes-to-go number on the PRAYER card (.109) */
     --live:#E5252A;       /* the LIVE tag on Home's CLASSES tile only (.88) */
@@ -17,15 +17,15 @@
     --press:#2A312D;      /* a card while it is pressed */
     --dash:#3E4A42;       /* dashed and quiet borders */
     --mid:#4C564F;        /* planned-day ring, missed dot */
-    --dim:#5F6862;        /* placeholders, empty icons */
-    --faint:#727A74;      /* tiny day letters */
+    --dim:#7A837D;        /* placeholders, empty icons */
+    --faint:#9A9F9A;      /* tiny day letters */
     --off:#2C3330;        /* "not scheduled" dot */
-    --soft:#E9E0D3;       /* intro tagline */
+    --soft:#F0E8DC;       /* intro tagline */
     --soft2:#D8CBB8;      /* text over a photo card */
-    --volt-press:#8F7652; /* volt while pressed */
+    --volt-press:#A98C5A; /* volt while pressed */
     /* Design pass (.54): depth and glass. Cards = hairline + faint top light + soft shadow; glass = translucent dark + blur. */
     --bg-top:#222A26;                 /* top of the background gradient */
-    --glow:rgba(48,61,50,.45);       /* the almost invisible lime glow behind the hero area (never more than 4%) */
+    --glow:rgba(201,168,110,.10);       /* the almost invisible lime glow behind the hero area (never more than 4%) */
     --hairline:rgba(255,255,255,.08); /* 1px edge of cards and glass */
     --hilite:rgba(255,255,255,.06);   /* faint light edge along the top of a card or glass */
     --shadow:rgba(0,0,0,.45);         /* soft shadow under cards */
@@ -34,13 +34,13 @@
     --chip:rgba(25,28,27,.55);        /* small label chips that sit on a photo (NEXT UP); also the dim behind the role card */
     --scrim:rgba(25,28,27,.92);       /* .134: the dark cover behind the role card on a phone that cannot blur */
     --glass-solid:rgba(34,40,37,.97); /* what glass becomes when the browser cannot blur */
-    --volt-glow:rgba(165,138,98,.22);  /* soft lime glow under the ONE primary button and the active tab icon */
+    --volt-glow:rgba(201,168,110,.22);  /* soft lime glow under the ONE primary button and the active tab icon */
     --bg-grad:radial-gradient(75% 42% at 14% 0%,var(--glow),transparent 72%),radial-gradient(130% 58% at 50% 0%,var(--bg-top),var(--bg) 78%);
-    --volt-flash:rgba(165,138,98,.2);  /* the short lime flash on a set row when its tick is pressed */
+    --volt-flash:rgba(201,168,110,.2);  /* the short lime flash on a set row when its tick is pressed */
     --ease:cubic-bezier(.32,.72,0,1); /* the iOS curve for pages and sheets */
     --spring:cubic-bezier(.34,1.56,.64,1); /* a button springing back after a press */
-    --volt-tint:rgba(165,138,98,.14);   /* the lime tint on the 01 TRAINING tile (a gradient; an exercise image comes later) */
-    --volt-edge:rgba(165,138,98,.22);   /* its edge */
+    --volt-tint:rgba(201,168,110,.14);   /* the lime tint on the 01 TRAINING tile (a gradient; an exercise image comes later) */
+    --volt-edge:rgba(201,168,110,.22);   /* its edge */
     --glass-tile:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 45%),rgba(34,40,37,.7);   /* Home tiles: frosted, no blur needed */
     --r-card:20px;
     --card-depth:inset 0 1px 0 var(--hilite),0 8px 24px var(--shadow);
@@ -72,7 +72,7 @@
   /* ENTER: tap anywhere on the intro enters (the look of ENTER is to be redesigned later, IDEAS.md item 3). The real button stays hidden for keyboard / VoiceOver. */
   #login{position:absolute;z-index:0;left:0;top:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;overflow:hidden}      /* the real button stays for keyboard / VoiceOver */
   #intro{cursor:pointer;-webkit-tap-highlight-color:transparent}
-  @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(165,138,98,0)}50%{box-shadow:0 0 22px 2px rgba(165,138,98,.5)}}
+  @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(201,168,110,0)}50%{box-shadow:0 0 22px 2px rgba(201,168,110,.5)}}
   @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
   @keyframes fade{from{opacity:0}to{opacity:1}}
   /* APP shell: each view scrolls on its own, tab bar stays put */
@@ -241,7 +241,7 @@
   .tick{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer}
   .tick svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
   .setrow.done .tick{background:var(--volt);border-color:var(--volt);color:var(--bg)}
-  .setrow.done .num{border-color:rgba(165,138,98,.35)}
+  .setrow.done .num{border-color:rgba(201,168,110,.35)}
   .setrow.done .n{color:var(--volt)}
   .addset{margin-top:10px;min-height:44px}
   .setbtns{display:flex;gap:10px;margin-top:10px}
@@ -266,7 +266,7 @@
   .restbar button:active{background:var(--line)}
   .restbar.zero{animation:flash .5s ease-in-out 8 alternate;border-color:var(--volt)}
   .restbar.zero .cd{color:var(--volt)}
-  @keyframes flash{from{background:rgba(34,40,37,.88)}to{background:rgba(165,138,98,.32)}}
+  @keyframes flash{from{background:rgba(34,40,37,.88)}to{background:rgba(201,168,110,.32)}}
   #app.resting .view{padding-bottom:calc(var(--tabspace) + 72px)}
 
   /* Plan editing */
