@@ -239,6 +239,7 @@
   const paintPrev=()=>document.querySelectorAll('#rprevSeg button').forEach(b=>b.setAttribute('aria-selected',String((b.dataset.p==='on')===!!S.settings.ramadanPreview)));
   $('rprevSeg').onclick=async e=>{ const b=e.target.closest('[data-p]'); if(!b) return; S.settings.ramadanPreview=b.dataset.p==='on'; paintPrev(); renderHome(); try{ await RisenDB.setSetting('ramadanPreview',S.settings.ramadanPreview); }catch(_){} };
   $('arrBtn').onclick=()=>{ closeBackup(); startArrange(); };
+  $('appVer').textContent='QIYAM · '+(self.QIYAM_VERSION||'');
   const openBackup=()=>{ paintLang(); paintPrev(); $('backupSheet').hidden=false; };
   const closeBackup=()=>{ $('backupSheet').hidden=true; };
   $('gearBtn').onclick=openBackup; $('bkDone').onclick=closeBackup;
