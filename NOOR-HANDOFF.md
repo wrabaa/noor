@@ -49,6 +49,13 @@ You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain
 - ~~Drag cards~~ DONE (`.23`): hold a card's title, or Settings → ARRANGE CARDS, drag, DONE.
 - Maybe: a new look beyond colours.
 
+## BIG PICTURE (Siza, 4 Dec): one code base, everywhere
+- **QIYAM is the lab** (wrabaa.github.io/noor): the full, pretty version. Ideas are tried here first.
+- **RISEN gets the same code, in RISEN's look** (in progress, 4 Dec): on Siza's me.html the Islamic cards leave Home; a crescent icon in the floating tab bar opens the Islamic page `risen/qiyam/`. That page LOADS QIYAM's own files from `/noor/` (same site), so every fix in QIYAM reaches RISEN by itself. Look = RISEN (black, lime, Oswald), no pictures. Data = RISEN's own database (his tasbih, Quran page, azkar, prayer settings carry over and are in RISEN's backup).
+- **Shared code YES, shared taps NO:** on iPhone every home-screen icon has its own locked storage, so ticks in RISEN do not show in the QIYAM icon (and back). Daily use = RISEN.
+- **Later: sync through the Raspberry Pi** (Siza: "we are making everything, even the Pi"): a small server on his Pi that both apps talk to, so data follows him across icons / phones. Separate project, plan it with Siza first.
+- Rule for QIYAM code from now on: keep card LAYOUT in `components.css` (no fixed colours, use the variables), and the QIYAM look in `theme-warm.css`, so RISEN can load the cards without the peach / copper / pictures.
+
 ## Worldwide (`.27`)
 - Prayer times work anywhere: auto location on open (> 30 km moved), method picked by region (18 methods, Muslim World League elsewhere), Hanafi Asr option, high-latitude + midnight-sun rules. Prayer settings: method / Asr / auto location ON-OFF. BAABDA button = back home, auto OFF.
 

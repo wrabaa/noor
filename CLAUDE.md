@@ -12,6 +12,13 @@ Started from RISEN release 2026-12-03.6. These files are RISEN's own, UNCHANGED,
 Once NOOR's look starts to change, these files will drift from RISEN: note here which ones were changed.
 - CHANGED from RISEN: `styles.css` (colours, .2 / .4), `quran.js` (.5 Juz mode, .18 Ramadan goal), `ramadan.js` (.18 Ramadan mode), `prayer.js` (.27 worldwide).
 
+## Shared with RISEN (4 Dec, Siza)
+RISEN's `qiyam/` page (repo wrabaa/risen, Siza's me.html, crescent in the tab bar) LOADS this repo's files from `/noor/` (same site wrabaa.github.io): every change here reaches RISEN by itself. So:
+- Never rename / remove a QIYAM file or a global (`Prayer`, `Dhikr`, `Quran`, `Ramadan`, `Qibla`, `Fasting`, `Asma`, `Week`, `I18N`, `L`, `RisenDB` API) without fixing RISEN's loader too.
+- Card layout CSS goes in `components.css` using variables (`--acc`, `--acc2`, `--ink`…), never fixed copper; the QIYAM look (peach, copper, pictures) goes in `theme-warm.css`.
+- Settings keys are shared with RISEN's database there: `homeOrder` / `homeCollapsed` / `lang` are renamed by RISEN's loader (q…) so they don't clash with RISEN's own Home.
+- Data does NOT sync between the two icons (iPhone keeps each icon's storage apart). A Raspberry Pi sync server is planned later.
+
 ## Every release
 1. Bump the number in `version.js` (YYYY-MM-DD.N) — sw.js and Settings read it; add any new file to `FILES` in `sw.js`.
 2. Test in headless Chrome at 390 and 375 wide (`service_workers='block'`).
