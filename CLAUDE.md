@@ -9,6 +9,7 @@ Started from RISEN release 2026-12-03.6. These files are RISEN's own, UNCHANGED,
 `db.js` is NOOR's own but exposes `RisenDB.getSettings / setSetting` so the card files work as they are.
 `app.js` = the Home (4 cards, minimize chevron, peek line), the Prayer sheet code (copied from RISEN app.js) and the Backup sheet.
 Once NOOR's look starts to change, these files will drift from RISEN: note here which ones were changed.
+- CHANGED from RISEN: `styles.css` (colours only, .2: palette "Ramadan 2026 — Modern Luxury").
 
 ## Every release
 1. Bump `VERSION` in `sw.js` (YYYY-MM-DD.N); add any new file to `FILES` there.
@@ -17,7 +18,8 @@ Once NOOR's look starts to change, these files will drift from RISEN: note here 
 
 ## Log
 - `2026-12-04.1` First release: Ramadan · Prayer · Dhikr · Quran cards, Hijri date as the Home headline, Backup (export / import JSON), lime crescent icon.
+- `2026-12-04.2` Palette "Ramadan 2026 — Modern Luxury": bg Obsidian #191C1B, cards #222826, lines Deep Olive #303D32, text Porcelain #F5F2EB, muted Warm Taupe #A99B89, accent Muted Bronze #A58A62 (was lime), soft Soft Sand #E9E0D3 / Oat Beige #D8CBB8; tasbih ring bronze → gold #C9A46A (65 %) → muted red #B5523F; prayer 'to go' Oat Beige; icon crescent bronze on Obsidian (placeholder until Siza sends his icon).
 
 ## Ideas (wait for Siza's go)
-- New colours and look (Siza: "change the colours a bit, maybe the look").
+- Siza's own icon (he sends it). Maybe a new look beyond colours. Sage #899486 not used yet.
 - Expand the Islamic cards.
