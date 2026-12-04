@@ -78,9 +78,9 @@
         <div class="pbody"><div class="pline"><div><div class="pnext">${Prayer.LABEL[nx.name]}${nx.tomorrow?' <small>tomorrow</small>':''}</div><div class="ptime">${clk12(nx.time)}<small class="pampm">${ampm(nx.time)}</small></div></div><div class="pleft"><span>to go</span><b>${Prayer.left(nx.inMin)}</b></div></div>
         <div class="prow">${cols}</div>${trackHtml(now)}</div>`;
     }},
+    {title:'Quran', cls:'quran', html(){ return Quran.tileHtml(); }},
     {title:'Qibla', cls:'qibla', html(){ return Qibla.tileHtml(); }},
     {title:'Dhikr', cls:'dhikr', html(){ return Dhikr.tileHtml(); }},
-    {title:'Quran', cls:'quran', html(){ return Quran.tileHtml(); }},
   ];
   let homeDrawn=false, homeDay=dayKey(new Date());
   const tileText=html=>html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
