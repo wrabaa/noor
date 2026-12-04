@@ -2,7 +2,7 @@
 importScripts('version.js');
 const VERSION = self.QIYAM_VERSION;
 const CACHE = 'noor-' + VERSION;
-const FILES = ['./', 'index.html', 'manifest.json', 'styles.css', 'version.js', 'db.js', 'i18n.js', 'shared.js', 'prayer.js', 'app.js', 'dhikr.js', 'quran.js', 'ramadan.js', 'qibla.js', 'fasting.js', 'asma.js', 'week.js',
+const FILES = ['./', 'index.html', 'manifest.json', 'styles.css', 'components.css', 'theme-warm.css', 'version.js', 'db.js', 'i18n.js', 'shared.js', 'prayer.js', 'app.js', 'dhikr.js', 'quran.js', 'ramadan.js', 'qibla.js', 'fasting.js', 'asma.js', 'week.js',
   'assets/fonts/oswald.woff2', 'assets/fonts/inter.woff2', 'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png',
   'assets/ui/header.jpg', 'assets/ui/lantern.jpg', 'assets/ui/lattice.jpg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });

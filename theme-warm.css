@@ -1,0 +1,56 @@
+/* QIYAM look ("Noor Ramadan Companion", Siza): peach sunset, black cards with copper rim, copper accent, Siza's pictures.
+   RISEN's qiyam/ page does NOT load this file. */
+:root{--acc:#DDA068;--acc2:#ECB881;--ink:#FBF1E1;--on-acc:#1A1310;--track:#34302A;--dim2:#5A5148;--dim3:#4A443C;--faint2:#8F8476;--well:#151412;
+  --acc-rgb:221,160,104;--acc2-rgb:236,184,129;--acc-grad:linear-gradient(180deg,#EDBD8A,#C98A52);--lift:rgba(60,30,10,.55)}
+  .pnext,.rhead{text-shadow:0 0 18px rgba(221,160,104,.3)}
+  /* .7 WARM look (Siza's mockup "Noor Ramadan Companion"): peach-sand sunset page, glossy black cards with a copper rim, copper accent.
+     Sheets and the Azkar page stay dark (easier to read). Pictures (header scene, lantern, lattice corners) come later in assets/ui/. */
+  :root{--volt:#DDA068;--volt-press:#B97E48;--text:#FBF1E1;--muted:#CDB8A0;--card:#1C1A17;--line:#3A332B;--hairline:rgba(236,184,129,.18);
+    --bg:#1A1916;--clock-red:#FF2800;--tasbih-orange:#ECB881;--soft:#F7DDB6;--soft2:#E7C7A1;--press:#2A2622;--field:#141311;
+    --glass-tile:linear-gradient(180deg,rgba(255,236,214,.07),rgba(255,236,214,0) 38%),#1A1916;--glass-sheet:rgba(28,26,23,.94);--glass-solid:rgba(28,26,23,.98)}
+  #app{background:url(assets/ui/header.jpg) right top/100% auto no-repeat,#FBC7A4}
+  html.ar #app{background-image:none}
+  html.ar #app::before{content:"";position:absolute;inset:0;background:url(assets/ui/header.jpg) right top/100% auto no-repeat;transform:scaleX(-1);pointer-events:none}
+  .greet h1,.greet .date,.tbar h1{text-shadow:0 1px 12px rgba(251,199,164,.9),0 0 2px rgba(251,199,164,.8)}
+  .greet h1 .yr{color:#8A4512}
+  .tile.ramadan .rline{font-size:12.5px}
+  /* pictures on black cards: their black melts into the card (lighten), so no cut-out is needed; lattice = ::before, lantern = ::after */
+  .tile.ramadan::after,.tile.dhikr::after,.tile.qibla::after,.tile.quran::after{content:"";position:absolute;top:0;right:0;pointer-events:none;mix-blend-mode:lighten;border-top-right-radius:inherit;z-index:0}
+  .tile.ramadan::after{width:60px;height:112px;right:22px;background:url(assets/ui/lantern.jpg) center top/auto 112px no-repeat;border-radius:0}
+  .tile.asma::before,.tile.asma::after{content:"";position:absolute;top:0;width:92px;height:92px;pointer-events:none;mix-blend-mode:lighten;background:url(assets/ui/lattice.jpg) right top/92px 92px no-repeat}
+  .tile.asma::after{right:0;border-top-right-radius:inherit}
+  .tile.asma::before{left:0;transform:scaleX(-1);border-top-right-radius:inherit}
+  .tile.min.asma::before,.tile.min.asma::after{display:none}
+  .tile.asma:not(.min):not(.arr) .tile-head{justify-content:center;padding:0 48px;white-space:nowrap;letter-spacing:.14em}
+  .tile.asma:not(.min):not(.arr) .tile-head .tchev{margin-left:6px}
+  .tile.fasting::after{content:"";position:absolute;top:0;right:0;width:92px;height:92px;pointer-events:none;mix-blend-mode:lighten;border-top-right-radius:inherit;background:url(assets/ui/lattice.jpg) right top/92px 92px no-repeat}
+  html.ar .tile.fasting::after{right:auto;left:0;transform:scaleX(-1)}
+  .tile.fasting:not(.min) .fs{padding-right:58px}
+  html.ar .tile.fasting:not(.min) .fs{padding-right:0;padding-left:58px}
+  .tile.quran::after{width:96px;height:96px;background:url(assets/ui/lattice.jpg) right top/96px 96px no-repeat}
+  .tile.quran .qsura{padding-right:40px}
+  html.ar .tile.quran .qsura{padding-right:0}
+  .tile.qibla::after{width:104px;height:104px;background:url(assets/ui/lattice.jpg) right top/104px 104px no-repeat}
+  .tile.dhikr::after{width:96px;height:96px;background:url(assets/ui/lattice.jpg) right top/96px 96px no-repeat;opacity:.9}
+  .tile.ramadan .rtx{padding-right:56px}
+  html.ar .tile.dhikr::after,html.ar .tile.qibla::after,html.ar .tile.quran::after{right:auto;left:0;transform:scaleX(-1)}
+  html.ar .tile.ramadan::after{right:auto;left:22px}
+  html.ar .tile.ramadan .rtx{padding-right:0;padding-left:56px}
+  .tile.min::after{display:none}
+  .tbar h1{color:#14110D}
+  .tbar .nmark{color:#1E1A16;filter:none}
+  .tbar .gear{width:44px;height:44px;border-radius:12px;background:#22201D;color:#FBF1E1;box-shadow:0 6px 14px rgba(80,45,20,.28)}
+  .greet .date{color:#2E1A08;font-weight:600}
+  .greet h1{color:#14110D}
+  .tile{background:var(--glass-tile);border:1px solid rgba(236,184,129,.42);
+    box-shadow:0 14px 28px -10px rgba(90,48,18,.45),0 2px 6px rgba(90,48,18,.18),inset 0 1px 0 rgba(255,232,205,.16)}
+  .tile-head{color:#FBF1E1}.tile-head b{color:#E4A162}
+  .rarc,.qarc,.dkarc{filter:drop-shadow(0 0 5px rgba(221,160,104,.45))}
+  .dktrack{stroke:#34302A}
+  .rhead{color:#F7DDB6}
+  .pnext{color:#ECB881}.pleft span{color:#ECB881}
+  .pcol{padding:6px 0;border-radius:10px}
+  .pcol b{color:#FBF1E1}
+  .pcol.next{background:linear-gradient(180deg,#EDBD8A,#C98A52);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+  .pcol.next span,.pcol.next b{color:#1A1310}
+  .tile.min{background:var(--glass-tile)}
