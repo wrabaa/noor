@@ -1,5 +1,5 @@
 // NOOR offline copy. RELEASE: change VERSION every time you push a change (YYYY-MM-DD.N). A new version = a fresh copy on the phone.
-const VERSION = '2026-12-04.4';
+const VERSION = '2026-12-04.5';
 const CACHE = 'noor-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.json', 'styles.css', 'db.js', 'shared.js', 'prayer.js', 'app.js', 'dhikr.js', 'quran.js', 'ramadan.js',
   'assets/fonts/oswald.woff2', 'assets/fonts/inter.woff2', 'assets/icon-180.png', 'assets/icon-192.png', 'assets/icon-512.png'];

@@ -20,6 +20,7 @@
   .tbar .nmark{width:30px;height:44px;color:var(--volt)}
   .tbar .gear{pointer-events:auto;margin:0 -10px 0 0}
   .greet h1{font-size:34px}
+  .qseg{margin:18px 0 0;flex:none}
   .bkbtns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
   /* .4 eye candy: gold gradient headline, olive light in the cards, glowing rings */
   .greet h1{background:linear-gradient(100deg,#F5F2EB 10%,#E9D6AE 55%,#C9A86E 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -108,10 +109,11 @@
     <div class="sheet">
       <h2>Quran</h2>
       <button class="prtopdone" type="button" id="qDone">DONE</button>
-      <div class="label" style="margin-top:14px">Page (1–604, Madinah Mushaf)</div>
+      <div class="segs qseg" id="qMode" role="tablist"><button type="button" role="tab" data-m="page">BY PAGE</button><button type="button" role="tab" data-m="juz">BY JUZ</button></div>
+      <div class="label" style="margin-top:14px" id="qPlaceL">Page (1–604, Madinah Mushaf)</div>
       <input class="field" id="qPage" type="text" inputmode="numeric" maxlength="3" enterkeyhint="done">
       <p class="qwhere" id="qWhere" dir="rtl"></p>
-      <div class="label" style="margin-top:14px">Daily goal (pages, empty = none)</div>
+      <div class="label" style="margin-top:14px" id="qGoalL">Daily goal (pages, empty = none)</div>
       <input class="field" id="qGoal" type="text" inputmode="numeric" maxlength="2" placeholder="e.g. 5" enterkeyhint="done">
     </div>
   </div>
