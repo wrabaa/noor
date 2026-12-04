@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#191C1B">
+<meta name="theme-color" content="#D9A67E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="NOOR">
 <title>NOOR</title>
 <link rel="manifest" href="manifest.json">
@@ -20,6 +20,7 @@
   .tbar .nmark{width:30px;height:44px;color:var(--volt)}
   .tbar .gear{pointer-events:auto;margin:0 -10px 0 0}
   .greet h1{font-size:34px}
+  .pnext,.rhead{text-shadow:0 0 18px rgba(221,160,104,.3)}
   .qseg{margin:18px 0 0;flex:none}
   /* .6 Arabic: no letter-spacing (it breaks the joined letters), Arabic system font first, a touch larger */
   html.ar body, html.ar body *{letter-spacing:0 !important}
@@ -31,16 +32,30 @@
   html.ar .dkaz{text-align:right}
   .langseg{margin-top:8px}
   .bkbtns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-  /* .4 eye candy: gold gradient headline, olive light in the cards, glowing rings */
-  .greet h1{background:linear-gradient(100deg,#F5F2EB 10%,#E9D6AE 55%,#C9A86E 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .greet .date{color:#D8CBB8}
-  .tile{background:radial-gradient(120% 80% at 0% 0%,rgba(76,98,80,.28),transparent 60%),var(--glass-tile);border-color:rgba(233,214,174,.12)}
-  .tile-head{color:#F5F2EB}.tile-head b{color:#C9A86E}
-  .rarc,.qarc,.dkarc{filter:drop-shadow(0 0 6px rgba(201,168,110,.55))}
-  .dktrack{stroke:#2E3A32}
-  .pnext,.rhead{text-shadow:0 0 18px rgba(201,168,110,.35)}
-  .pcol b{color:#F5F2EB}
-  .tbar .nmark{filter:drop-shadow(0 0 6px rgba(201,168,110,.6))}
+  /* .7 WARM look (Siza's mockup "Noor Ramadan Companion"): peach-sand sunset page, glossy black cards with a copper rim, copper accent.
+     Sheets and the Azkar page stay dark (easier to read). Pictures (header scene, lantern, lattice corners) come later in assets/ui/. */
+  :root{--volt:#DDA068;--volt-press:#B97E48;--text:#FBF1E1;--muted:#CDB8A0;--card:#1C1A17;--line:#3A332B;--hairline:rgba(236,184,129,.18);
+    --bg:#1A1916;--clock-red:#FBF1E1;--tasbih-orange:#ECB881;--soft:#F7DDB6;--soft2:#E7C7A1;--press:#2A2622;--field:#141311;
+    --glass-tile:linear-gradient(180deg,rgba(255,236,214,.07),rgba(255,236,214,0) 38%),#1A1916;--glass-sheet:rgba(28,26,23,.94);--glass-solid:rgba(28,26,23,.98)}
+  #app{background:linear-gradient(180deg,#D9A67E 0%,#EBC7A4 14%,#F2D3B4 34%,#F3D6B9 100%)}
+  .tbar h1{color:#14110D}
+  .tbar .nmark{color:#1E1A16;filter:none}
+  .tbar .gear{width:44px;height:44px;border-radius:12px;background:#22201D;color:#FBF1E1;box-shadow:0 6px 14px rgba(80,45,20,.28)}
+  .greet .date{color:#2E1A08;font-weight:600}
+  .greet h1{color:#14110D}
+  .greet h1 .yr{background:linear-gradient(180deg,#C4732F,#8A4512);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tile{background:var(--glass-tile);border:1px solid rgba(236,184,129,.42);
+    box-shadow:0 14px 28px -10px rgba(90,48,18,.45),0 2px 6px rgba(90,48,18,.18),inset 0 1px 0 rgba(255,232,205,.16)}
+  .tile-head{color:#FBF1E1}.tile-head b{color:#E4A162}
+  .rarc,.qarc,.dkarc{filter:drop-shadow(0 0 5px rgba(221,160,104,.45))}
+  .dktrack{stroke:#34302A}
+  .rhead{color:#F7DDB6}
+  .pnext{color:#ECB881}.pleft span{color:#ECB881}
+  .pcol{padding:6px 0;border-radius:10px}
+  .pcol b{color:#FBF1E1}
+  .pcol.next{background:linear-gradient(180deg,#EDBD8A,#C98A52);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+  .pcol.next span,.pcol.next b{color:#1A1310}
+  .tile.min{background:var(--glass-tile)}
 </style>
 </head>
 <body>

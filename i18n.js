@@ -66,6 +66,8 @@ const arDate = s => s.replace(/\b(January|February|March|April|May|June|July|Aug
 const PAT = [
   [/^(\d+) times$/, (_, n) => n === '2' ? 'مرتان' : n + ' مرات'],
   [/^(\d+)\s+(.+?)\s+(\d+) AH$/, (_, d, m, y) => { const h = AR_HIJRI.find(x => x[0] === m); return d + ' ' + (h ? h[1] : m) + ' ' + y + ' هـ'; }],
+  [/^(\d+) AH$/, (_, y) => y + ' هـ'],
+  [/^(\d+)\s+(.+)$/, (_, d, m) => { const h = AR_HIJRI.find(x => x[0] === m); return h ? d + ' ' + h[1] : _; }],
   [/^Expected (.+)$/, (_, d) => 'المتوقّع ' + arDate(d)],
   [/^Eid al-Fitr expected (.+)$/, (_, d) => 'عيد الفطر المتوقّع ' + arDate(d)],
   [/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) (\d+) (\w+)$/, (_, w, d, m) => AR_WEEKDAY[w] + ' ' + d + ' ' + (AR_MONTH[m] || m)],

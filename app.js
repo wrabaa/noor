@@ -80,10 +80,16 @@
     art.outerHTML=tileHtml(TILES[i],i); const n=document.querySelector('#tiles [data-tile="'+title+'"]');
     if(n&&!n.classList.contains('min')){ n.classList.add('tileopen'); Motion.count(n,380); }
   }
+  // the headline: Hijri date, the year part in copper (.7)
+  function paintHello(now){
+    const h=Prayer.hijri(now,prayerPlace(),prayerOffs(),S.settings.prayerHijri)||'NOOR', m=h.match(/^(.*\S)\s+(\d+ AH)$/);
+    const html=m?esc(m[1])+' <span class="yr">'+esc(m[2])+'</span>':esc(h);
+    if($('hello').dataset.h!==h){ $('hello').dataset.h=h; $('hello').innerHTML=html; }
+  }
   function drawHome(){
     const now=new Date();
     $('today').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-    $('hello').textContent=Prayer.hijri(now,prayerPlace(),prayerOffs(),S.settings.prayerHijri)||'NOOR';
+    paintHello(now);
     homeDay=dayKey(now);
     $('tiles').classList.toggle('still',homeDrawn); homeDrawn=true;
     $('tiles').innerHTML=TILES.map((t,i)=>tileHtml(t,i)).join('');
@@ -92,7 +98,7 @@
   // the minute timer: a card is redrawn only when what it says has really changed; a new day redraws everything
   function tickHome(){
     if(dayKey(new Date())!==homeDay) return drawHome();
-    $('hello').textContent=Prayer.hijri(new Date(),prayerPlace(),prayerOffs(),S.settings.prayerHijri)||'NOOR';
+    paintHello(new Date());
     TILES.forEach((t,i)=>{
       const art=document.querySelector('#tiles [data-tile="'+t.title+'"]'); if(!art) return;
       const prev=tileSaid[t.title], html=tileHtml(t,i); if(tileSaid[t.title]===prev) return;
