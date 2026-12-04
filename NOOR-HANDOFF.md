@@ -1,4 +1,4 @@
-# QIYAM (was NOOR) — handoff for a new chat (4 Dec 2026, live release `2026-12-04.27`)
+# QIYAM (was NOOR) — handoff for a new chat (4 Dec 2026, live release `2026-12-04.35`)
 
 You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain words, real ideas: lead, and flag problems before they happen. Build only after my "go".
 **Start working at once. Do NOT re-read everything.** Read ONLY: repo `CLAUDE.md` (rules + release log), then this file.
@@ -51,7 +51,7 @@ You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain
 
 ## BIG PICTURE (Siza, 4 Dec): one code base, everywhere
 - **QIYAM is the lab** (wrabaa.github.io/noor): the full, pretty version. Ideas are tried here first.
-- **RISEN gets the same code, in RISEN's look** (in progress, 4 Dec): on Siza's me.html the Islamic cards leave Home; a crescent icon in the floating tab bar opens the Islamic page `risen/qiyam/`. That page LOADS QIYAM's own files from `/noor/` (same site), so every fix in QIYAM reaches RISEN by itself. Look = RISEN (black, lime, Oswald), no pictures. Data = RISEN's own database (his tasbih, Quran page, azkar, prayer settings carry over and are in RISEN's backup).
+- **RISEN gets the same code, in RISEN's look** (DONE 4 Dec, RISEN release `2026-12-04.1`): on Siza's me.html the Islamic cards leave Home; a crescent icon in the floating tab bar opens the Islamic page `risen/qiyam/`. That page LOADS QIYAM's own files from `/noor/` (same site), so every fix in QIYAM reaches RISEN by itself. Look = RISEN (black, lime, Oswald), no pictures. Data = RISEN's own database (his tasbih, Quran page, azkar, prayer settings carry over and are in RISEN's backup).
 - **Shared code YES, shared taps NO:** on iPhone every home-screen icon has its own locked storage, so ticks in RISEN do not show in the QIYAM icon (and back). Daily use = RISEN.
 - **Later: sync through the Raspberry Pi** (Siza: "we are making everything, even the Pi"): a small server on his Pi that both apps talk to, so data follows him across icons / phones. Separate project, plan it with Siza first.
 - Rule for QIYAM code from now on: keep card LAYOUT in `components.css` (no fixed colours, use the variables), and the QIYAM look in `theme-warm.css`, so RISEN can load the cards without the peach / copper / pictures.
