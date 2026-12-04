@@ -5,7 +5,7 @@
 // TO ADD A TEXT: put its exact English (as it shows, before CSS upper-casing) in AR. A text with numbers goes in PAT.
 const AR = {
   // Home + cards
-  'Noor': 'نور', 'NOOR': 'نور', 'Ramadan': 'رمضان', 'Prayer': 'الصلاة', 'Dhikr': 'الذكر', 'Quran': 'القرآن', 'Azkar': 'الأذكار', 'Tasbih': 'التسبيح',
+  'Qiyam': 'قيام', 'QIYAM': 'قيام', 'Ramadan': 'رمضان', 'Prayer': 'الصلاة', 'Dhikr': 'الذكر', 'Quran': 'القرآن', 'Azkar': 'الأذكار', 'Tasbih': 'التسبيح',
   'Days to Ramadan': 'يوماً على رمضان', 'DAYS': 'يوماً', 'DAY': 'يوم', 'LEFT': 'متبقّية', 'to go': 'يتبقّى', 'TO GO': 'يتبقّى',
   'Fajr': 'الفجر', 'Sunrise': 'الشروق', 'Dhuhr': 'الظهر', 'Asr': 'العصر', 'Maghrib': 'المغرب', 'Isha': 'العشاء',
   'Morning': 'الصباح', 'Evening': 'المساء', 'Open ›': '‹ افتح', 'Free count': 'عدّ حر', '✓ DONE': '✓ تمّ',
@@ -42,11 +42,11 @@ const AR = {
   'Khatma complete': 'تمّت الختمة', 'You reached the end of the Quran. Start a new khatma from the beginning?': 'وصلت إلى آخر القرآن. أتبدأ ختمة جديدة من البداية؟',
   // Settings / backup
   'Settings': 'الإعدادات', 'Language': 'اللغة', 'Backup': 'النسخ الاحتياطي',
-  'NOOR keeps everything on this phone only. Save a backup file now and then (to Files / iCloud), and use it to restore on a new phone.':
-    'يحفظ نور كل شيء على هذا الهاتف فقط. احفظ نسخة احتياطية من وقت لآخر (في الملفات / iCloud)، واستعملها للاسترجاع على هاتف جديد.',
+  'QIYAM keeps everything on this phone only. Save a backup file now and then (to Files / iCloud), and use it to restore on a new phone.':
+    'يحفظ قيام كل شيء على هذا الهاتف فقط. احفظ نسخة احتياطية من وقت لآخر (في الملفات / iCloud)، واستعملها للاسترجاع على هاتف جديد.',
   'SAVE BACKUP FILE': 'حفظ نسخة احتياطية', 'RESTORE FROM FILE': 'استرجاع من ملف', 'Restore this backup?': 'استرجاع هذه النسخة؟',
-  'Everything in NOOR on this phone is replaced by the file.': 'كل ما في نور على هذا الهاتف سيُستبدل بمحتوى الملف.', 'RESTORE': 'استرجاع',
-  'Restored': 'تمّ الاسترجاع', 'This is not a NOOR backup file': 'هذا ليس ملف نسخة احتياطية لنور',
+  'Everything in QIYAM on this phone is replaced by the file.': 'كل ما في قيام على هذا الهاتف سيُستبدل بمحتوى الملف.', 'RESTORE': 'استرجاع',
+  'Restored': 'تمّ الاسترجاع', 'This is not a QIYAM backup file': 'هذا ليس ملف نسخة احتياطية لقيام',
   // buttons read by VoiceOver
   'Back': 'رجوع', 'Back one': 'خطوة للخلف', 'Change place': 'غيّر الموضع', 'Read one more': 'قرأت المزيد', 'Count one': 'عُدّ واحدة', 'Delete': 'حذف',
   'Hold to reset the counter': 'اضغط مطوّلاً لتصفير العدّاد', 'New dhikr': 'ذكر جديد', 'One day earlier': 'يوم قبل', 'One day later': 'يوم بعد',
@@ -112,7 +112,7 @@ const I18N = (() => {
   function start() {
     const h = document.documentElement;
     h.lang = lang; h.dir = lang === 'ar' ? 'rtl' : 'ltr'; h.classList.toggle('ar', lang === 'ar');
-    document.title = lang === 'ar' ? 'نور' : 'NOOR';
+    document.title = lang === 'ar' ? 'قيام' : 'QIYAM';
     if (lang !== 'ar') return;
     node(document.body);
     new MutationObserver(ms => { for (const m of ms) {

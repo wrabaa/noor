@@ -1,4 +1,4 @@
-# NOOR — handoff for a new chat (4 Dec 2026, live release `2026-12-04.6`)
+# QIYAM (was NOOR) — handoff for a new chat (4 Dec 2026, live release `2026-12-04.10`)
 
 You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain words, real ideas: lead, and flag problems before they happen. Build only after my "go".
 **Start working at once. Do NOT re-read everything.** Read ONLY: repo `CLAUDE.md` (rules + release log), then this file.
@@ -23,6 +23,8 @@ You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain
 - `.4` Brighter text + eye candy: gold-bronze accent `#C9A86E`, gold gradient headline, gold glow on rings, olive light in the cards.
 - `.5` Quran BY PAGE or BY JUZ (✏️ on the Quran card).
 - `.6` Language switch ENGLISH / العربية (gear → Settings). Arabic = right-to-left, Lebanese month names. Any new text needs its Arabic in `i18n.js`.
+- `.7`–`.9` WARM look from my mockup: peach sunset page, black cards with copper rim, my GPT pictures (mosque header, lantern, lattice), countdown in Ferrari red.
+- `.10` Renamed to **QIYAM** (قيام). Repo and link still `noor`.
 - Colours: fine for now. We MAY change them later, but not yet.
 
 ## Waiting on ME (Siza)

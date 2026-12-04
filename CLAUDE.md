@@ -1,4 +1,4 @@
-# NOOR — rules for Claude
+# QIYAM (was NOOR) — rules for Claude
 
 Siza's Islamic companion PWA, a spin-off of RISEN (repo wrabaa/risen). Plain HTML/CSS/JS, no build step, offline, IndexedDB ('noor', store 'settings').
 New chat? Read `NOOR-HANDOFF.md` (plan, status, what is next).
@@ -24,6 +24,7 @@ Once NOOR's look starts to change, these files will drift from RISEN: note here 
 - `2026-12-04.4` Brighter + eye candy: muted text #CDBFA9, accent lifted to gold-bronze #C9A86E, gold gradient Hijri headline, olive light in each card's top-left, gold glow on rings and big numbers, bronze card numbers (CSS in index.html <style> + styles.css colours).
 - `2026-12-04.5` Quran BY PAGE or BY JUZ (sheet switch). Setting `quranMode`; place always stored as a page (Juz mode = first page of the juz, from QPAGE_JUZ), goals `quranGoal` (pages) / `quranGoalJuz`; +1 JUZ / − one juz; hold +5 only in page mode. quran.js now CHANGED from RISEN.
 - `2026-12-04.6` ENGLISH / العربية switch (gear → Settings → Language; the gear sheet is now Settings: Language + Backup). `i18n.js`: setting `lang` in DB + localStorage `noor.lang`, switching reloads once; Arabic = dir rtl + every English text swapped from the `AR` table / `PAT` patterns by a MutationObserver, so card files stay English. Lebanese month names (كانون الثاني…), Western digits, no letter-spacing in Arabic. NEW TEXT IN ANY FILE = add its Arabic to `AR` (or `PAT` if it has numbers).
+- `2026-12-04.10` App renamed NOOR → QIYAM (قيام) on screen, home-screen name, manifest, backup file (`qiyam-backup-…`, app:'qiyam'; old 'noor' backups still restore). Kept on purpose: repo/link `noor`, database name 'noor', localStorage `noor.lang` (renaming those would lose data on the phone).
 - `2026-12-04.9` Prayer 'to go' countdown in Ferrari red #FF2800 (`--clock-red`).
 - `2026-12-04.8` Siza's GPT pictures in `assets/ui/`: header.jpg (mosque at sunset, arch, palm; #app background, mirrored in Arabic), lantern.jpg + lattice.jpg on black, laid on the black cards with mix-blend-mode:lighten (Ramadan: lattice ::before + lantern ::after; Dhikr: small lattice ::after), mirrored to the left in Arabic. Hijri year solid dark copper #8A4512 + peach text glow for contrast on the sky.
 - `2026-12-04.7` WARM look from Siza's mockup "Noor Ramadan Companion": peach-sand sunset page (#D9A67E → #F3D6B9), glossy black cards #1A1916 with copper rim, copper accent #DDA068, next prayer in a copper pill, Hijri year in copper (`paintHello`, span .yr), gear in a dark rounded square, status bar black-translucent. Sheets + Azkar page stay dark. All in the index.html <style> block (`.7 WARM`). 

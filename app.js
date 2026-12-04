@@ -82,7 +82,7 @@
   }
   // the headline: Hijri date, the year part in copper (.7)
   function paintHello(now){
-    const h=Prayer.hijri(now,prayerPlace(),prayerOffs(),S.settings.prayerHijri)||'NOOR', m=h.match(/^(.*\S)\s+(\d+ AH)$/);
+    const h=Prayer.hijri(now,prayerPlace(),prayerOffs(),S.settings.prayerHijri)||'QIYAM', m=h.match(/^(.*\S)\s+(\d+ AH)$/);
     const html=m?esc(m[1])+' <span class="yr">'+esc(m[2])+'</span>':esc(h);
     if($('hello').dataset.h!==h){ $('hello').dataset.h=h; $('hello').innerHTML=html; }
   }
@@ -121,17 +121,17 @@
   $('gearBtn').onclick=openBackup; $('bkDone').onclick=closeBackup;
   $('backupSheet').addEventListener('click',e=>{ if(e.target===$('backupSheet')) closeBackup(); });
   $('bkExport').onclick=async()=>{
-    const data=await RisenDB.getSettings(), body=JSON.stringify({app:'noor',version:1,exported:new Date().toISOString(),settings:data},null,1);
-    const name='noor-backup-'+dayKey(new Date())+'.json', file=new File([body],name,{type:'application/json'});
+    const data=await RisenDB.getSettings(), body=JSON.stringify({app:'qiyam',version:1,exported:new Date().toISOString(),settings:data},null,1);
+    const name='qiyam-backup-'+dayKey(new Date())+'.json', file=new File([body],name,{type:'application/json'});
     try{ if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:name}); return; } }catch(e){ if(e.name==='AbortError') return; }
     const a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   };
   $('bkImport').onclick=()=>$('bkFile').click();
   $('bkFile').onchange=async e=>{
     const f=e.target.files[0]; e.target.value=''; if(!f) return;
-    let d; try{ d=JSON.parse(await f.text()); }catch(_){ return toast('This is not a NOOR backup file'); }
-    if(!d||d.app!=='noor'||!d.settings||typeof d.settings!=='object') return toast('This is not a NOOR backup file');
-    if(!(await ask({title:'Restore this backup?',text:'Everything in NOOR on this phone is replaced by the file.',ok:'RESTORE',danger:true}))) return;
+    let d; try{ d=JSON.parse(await f.text()); }catch(_){ return toast('This is not a QIYAM backup file'); }
+    if(!d||(d.app!=='qiyam'&&d.app!=='noor')||!d.settings||typeof d.settings!=='object') return toast('This is not a QIYAM backup file');
+    if(!(await ask({title:'Restore this backup?',text:'Everything in QIYAM on this phone is replaced by the file.',ok:'RESTORE',danger:true}))) return;
     await RisenDB.replaceAll(d.settings); S.settings=await RisenDB.getSettings(); closeBackup(); renderHome(); toast('Restored'); I18N.sync(S.settings.lang);
   };
 
