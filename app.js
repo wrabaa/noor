@@ -75,8 +75,9 @@
   }
   function trackHtml(now){
     const c=prayedOn(dayKey(now)).length, st=streak(now);
-    let dots=''; for(let i=6;i>=0;i--){ const d=addDays(now,-i), k=prayedOn(dayKey(d)).length;
-      dots+=`<i class="${k>=5?'full':k?'part':''}${i===0?' now':''}" title="${d.toLocaleDateString('en-GB',{weekday:'short'})} ${k}/5"></i>`; }
+    let dots=''; const mon=addDays(now,-((now.getDay()+6)%7));          // .29 week dots Monday → Sunday
+    for(let i=0;i<7;i++){ const d=addDays(mon,i), k=prayedOn(dayKey(d)).length, cur=dayKey(d)===dayKey(now), later=dayKey(d)>dayKey(now);
+      dots+=`<i class="${k>=5?'full':k?'part':''}${cur?' now':''}${later?' later':''}" title="${d.toLocaleDateString('en-GB',{weekday:'short'})} ${k}/5"></i>`; }
     return `<div class="ptrack"><span class="pcount"><b>${c}</b>/5 today</span><span class="pweek" aria-hidden="true">${dots}</span><span class="pstreak">Streak <b>${st}</b></span></div>`;
   }
   async function togglePray(n){
