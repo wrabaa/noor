@@ -1,0 +1,144 @@
+// NOOR app shell: the Home with four cards (Ramadan · Prayer · Dhikr · Quran), the backup sheet, the minute timer.
+// Started 4 Dec 2026 as a copy of RISEN's Islamic cards (RISEN release 2026-12-03.6). The card files prayer.js, dhikr.js, quran.js, ramadan.js
+// and shared.js are RISEN's own files, unchanged; the Prayer card's code below is copied from RISEN's app.js.
+  const S={settings:{}};
+  function toast(msg){const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
+  const dayKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
+  // ---- Prayer times (.108, me.html only): the settings are `prayerOffsets` {fajr:+2,…} (minutes, any number), `prayerHijri` (±days), `prayerLat` / `prayerLon` (default Baabda) ----
+  const prayerOffs=()=>S.settings.prayerOffsets||{};
+  const prayerPlace=()=>({lat:S.settings.prayerLat!=null?S.settings.prayerLat:Prayer.DEF.lat,lon:S.settings.prayerLon!=null?S.settings.prayerLon:Prayer.DEF.lon});
+  const savePrayer=(k,v)=>{ S.settings[k]=v; RisenDB.setSetting(k,v).then(()=>savedFlash('prSaved')).catch(e=>toast('Could not save: '+e.message)); };
+  function paintPrayer(){
+    const o=prayerOffs(), t=Prayer.times(new Date(),prayerPlace(),o);
+    $('prList').innerHTML=Prayer.NAMES.map(n=>{ const v=Number(o[n])||0; return `<div class="prrow"><div class="prname"><b>${Prayer.LABEL[n]}</b><span>${Prayer.clock(t[n])}</span></div><button type="button" class="stepbtn sm" data-pr="${n}" data-d="-1" aria-label="${Prayer.LABEL[n]} one minute earlier">&minus;</button><div class="prval${v?' on':''}">${v>0?'+':''}${v} min</div><button type="button" class="stepbtn sm" data-pr="${n}" data-d="1" aria-label="${Prayer.LABEL[n]} one minute later">+</button></div>`; }).join('');
+    const a=Number(S.settings.prayerHijri)||0; $('prHijri').textContent=(a>0?'+':'')+a+' day'+(Math.abs(a)===1?'':'s');
+    $('prHijriDate').textContent=Prayer.hijri(new Date(),prayerPlace(),o,a);
+    const p=prayerPlace(); $('prPlace').textContent=(S.settings.prayerLat!=null?'Your location':'Baabda, Lebanon')+' · '+p.lat.toFixed(2)+', '+p.lon.toFixed(2);
+  }
+  function stepPrayer(n,d){ const o={...prayerOffs()}, v=Math.max(-120,Math.min(120,(Number(o[n])||0)+d)); if(v) o[n]=v; else delete o[n]; S.settings.prayerOffsets=o; paintPrayer(); clearTimeout(stepPrayer.t); stepPrayer.pend=o; stepPrayer.t=setTimeout(flushPrayer,350); }
+  function flushPrayer(){ clearTimeout(stepPrayer.t); if(stepPrayer.pend){ const o=stepPrayer.pend; stepPrayer.pend=null; savePrayer('prayerOffsets',o); } }       // a pending minute change is saved at once when the sheet closes or the app is hidden
+  function openPrayer(){ paintPrayer(); $('prayerSheet').hidden=false; }
+  (function(){                                                        // − / + : one tap = one minute, hold = repeats
+    let tm=null, iv=null; const stop=()=>{ clearTimeout(tm); clearInterval(iv); tm=iv=null; };
+    const L=$('prList'); L.addEventListener('pointerdown',e=>{ const b=e.target.closest('[data-pr]'); if(!b) return; stop(); const go=()=>stepPrayer(b.dataset.pr,+b.dataset.d); go(); tm=setTimeout(()=>{ iv=setInterval(go,90); },420); });
+    ['pointerup','pointercancel','pointerleave'].forEach(ev=>L.addEventListener(ev,stop)); L.addEventListener('contextmenu',e=>e.preventDefault());
+  })();
+  $('prHMinus').onclick=()=>{ savePrayer('prayerHijri',Math.max(-3,(Number(S.settings.prayerHijri)||0)-1)); paintPrayer(); };
+  $('prHPlus').onclick=()=>{ savePrayer('prayerHijri',Math.min(3,(Number(S.settings.prayerHijri)||0)+1)); paintPrayer(); };
+  $('prGps').onclick=()=>{ if(!navigator.geolocation) return toast('This phone cannot give a location'); $('prGps').disabled=true;
+    navigator.geolocation.getCurrentPosition(p=>{ $('prGps').disabled=false; S.settings.prayerLat=p.coords.latitude; S.settings.prayerLon=p.coords.longitude; RisenDB.setSetting('prayerLat',p.coords.latitude).then(()=>RisenDB.setSetting('prayerLon',p.coords.longitude)).then(()=>savedFlash('prSaved')).catch(e=>toast('Could not save: '+e.message)); paintPrayer(); },
+      ()=>{ $('prGps').disabled=false; toast('Could not get the location (needs internet and permission)'); },{timeout:15000,maximumAge:600000}); };
+  $('prBaabda').onclick=()=>{ delete S.settings.prayerLat; delete S.settings.prayerLon; Promise.all([RisenDB.setSetting('prayerLat',null),RisenDB.setSetting('prayerLon',null)]).then(()=>savedFlash('prSaved')); paintPrayer(); };
+  const closePrayer=()=>{ flushPrayer(); $('prayerSheet').hidden=true; renderHome(); };
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) flushPrayer(); }); addEventListener('pagehide',flushPrayer);
+  $('prDone').onclick=closePrayer; $('prDone2').onclick=closePrayer;
+  $('prayerSheet').addEventListener('click',e=>{ if(e.target===$('prayerSheet')) closePrayer(); });          // a tap on the dark area closes it too
+
+  // ---- The cards: add a new card by adding an entry here ----
+  const TILES=[
+    {title:'Ramadan', cls:'ramadan', html(){ return Ramadan.tileHtml(); }},
+    {title:'Prayer', cls:'prayer', html(){       // .108 (Siza's Home only): the next prayer big with the minutes left, then the six times; the gear fine-tunes each time
+      const now=new Date(), place=prayerPlace(), offs=prayerOffs(), t=Prayer.times(now,place,offs), nx=Prayer.next(now,place,offs), hj=Prayer.hijri(now,place,offs,S.settings.prayerHijri);
+      const cols=Prayer.NAMES.map(n=>`<div class="pcol${n===nx.name&&!nx.tomorrow?' next':''}${n==='sunrise'?' sun':''}"><span>${Prayer.LABEL[n]}</span><b>${Prayer.clock(t[n])}</b></div>`).join('');
+      return `<div class="wtools"><button type="button" class="wgear" data-prayer="set" aria-label="Prayer times settings"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
+        <div class="pbody"><div class="pline"><div><div class="pnext">${Prayer.LABEL[nx.name]}${nx.tomorrow?' <small>tomorrow</small>':''}</div><div class="ptime">${Prayer.clock(nx.time)}</div></div><div class="pleft"><span>to go</span><b>${Prayer.left(nx.inMin)}</b></div></div>
+        <div class="prow">${cols}</div>${hj?`<div class="phij">${esc(hj)}</div>`:''}</div>`;
+    }},
+    {title:'Dhikr', cls:'dhikr', html(){ return Dhikr.tileHtml(); }},
+    {title:'Quran', cls:'quran', html(){ return Quran.tileHtml(); }},
+  ];
+  let homeDrawn=false, homeDay=dayKey(new Date());
+  const tileText=html=>html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  const tileSaid={};
+  const tileNo=i=>i+1;
+  const collapsed=t=>(S.settings.homeCollapsed||[]).includes(t.title);
+  const CHEV='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  function peekOf(t){
+    try{
+      const e=x=>esc(String(x));
+      if(t.title==='Prayer'){ const now=new Date(), nx=Prayer.next(now,prayerPlace(),prayerOffs()); return {red:true,html:'<small>to go</small> '+Prayer.left(nx.inMin)}; }
+      if(t.title==='Ramadan'){ const r=Ramadan.peek(); return r?{html:`${r.n}<small>${r.w}</small>`,center:true,red:r.red}:null; }
+      if(t.title==='Dhikr') return {html:e(Dhikr.peek())};
+      if(t.title==='Quran') return {html:e(Quran.peek())};
+    }catch(_){}
+    return null;
+  }
+  function tileHtml(t,i){
+    const min=collapsed(t), chev=`<button type="button" class="tchev" data-chev="${t.title}" aria-label="${min?'Show':'Minimize'} ${t.title}" aria-expanded="${!min}">${CHEV}</button>`;
+    if(min){ let mini=''; const pk=peekOf(t); if(pk) mini=`<span class="tpeek${pk.red?' red':''}${pk.center?' center':''}">${pk.html}</span>`;
+      const html=`<article class="tile min" data-tile="${t.title}"><div class="tile-head"><b>${String(tileNo(i)).padStart(2,'0')}</b>${t.title}${chev}${mini}</div></article>`; tileSaid[t.title]=tileText(html); return html; }
+    const h=t.html(), head=`<div class="tile-head"><b>${String(tileNo(i)).padStart(2,'0')}</b>${t.title}${chev}</div>`;
+    const html=`<article class="tile${t.cls?' '+t.cls:''}" data-tile="${t.title}">${head}<div class="tile-body">${h}</div></article>`;
+    tileSaid[t.title]=tileText(html); return html;
+  }
+  function toggleTile(title){
+    const i=TILES.findIndex(x=>x.title===title); if(i<0) return;
+    const set=new Set(S.settings.homeCollapsed||[]); set.has(title)?set.delete(title):set.add(title);
+    S.settings.homeCollapsed=[...set]; RisenDB.setSetting('homeCollapsed',S.settings.homeCollapsed).catch(e=>toast('Could not save: '+e.message));
+    const art=document.querySelector('#tiles [data-tile="'+title+'"]'); if(!art) return;
+    art.outerHTML=tileHtml(TILES[i],i); const n=document.querySelector('#tiles [data-tile="'+title+'"]');
+    if(n&&!n.classList.contains('min')){ n.classList.add('tileopen'); Motion.count(n,380); }
+  }
+  function drawHome(){
+    const now=new Date();
+    $('today').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+    $('hello').textContent=Prayer.hijri(now,prayerPlace(),prayerOffs(),S.settings.prayerHijri)||'NOOR';
+    homeDay=dayKey(now);
+    $('tiles').classList.toggle('still',homeDrawn); homeDrawn=true;
+    $('tiles').innerHTML=TILES.map((t,i)=>tileHtml(t,i)).join('');
+  }
+  function renderHome(){ drawHome(); }
+  // the minute timer: a card is redrawn only when what it says has really changed; a new day redraws everything
+  function tickHome(){
+    if(dayKey(new Date())!==homeDay) return drawHome();
+    $('hello').textContent=Prayer.hijri(new Date(),prayerPlace(),prayerOffs(),S.settings.prayerHijri)||'NOOR';
+    TILES.forEach((t,i)=>{
+      const art=document.querySelector('#tiles [data-tile="'+t.title+'"]'); if(!art) return;
+      const prev=tileSaid[t.title], html=tileHtml(t,i); if(tileSaid[t.title]===prev) return;
+      art.outerHTML=html;
+    });
+  }
+  $('tiles').onclick=e=>{
+    const cv=e.target.closest('[data-chev]'); if(cv){ toggleTile(cv.dataset.chev); return; }
+    const mt=e.target.closest('.tile.min'); if(mt){ toggleTile(mt.dataset.tile); return; }
+    const dk=e.target.closest('[data-dhikr]'); if(dk){ Dhikr.click(dk); return; }
+    const qn=e.target.closest('[data-quran]'); if(qn){ Quran.click(qn); return; }
+    if(e.target.closest('[data-prayer]')){ openPrayer(); return; }
+  };
+
+  // ---- Backup (the gear at the top right): every NOOR setting to one JSON file, and back ----
+  const openBackup=()=>{ $('backupSheet').hidden=false; };
+  const closeBackup=()=>{ $('backupSheet').hidden=true; };
+  $('gearBtn').onclick=openBackup; $('bkDone').onclick=closeBackup;
+  $('backupSheet').addEventListener('click',e=>{ if(e.target===$('backupSheet')) closeBackup(); });
+  $('bkExport').onclick=async()=>{
+    const data=await RisenDB.getSettings(), body=JSON.stringify({app:'noor',version:1,exported:new Date().toISOString(),settings:data},null,1);
+    const name='noor-backup-'+dayKey(new Date())+'.json', file=new File([body],name,{type:'application/json'});
+    try{ if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:name}); return; } }catch(e){ if(e.name==='AbortError') return; }
+    const a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  };
+  $('bkImport').onclick=()=>$('bkFile').click();
+  $('bkFile').onchange=async e=>{
+    const f=e.target.files[0]; e.target.value=''; if(!f) return;
+    let d; try{ d=JSON.parse(await f.text()); }catch(_){ return toast('This is not a NOOR backup file'); }
+    if(!d||d.app!=='noor'||!d.settings||typeof d.settings!=='object') return toast('This is not a NOOR backup file');
+    if(!(await ask({title:'Restore this backup?',text:'Everything in NOOR on this phone is replaced by the file.',ok:'RESTORE',danger:true}))) return;
+    await RisenDB.replaceAll(d.settings); S.settings=await RisenDB.getSettings(); closeBackup(); renderHome(); toast('Restored');
+  };
+
+  // ---- Start ----
+  (async()=>{
+    try{ S.settings=await RisenDB.getSettings(); }catch(e){ toast('Storage is not available: '+e.message); }
+    drawHome();
+    setInterval(tickHome,30000);
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden) tickHome(); });
+  })();
+
+  // ---- Offline + updates: a new release reloads the app once, by itself ----
+  if('serviceWorker' in navigator){
+    let reloading=false;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(reloading||!hadController) return; reloading=true; location.reload(); });
+    const hadController=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('sw.js').then(r=>{ document.addEventListener('visibilitychange',()=>{ if(!document.hidden) r.update().catch(()=>{}); }); }).catch(()=>{});
+  }
