@@ -37,13 +37,28 @@
   :root{--volt:#DDA068;--volt-press:#B97E48;--text:#FBF1E1;--muted:#CDB8A0;--card:#1C1A17;--line:#3A332B;--hairline:rgba(236,184,129,.18);
     --bg:#1A1916;--clock-red:#FBF1E1;--tasbih-orange:#ECB881;--soft:#F7DDB6;--soft2:#E7C7A1;--press:#2A2622;--field:#141311;
     --glass-tile:linear-gradient(180deg,rgba(255,236,214,.07),rgba(255,236,214,0) 38%),#1A1916;--glass-sheet:rgba(28,26,23,.94);--glass-solid:rgba(28,26,23,.98)}
-  #app{background:linear-gradient(180deg,#D9A67E 0%,#EBC7A4 14%,#F2D3B4 34%,#F3D6B9 100%)}
+  #app{background:url(assets/ui/header.jpg) right top/100% auto no-repeat,#FBC7A4}
+  html.ar #app{background-image:none}
+  html.ar #app::before{content:"";position:absolute;inset:0;background:url(assets/ui/header.jpg) right top/100% auto no-repeat;transform:scaleX(-1);pointer-events:none}
+  .greet h1,.greet .date,.tbar h1{text-shadow:0 1px 12px rgba(251,199,164,.9),0 0 2px rgba(251,199,164,.8)}
+  .greet h1 .yr{color:#8A4512}
+  .tile.ramadan .rline{font-size:12.5px}
+  /* pictures on black cards: their black melts into the card (lighten), so no cut-out is needed; lattice = ::before, lantern = ::after */
+  .tile.ramadan::before,.tile.ramadan::after,.tile.dhikr::after{content:"";position:absolute;top:0;right:0;pointer-events:none;mix-blend-mode:lighten;border-top-right-radius:inherit;z-index:0}
+  .tile.ramadan::before{width:140px;height:140px;background:url(assets/ui/lattice.jpg) right top/140px 140px no-repeat}
+  .tile.ramadan::after{width:60px;height:112px;right:22px;background:url(assets/ui/lantern.jpg) center top/auto 112px no-repeat;border-radius:0}
+  .tile.dhikr::after{width:96px;height:96px;background:url(assets/ui/lattice.jpg) right top/96px 96px no-repeat;opacity:.9}
+  .tile.ramadan .rtx{padding-right:56px}
+  html.ar .tile.ramadan::before,html.ar .tile.dhikr::after{right:auto;left:0;transform:scaleX(-1)}
+  html.ar .tile.ramadan::after{right:auto;left:22px}
+  html.ar .tile.ramadan .rtx{padding-right:0;padding-left:56px}
+  .tile.min::before{display:none}
+  .tile.min::after{display:none}
   .tbar h1{color:#14110D}
   .tbar .nmark{color:#1E1A16;filter:none}
   .tbar .gear{width:44px;height:44px;border-radius:12px;background:#22201D;color:#FBF1E1;box-shadow:0 6px 14px rgba(80,45,20,.28)}
   .greet .date{color:#2E1A08;font-weight:600}
   .greet h1{color:#14110D}
-  .greet h1 .yr{background:linear-gradient(180deg,#C4732F,#8A4512);-webkit-background-clip:text;background-clip:text;color:transparent}
   .tile{background:var(--glass-tile);border:1px solid rgba(236,184,129,.42);
     box-shadow:0 14px 28px -10px rgba(90,48,18,.45),0 2px 6px rgba(90,48,18,.18),inset 0 1px 0 rgba(255,232,205,.16)}
   .tile-head{color:#FBF1E1}.tile-head b{color:#E4A162}
