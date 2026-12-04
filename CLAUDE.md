@@ -24,4 +24,12 @@ Once NOOR's look starts to change, these files will drift from RISEN: note here 
 
 ## Ideas (wait for Siza's go)
 - Maybe a new look beyond colours. Sage #899486 not used yet.
-- Expand the Islamic cards.
+- Upgrade list (4 Dec, Siza picks the order; my suggestion 1 → 2 → 3):
+  1. Prayer tracker: tick each of the 5 prayers, 5/5 today, streak, week dots.
+  2. Qibla compass (gold, turns with the phone; iPhone compass permission tap).
+  3. Ramadan mode: Imsak / Iftar countdowns, fasting + Taraweeh ticks, last 10 nights (odd nights marked), 30-day khatma goal (~20 pages/day).
+  4. Sunnah fasting card: Mon/Thu, White Days 13–15, Arafah, Ashura.
+  5. Asma al-Husna: 99 names with meanings, one a day on Home.
+  6. Week summary: prayers, azkar, Quran pages.
+  7. ARABIC version (Siza, 4 Dec): keep this English one AND make an Arabic one. Plan: same code, a second link (e.g. ar.html, like RISEN's me.html), all words in a two-language table, right-to-left layout, Arabic-friendly fonts. Build the features first, then translate once, so nothing is done twice.
+- Limits to remember: no adhan / prayer-time alerts without a server; no tasbih vibration in iPhone Safari.
