@@ -85,6 +85,48 @@
     {title:'Week', cls:'week', html(){ return Week.tileHtml(); }},
     {title:'Qibla', cls:'qibla', html(){ return Qibla.tileHtml(); }},
   ];
+  // ---- .23 ARRANGE: hold a card's title line (0.5 s) or Settings → ARRANGE CARDS; drag the cards; DONE saves `homeOrder` [titles] ----
+  let arranging=false;
+  function orderedTiles(){
+    const o=S.settings.homeOrder||[], pos=t=>{ const k=o.indexOf(t.title); return k<0?1000+TILES.indexOf(t):k; };   // a new card nobody placed yet keeps its default spot at the end
+    return TILES.slice().sort((a,b)=>pos(a)-pos(b));
+  }
+  const GRIP='<svg class="icon grip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg>';
+  const arrHtml=(t,i)=>`<article class="tile min arr" data-tile="${t.title}"><div class="tile-head"><b>${String(i+1).padStart(2,'0')}</b>${t.title}${GRIP}</div></article>`;
+  function startArrange(){ if(arranging) return; arranging=true; drawHome(); if(navigator.vibrate) try{navigator.vibrate(15)}catch(_){} }
+  async function endArrange(){
+    const order=[...document.querySelectorAll('#tiles [data-tile]')].map(a=>a.dataset.tile);
+    arranging=false; S.settings.homeOrder=order; drawHome();
+    try{ await RisenDB.setSetting('homeOrder',order); }catch(e){ toast('Could not save: '+e.message); }
+  }
+  (()=>{
+    const tl=$('tiles'); let hold=null, sx=0, sy=0, drag=null;
+    tl.addEventListener('pointerdown',e=>{
+      if(arranging){
+        const el=e.target.closest('.tile'); if(!el) return;
+        e.preventDefault(); drag={el,y:e.clientY,base:el.getBoundingClientRect().top}; el.classList.add('drag'); try{ el.setPointerCapture(e.pointerId); }catch(_){}
+        return;
+      }
+      const h=e.target.closest('.tile-head'); if(!h||e.target.closest('[data-chev]')) return;
+      sx=e.clientX; sy=e.clientY; clearTimeout(hold); hold=setTimeout(()=>{ hold=null; startArrange(); },500);
+    });
+    tl.addEventListener('pointermove',e=>{
+      if(hold&&(Math.abs(e.clientX-sx)>8||Math.abs(e.clientY-sy)>8)){ clearTimeout(hold); hold=null; }
+      if(!drag) return;
+      const el=drag.el, dy=e.clientY-drag.y; el.style.transform=`translateY(${dy}px)`;
+      const mid=el.getBoundingClientRect().top+el.offsetHeight/2;
+      const prev=el.previousElementSibling, next=el.nextElementSibling;
+      if(prev&&mid<prev.getBoundingClientRect().top+prev.offsetHeight/2){ tl.insertBefore(el,prev); }
+      else if(next&&mid>next.getBoundingClientRect().top+next.offsetHeight/2){ tl.insertBefore(next,el); }
+      else return;
+      el.style.transform=''; const top=el.getBoundingClientRect().top; drag.y+=top-drag.base; drag.base=top; el.style.transform=`translateY(${e.clientY-drag.y}px)`;
+      tl.querySelectorAll('[data-tile]').forEach((a,i)=>{ const b=a.querySelector('.tile-head b'); if(b) b.textContent=String(i+1).padStart(2,'0'); });
+    });
+    const up=()=>{ clearTimeout(hold); hold=null; if(!drag) return; drag.el.style.transform=''; drag.el.classList.remove('drag'); drag=null; };
+    tl.addEventListener('pointerup',up); tl.addEventListener('pointercancel',up);
+    tl.addEventListener('contextmenu',e=>{ if(e.target.closest('.tile-head')||arranging) e.preventDefault(); });
+    $('arrDone').onclick=endArrange;
+  })();
   let homeDrawn=false, homeDay=dayKey(new Date());
   const tileText=html=>html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   const tileSaid={};
@@ -114,11 +156,11 @@
     tileSaid[t.title]=tileText(html); return html;
   }
   function toggleTile(title){
-    const i=TILES.findIndex(x=>x.title===title); if(i<0) return;
+    const list=orderedTiles(), i=list.findIndex(x=>x.title===title); if(i<0) return;
     const set=new Set(S.settings.homeCollapsed||[]); set.has(title)?set.delete(title):set.add(title);
     S.settings.homeCollapsed=[...set]; RisenDB.setSetting('homeCollapsed',S.settings.homeCollapsed).catch(e=>toast('Could not save: '+e.message));
     const art=document.querySelector('#tiles [data-tile="'+title+'"]'); if(!art) return;
-    art.outerHTML=tileHtml(TILES[i],i); const n=document.querySelector('#tiles [data-tile="'+title+'"]');
+    art.outerHTML=tileHtml(list[i],i); const n=document.querySelector('#tiles [data-tile="'+title+'"]');
     if(n&&!n.classList.contains('min')){ n.classList.add('tileopen'); Motion.count(n,380); }
     Qibla.after();
   }
@@ -134,7 +176,8 @@
     paintHello(now);
     homeDay=dayKey(now);
     $('tiles').classList.toggle('still',homeDrawn); homeDrawn=true;
-    $('tiles').innerHTML=TILES.map((t,i)=>tileHtml(t,i)).join('');
+    $('tiles').classList.toggle('arranging',arranging); $('arrBar').hidden=!arranging;
+    $('tiles').innerHTML=arranging?orderedTiles().map((t,i)=>arrHtml(t,i)).join(''):orderedTiles().map((t,i)=>tileHtml(t,i)).join('');
     Qibla.after();
   }
   function renderHome(){ drawHome(); }
@@ -142,13 +185,15 @@
   function tickHome(){
     if(dayKey(new Date())!==homeDay) return drawHome();
     paintHello(new Date());
-    TILES.forEach((t,i)=>{
+    if(arranging) return;
+    orderedTiles().forEach((t,i)=>{
       const art=document.querySelector('#tiles [data-tile="'+t.title+'"]'); if(!art) return;
       const prev=tileSaid[t.title], html=tileHtml(t,i); if(tileSaid[t.title]===prev) return;
       art.outerHTML=html;
     });
   }
   $('tiles').onclick=e=>{
+    if(arranging) return;
     const cv=e.target.closest('[data-chev]'); if(cv){ toggleTile(cv.dataset.chev); return; }
     const mt=e.target.closest('.tile.min'); if(mt){ toggleTile(mt.dataset.tile); return; }
     const dk=e.target.closest('[data-dhikr]'); if(dk){ Dhikr.click(dk); return; }
@@ -166,6 +211,7 @@
   $('langSeg').onclick=e=>{ const b=e.target.closest('[data-lang]'); if(b) I18N.setLang(b.dataset.lang); };
   const paintPrev=()=>document.querySelectorAll('#rprevSeg button').forEach(b=>b.setAttribute('aria-selected',String((b.dataset.p==='on')===!!S.settings.ramadanPreview)));
   $('rprevSeg').onclick=async e=>{ const b=e.target.closest('[data-p]'); if(!b) return; S.settings.ramadanPreview=b.dataset.p==='on'; paintPrev(); renderHome(); try{ await RisenDB.setSetting('ramadanPreview',S.settings.ramadanPreview); }catch(_){} };
+  $('arrBtn').onclick=()=>{ closeBackup(); startArrange(); };
   const openBackup=()=>{ paintLang(); paintPrev(); $('backupSheet').hidden=false; };
   const closeBackup=()=>{ $('backupSheet').hidden=true; };
   $('gearBtn').onclick=openBackup; $('bkDone').onclick=closeBackup;

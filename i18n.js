@@ -33,7 +33,8 @@ const AR = {
   // Prayer sheet
   'Prayer times': 'مواقيت الصلاة', 'Tap − / + to move a time by one minute (hold to go faster). Everything saves by itself.':
     'اضغط − / + لتحريك الوقت دقيقة (اضغط مطوّلاً للإسراع). كل شيء يُحفظ تلقائياً.',
-  'Islamic date': 'التاريخ الهجري', 'move it if your month starts a day off': 'حرّكه إن بدأ الشهر عندك بفارق يوم', 'Place': 'المكان', 'Week': 'الأسبوع', 'Prayers': 'الصلوات', 'Fast': 'الصيام', 'prayers': 'صلاة', 'azkar': 'أذكار', 'fasts': 'صيام', 'Asma al-Husna': 'أسماء الله الحسنى', 'ALL 99': 'الأسماء الـ٩٩', 'Previous name': 'الاسم السابق', 'Next name': 'الاسم التالي',
+  'Islamic date': 'التاريخ الهجري', 'move it if your month starts a day off': 'حرّكه إن بدأ الشهر عندك بفارق يوم', 'Place': 'المكان', 'Drag the cards to change their order': 'اسحب البطاقات لتغيير ترتيبها', 'Home cards': 'بطاقات الرئيسية', 'ARRANGE CARDS': 'رتّب البطاقات',
+  "Or hold any card's title for half a second.": 'أو اضغط مطوّلاً على عنوان أي بطاقة.', 'Week': 'الأسبوع', 'Prayers': 'الصلوات', 'Fast': 'الصيام', 'prayers': 'صلاة', 'azkar': 'أذكار', 'fasts': 'صيام', 'Asma al-Husna': 'أسماء الله الحسنى', 'ALL 99': 'الأسماء الـ٩٩', 'Previous name': 'الاسم السابق', 'Next name': 'الاسم التالي',
   'Source: Sunan al-Tirmidhi 3507': 'المصدر: سنن الترمذي ٣٥٠٧', 'Fasting': 'الصيام', 'Tomorrow': 'غداً', 'Coming up': 'القادم', 'No Sunnah fast': 'لا صيام سنّة', 'FASTED TODAY': 'صُمت اليوم',
   'This month': 'هذا الشهر', 'Monday': 'الاثنين', 'Thursday': 'الخميس', 'White Days': 'الأيام البيض', 'Day of Arafah': 'يوم عرفة',
   'First days of Dhul-Hijjah': 'أوائل ذي الحجة', "Tasu'a": 'تاسوعاء', 'Ashura': 'عاشوراء', 'Six of Shawwal': 'ست من شوال',

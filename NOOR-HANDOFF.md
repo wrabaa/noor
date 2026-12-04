@@ -1,4 +1,4 @@
-# QIYAM (was NOOR) — handoff for a new chat (4 Dec 2026, live release `2026-12-04.22`)
+# QIYAM (was NOOR) — handoff for a new chat (4 Dec 2026, live release `2026-12-04.23`)
 
 You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain words, real ideas: lead, and flag problems before they happen. Build only after my "go".
 **Start working at once. Do NOT re-read everything.** Read ONLY: repo `CLAUDE.md` (rules + release log), then this file.
@@ -41,6 +41,7 @@ You are my planning partner AND builder for NOOR. I'm Siza. Short answers, plain
 5. ~~Asma al-Husna~~ DONE (`.21`): one name a day under Dhikr, ‹ › to browse, ALL 99 list. Source: Sunan al-Tirmidhi 3507.
 6. ~~Week summary~~ DONE (`.22`): last 7 days of prayers, azkar, Quran pages and fasts, with totals. Azkar + Quran rows fill from 4 Dec 2026.
 7. ~~Arabic~~ DONE (.6) as a switch in Settings. From now on every new feature ships in both languages.
+- ~~Drag cards~~ DONE (`.23`): hold a card's title, or Settings → ARRANGE CARDS, drag, DONE.
 - Maybe: a new look beyond colours.
 
 ## Limits to remember
