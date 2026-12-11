@@ -131,15 +131,22 @@
   // ---- MUSIC (`2026-12-11.4`, copied from RISEN app.js): the songs sheet; the card redraws itself (in place, no flicker) when the player changes ----
   function fmtT(s){ s=Math.max(0,Math.round(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
   Mu.init({shuffle:()=>S.settings.qiyamShuffle!==false,setShuffle:v=>{ S.settings.qiyamShuffle=v; RisenDB.setSetting('qiyamShuffle',v).catch(()=>{}); },
-    repeat:()=>S.settings.qiyamRepeat===true,setRepeat:v=>{ S.settings.qiyamRepeat=v; RisenDB.setSetting('qiyamRepeat',v).catch(()=>{}); }});      // `2026-12-11.9` repeat one
+    repeat:()=>S.settings.qiyamRepeat===true,setRepeat:v=>{ S.settings.qiyamRepeat=v; RisenDB.setSetting('qiyamRepeat',v).catch(()=>{}); },
+    repo:{api:'https://api.github.com/repos/wrabaa/noor/contents/music',base:'/noor/music/',cache:'qiyam.music',key:'qiyam.musicRepo'}}); // `2026-12-11` GitHub songs: the repo's music/ folder;      // `2026-12-11.9` repeat one
   if(Mu.swipe) Mu.swipe($('tiles'));                                        // `2026-12-11.9` swipe the cover = next / previous song
   // `2026-12-11.6` the 'My songs' sheet is made HERE (not in index.html): an older index.html kept by the phone next to this newer app.js can never
   // break the Home again (Siza: the cards stopped answering after the Music release)
-  if(!$('musicSheet')) document.body.insertAdjacentHTML('beforeend',`<div class="sheet-wrap" id="musicSheet" hidden> <div class="sheet"> <h2>My songs</h2> <button class="prtopdone" type="button" id="muDone">DONE</button> <p>Your own audio, kept on this phone only (not in the backup). Audio files up to 30 MB.</p> <div class="mulist" id="muList"></div> <button class="primary nogl" type="button" id="muAdd">+ ADD SONGS</button> <input type="file" id="musicFile" accept="audio/*,.mp3,.m4a,.wav,.aac" multiple hidden> <button class="ghost danger mudelall" type="button" id="muDelAll" hidden>DELETE ALL SONGS</button> <button class="ghost mudone2" type="button" id="muDone2">DONE</button> </div> </div>`);
-  function paintSongs(){
-    const l=Mu.state().list;
-    $('muDelAll').hidden=l.length<2;
-    $('muList').innerHTML=l.length?l.map(s=>`<div class="murow"><div class="muname"><b>${esc(s.name)}</b><span>${(s.size/1048576).toFixed(1)} MB</span></div><button type="button" class="mudel" data-mdel="${esc(s.id)}" aria-label="Delete ${esc(s.name)}"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>`).join(''):'<p>No songs yet.</p>';
+  if(!$('musicSheet')) document.body.insertAdjacentHTML('beforeend',`<div class="sheet-wrap" id="musicSheet" hidden> <div class="sheet"> <h2>My songs</h2> <button class="prtopdone" type="button" id="muDone">DONE</button> <p>Songs added here stay on this phone (not in the backup, up to 30 MB each). ☁ songs come from the music folder on GitHub: they play over the internet, ⬇ keeps one for offline.</p> <div class="mulist" id="muList"></div> <button class="primary nogl" type="button" id="muAdd">+ ADD SONGS</button> <input type="file" id="musicFile" accept="audio/*,.mp3,.m4a,.wav,.aac" multiple hidden> <button class="ghost danger mudelall" type="button" id="muDelAll" hidden>DELETE ALL SONGS</button> <button class="ghost mudone2" type="button" id="muDone2">DONE</button> </div> </div>`);
+  function paintSongs(){                                       // `2026-12-11` phone songs (🗑) + GitHub songs (☁: ⬇ save for offline / ✓ saved)
+    const st=Mu.state(), l=st.list;
+    $('muDelAll').hidden=st.phoneCount<2;          // only worth it with two phone songs or more (GitHub songs are deleted on GitHub)
+    const ICON={save:'<svg class="icon" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',done:'<svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',del:'<svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>'};
+    const row=s=>{ const mb=(s.size/1048576).toFixed(1)+' MB';
+      if(!s.repo) return `<div class="murow"><div class="muname"><b>${esc(s.name)}</b><span>${mb}</span></div><button type="button" class="mudel" data-mdel="${esc(s.id)}" aria-label="Delete ${esc(s.name)}">${ICON.del}</button></div>`;
+      const sv=Mu.isSaved(s), busy=Mu.saving(s.id);
+      return `<div class="murow"><div class="muname"><b>${esc(s.name)}</b><span>☁ GitHub · ${mb}${sv?' · Saved':''}</span></div>${busy?'<span class="musave busy" aria-label="Saving">…</span>':sv?`<button type="button" class="musave on" data-munsave="${esc(s.id)}" aria-label="Saved for offline">${ICON.done}</button>`:`<button type="button" class="musave" data-msave="${esc(s.id)}" aria-label="Save for offline">${ICON.save}</button>`}</div>`; };
+    const all=st.unsaved>1&&st.online?`<button type="button" class="ghost musaveall" data-msaveall>⬇ SAVE ALL FOR OFFLINE (${st.unsaved})</button>`:'';
+    $('muList').innerHTML=l.length?all+l.map(row).join(''):'<p>No songs yet.</p>';
   }
   const openSongs=()=>{ paintSongs(); $('musicSheet').hidden=false; };
   const closeSongs=()=>{ $('musicSheet').hidden=true; };
@@ -153,11 +160,16 @@
     toast(r.added+' added'+(r.skipped?' · '+r.skipped+' skipped (audio files under 30 MB only)':'')+(r.failed?' · '+r.failed+' could not be saved (is the phone storage full?)':''));
   };
   $('muDelAll').onclick=async()=>{
-    const n=Mu.state().list.length; if(!n) return;
+    const n=Mu.state().phoneCount; if(!n) return;
     if(!(await ask({title:'Delete all '+n+' songs?',text:'Every song is deleted from this phone. Songs are not in the backup, so they cannot be restored from it.',ok:'DELETE ALL',danger:true}))) return;
     await Mu.removeAll(); paintSongs(); toast('All songs deleted');
   };
   $('muList').onclick=async e=>{
+    if(e.target.closest('[data-msaveall]')){ toast('Saving for offline…'); const n=await Mu.saveAll(); toast(n+' saved for offline'); return; }
+    const sv=e.target.closest('[data-msave]'); if(sv){ if(!(await Mu.save(sv.dataset.msave))) toast('Could not save (no internet?)'); return; }
+    const us=e.target.closest('[data-munsave]'); if(us){ const s=Mu.state().list.find(x=>x.id===us.dataset.munsave); if(!s) return;
+      if(!(await ask({title:'Remove the offline copy?',text:s.name+'\nIt stays on GitHub and still plays when there is internet.',ok:'REMOVE'}))) return;
+      await Mu.unsave(s.id); paintSongs(); return; }
     const b=e.target.closest('[data-mdel]'); if(!b) return; const s=Mu.state().list.find(x=>x.id===b.dataset.mdel); if(!s) return;
     if(!(await ask({title:'Delete this song?',text:s.name+'\nIt is deleted from this phone only.',ok:'DELETE',danger:true}))) return;
     await Mu.remove(s.id); paintSongs();
@@ -359,7 +371,7 @@
     try{ const v=self.QIYAM_VERSION, was=localStorage.getItem('qiyam.ver'); if(v&&was&&was!==v) setTimeout(()=>toast('✓ QIYAM updated · '+v),600); if(v) localStorage.setItem('qiyam.ver',v); }catch(_){}
     autoLocate();
     setInterval(tickHome,30000);
-    document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ tickHome(); autoLocate(); } });
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ tickHome(); autoLocate(); if(Mu.refreshRepo) Mu.refreshRepo(); } });
   })();
 
   // ---- Offline + updates: a new release reloads the app once, by itself ----
