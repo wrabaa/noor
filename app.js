@@ -194,8 +194,8 @@
   function paintHello(now){
     const h=Prayer.hijri(now,prayerPlace(),prayerOffs(),S.settings.prayerHijri)||'QIYAM', m=h.match(/^(.*\S)\s+(\d+ AH)$/);
     let html=m?esc(m[1])+' <span class="yr">'+esc(m[2])+'</span>':esc(h);
-    // `2026-12-11.1` (Siza): the 4 sacred months (al-Ashhur al-Hurum: Muharram, Rajab, Dhul-Qa'dah, Dhul-Hijjah) — the month name in red italic + a star
-    const sm=m&&m[1].match(/^(\d+)\s+(Muharram|Rajab|Dhu.*)$/i);
+    // `2026-12-11.1` (Siza): the 4 sacred months (al-Ashhur al-Hurum: Muharram, Rajab, Dhul-Qa'dah, Dhul-Hijjah) + Ramadan (Siza, .2) — the month name in red italic + a star
+    const sm=m&&m[1].match(/^(\d+)\s+(Muharram|Rajab|Ramadan|Dhu.*)$/i);
     if(sm) html=esc(sm[1])+' <span class="sacred">'+esc(sm[2])+'</span><span class="sacredstar" aria-hidden="true">★</span> <span class="yr">'+esc(m[2])+'</span>';
     if($('hello').dataset.h!==h){ $('hello').dataset.h=h; $('hello').innerHTML=html; }
   }
