@@ -197,7 +197,9 @@
       if(!drag) return;
       const el=drag.el, dy=e.clientY-drag.y; el.style.transform=`translateY(${dy}px)`;
       const mid=el.getBoundingClientRect().top+el.offsetHeight/2;
-      const prev=el.previousElementSibling, next=el.nextElementSibling;
+      // `2026-12-11.8` skip a hidden card (RISEN hides Qibla): measuring it (size 0) stopped the card under it from ever moving up (Siza: Music jumped back)
+      const shown=x=>x&&x.offsetParent!==null, near=(x,k)=>{ x=x&&x[k]; while(x&&!shown(x)) x=x[k]; return x; };
+      const prev=near(el,'previousElementSibling'), next=near(el,'nextElementSibling');
       if(prev&&mid<prev.getBoundingClientRect().top+prev.offsetHeight/2){ tl.insertBefore(el,prev); }
       else if(next&&mid>next.getBoundingClientRect().top+next.offsetHeight/2){ tl.insertBefore(next,el); }
       else return;
