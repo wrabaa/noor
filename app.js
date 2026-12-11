@@ -193,7 +193,10 @@
   // the headline: Hijri date, the year part in copper (.7)
   function paintHello(now){
     const h=Prayer.hijri(now,prayerPlace(),prayerOffs(),S.settings.prayerHijri)||'QIYAM', m=h.match(/^(.*\S)\s+(\d+ AH)$/);
-    const html=m?esc(m[1])+' <span class="yr">'+esc(m[2])+'</span>':esc(h);
+    let html=m?esc(m[1])+' <span class="yr">'+esc(m[2])+'</span>':esc(h);
+    // `2026-12-11.1` (Siza): the 4 sacred months (al-Ashhur al-Hurum: Muharram, Rajab, Dhul-Qa'dah, Dhul-Hijjah) — the month name in red italic + a star
+    const sm=m&&m[1].match(/^(\d+)\s+(Muharram|Rajab|Dhu.*)$/i);
+    if(sm) html=esc(sm[1])+' <span class="sacred">'+esc(sm[2])+'</span><span class="sacredstar" aria-hidden="true">★</span> <span class="yr">'+esc(m[2])+'</span>';
     if($('hello').dataset.h!==h){ $('hello').dataset.h=h; $('hello').innerHTML=html; }
   }
   function drawHome(){

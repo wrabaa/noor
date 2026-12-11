@@ -89,6 +89,8 @@
   .iconbtn:active{background:var(--card)}
   .greet{margin:2px 0 26px}
   .greet .date{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .greet h1 .sacred{color:var(--clock-red,#FF2800);font-style:italic}
+  .greet h1 .sacredstar{color:var(--clock-red,#FF2800);font-size:.55em;vertical-align:.45em;margin-inline-start:.12em}
   .greet h1{margin-top:8px;font-family:Oswald,sans-serif;font-weight:700;font-size:48px;line-height:1.02;text-transform:uppercase;letter-spacing:.02em;
     overflow-wrap:anywhere}
 
