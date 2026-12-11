@@ -146,3 +146,4 @@ const Music=(()=>{
     state:()=>({ready,count:list.length,list,playing:!audio.paused&&!!cur(),name:cur()?cur().name:'',active:!!cur(),shuffle:cfg.shuffle(),pos:audio.currentTime||0,dur:isFinite(audio.duration)?audio.duration:0,art:cur()&&covers.get(cur().id)||null})
   };
 })();
+window.QMusic = Music;                                       // QIYAM: app.js reads the player from here (a stand-in when this file is missing)

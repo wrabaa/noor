@@ -92,6 +92,8 @@
   }
 
   // ---- The cards: add a new card by adding an entry here ----
+  // `2026-12-11.6` an older index.html (kept by the phone) may not load music.js yet: a silent stand-in keeps the Home working; the Music card just waits
+  const Mu=window.QMusic||{init(){},load(){},on(){},onTick(){},toggle(){},next(){},prev(){},setShuffle(){},add:async()=>({added:0,skipped:0,failed:0}),remove:async()=>{},removeAll:async()=>{},state:()=>({ready:false,count:0,list:[],playing:false,shuffle:true,pos:0,dur:0})};
   const MI={prev:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20 9 12l10-8z" fill="currentColor"/><path d="M5 19V5"/></svg>',next:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l10 8-10 8z" fill="currentColor"/><path d="M19 5v14"/></svg>',play:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 19 12 7 19.5z" fill="currentColor"/></svg>'};
   const TILES=[
     {title:'Ramadan', cls:'ramadan', html(){ return Ramadan.tileHtml(); }},
@@ -112,7 +114,7 @@
     {title:'Week', cls:'week', html(){ return Week.tileHtml(); }},
     {title:'Qibla', cls:'qibla', html(){ return Qibla.tileHtml(); }},
     {title:'Music', cls:'music', html(){       // `2026-12-11.4` QIYAM's own player (copy of RISEN's MUSIC card): play / pause / next / back / shuffle; the note button lists, adds and deletes songs
-      const m=Music.state(), gear=`<div class="wtools"><button type="button" class="wgear" data-music="set" aria-label="Songs"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button></div>`;
+      const m=Mu.state(), gear=`<div class="wtools"><button type="button" class="wgear" data-music="set" aria-label="Songs"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button></div>`;
       if(!m.ready) return gear+`<div class="mbody"><div class="sub">Loading…</div></div>`;
       if(!m.count) return gear+`<div class="mbody"><div class="mname">No songs yet</div><div class="sub">Add your songs from the Files app</div><button class="ghost madd" type="button" data-music="add">+ ADD SONGS</button></div>`;
       const pct=m.dur?Math.min(100,m.pos/m.dur*100):0;
@@ -127,9 +129,12 @@
   ];
   // ---- MUSIC (`2026-12-11.4`, copied from RISEN app.js): the songs sheet; the card redraws itself (in place, no flicker) when the player changes ----
   function fmtT(s){ s=Math.max(0,Math.round(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
-  Music.init({shuffle:()=>S.settings.qiyamShuffle!==false,setShuffle:v=>{ S.settings.qiyamShuffle=v; RisenDB.setSetting('qiyamShuffle',v).catch(()=>{}); }});
+  Mu.init({shuffle:()=>S.settings.qiyamShuffle!==false,setShuffle:v=>{ S.settings.qiyamShuffle=v; RisenDB.setSetting('qiyamShuffle',v).catch(()=>{}); }});
+  // `2026-12-11.6` the 'My songs' sheet is made HERE (not in index.html): an older index.html kept by the phone next to this newer app.js can never
+  // break the Home again (Siza: the cards stopped answering after the Music release)
+  if(!$('musicSheet')) document.body.insertAdjacentHTML('beforeend',`<div class="sheet-wrap" id="musicSheet" hidden> <div class="sheet"> <h2>My songs</h2> <button class="prtopdone" type="button" id="muDone">DONE</button> <p>Your own audio, kept on this phone only (not in the backup). Audio files up to 30 MB.</p> <div class="mulist" id="muList"></div> <button class="primary nogl" type="button" id="muAdd">+ ADD SONGS</button> <input type="file" id="musicFile" accept="audio/*,.mp3,.m4a,.wav,.aac" multiple hidden> <button class="ghost danger mudelall" type="button" id="muDelAll" hidden>DELETE ALL SONGS</button> <button class="ghost mudone2" type="button" id="muDone2">DONE</button> </div> </div>`);
   function paintSongs(){
-    const l=Music.state().list;
+    const l=Mu.state().list;
     $('muDelAll').hidden=l.length<2;
     $('muList').innerHTML=l.length?l.map(s=>`<div class="murow"><div class="muname"><b>${esc(s.name)}</b><span>${(s.size/1048576).toFixed(1)} MB</span></div><button type="button" class="mudel" data-mdel="${esc(s.id)}" aria-label="Delete ${esc(s.name)}"><svg class="icon" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div>`).join(''):'<p>No songs yet.</p>';
   }
@@ -141,18 +146,18 @@
   $('musicFile').onchange=async e=>{
     const files=[...e.target.files]; e.target.value=''; if(!files.length) return;
     toast('Adding '+files.length+' song'+(files.length===1?'':'s')+'…');
-    const r=await Music.add(files); paintSongs();
+    const r=await Mu.add(files); paintSongs();
     toast(r.added+' added'+(r.skipped?' · '+r.skipped+' skipped (audio files under 30 MB only)':'')+(r.failed?' · '+r.failed+' could not be saved (is the phone storage full?)':''));
   };
   $('muDelAll').onclick=async()=>{
-    const n=Music.state().list.length; if(!n) return;
+    const n=Mu.state().list.length; if(!n) return;
     if(!(await ask({title:'Delete all '+n+' songs?',text:'Every song is deleted from this phone. Songs are not in the backup, so they cannot be restored from it.',ok:'DELETE ALL',danger:true}))) return;
-    await Music.removeAll(); paintSongs(); toast('All songs deleted');
+    await Mu.removeAll(); paintSongs(); toast('All songs deleted');
   };
   $('muList').onclick=async e=>{
-    const b=e.target.closest('[data-mdel]'); if(!b) return; const s=Music.state().list.find(x=>x.id===b.dataset.mdel); if(!s) return;
+    const b=e.target.closest('[data-mdel]'); if(!b) return; const s=Mu.state().list.find(x=>x.id===b.dataset.mdel); if(!s) return;
     if(!(await ask({title:'Delete this song?',text:s.name+'\nIt is deleted from this phone only.',ok:'DELETE',danger:true}))) return;
-    await Music.remove(s.id); paintSongs();
+    await Mu.remove(s.id); paintSongs();
   };
   function redrawMusic(){
     if(!$('musicSheet').hidden) paintSongs();
@@ -160,8 +165,8 @@
     const list=orderedTiles(), i=list.findIndex(x=>x.title==='Music'), art=document.querySelector('#tiles [data-tile="Music"]'); if(i<0||!art) return;
     const html=tileHtml(list[i],i); if(!patchTile(art,html)) art.outerHTML=html;
   }
-  Music.on(redrawMusic);
-  Music.onTick(()=>{ const m=Music.state(), i=document.querySelector('#tiles .tile.music .mbar i'); if(!i||!m.dur) return; i.style.width=Math.min(100,m.pos/m.dur*100)+'%'; const p=document.querySelector('#tiles .tile.music .mpos'); if(p) p.textContent=fmtT(m.pos); });
+  Mu.on(redrawMusic);
+  Mu.onTick(()=>{ const m=Mu.state(), i=document.querySelector('#tiles .tile.music .mbar i'); if(!i||!m.dur) return; i.style.width=Math.min(100,m.pos/m.dur*100)+'%'; const p=document.querySelector('#tiles .tile.music .mpos'); if(p) p.textContent=fmtT(m.pos); });
   // ---- .23 ARRANGE: hold a card's title line (0.5 s) or Settings → ARRANGE CARDS; drag the cards; DONE saves `homeOrder` [titles] ----
   let arranging=false;
   function orderedTiles(){
@@ -221,7 +226,7 @@
       if(t.title==='Fasting'){ const p=Fasting.peek(); return p?{html:e(p)}:null; }
       if(t.title==='Dhikr') return {html:e(Dhikr.peek())};
       if(t.title==='Quran') return {html:e(Quran.peek())};
-      if(t.title==='Music'){ const m=Music.state(); return m.count?{html:e(m.active?m.name:m.count+' song'+(m.count===1?'':'s'))}:null; }
+      if(t.title==='Music'){ const m=Mu.state(); return m.count?{html:e(m.active?m.name:m.count+' song'+(m.count===1?'':'s'))}:null; }
     }catch(_){}
     return null;
   }
@@ -298,7 +303,7 @@
     const cv=e.target.closest('[data-chev]'); if(cv){ toggleTile(cv.dataset.chev); return; }
     const mt=e.target.closest('.tile.min'); if(mt){ toggleTile(mt.dataset.tile); return; }
     const mu=e.target.closest('[data-music]');                                           // the buttons on the MUSIC card
-    if(mu){ const c=mu.dataset.music; if(c==='play') Music.toggle(); else if(c==='next') Music.next(); else if(c==='prev') Music.prev(); else if(c==='shuffle') Music.setShuffle(!Music.state().shuffle); else if(c==='set') openSongs(); else if(c==='add'){ openSongs(); $('musicFile').click(); } return; }
+    if(mu){ const c=mu.dataset.music; if(c==='play') Mu.toggle(); else if(c==='next') Mu.next(); else if(c==='prev') Mu.prev(); else if(c==='shuffle') Mu.setShuffle(!Mu.state().shuffle); else if(c==='set') openSongs(); else if(c==='add'){ openSongs(); $('musicFile').click(); } return; }
     const dk=e.target.closest('[data-dhikr]'); if(dk){ Dhikr.click(dk); return; }
     const qn=e.target.closest('[data-quran]'); if(qn){ Quran.click(qn); return; }
     const as=e.target.closest('[data-asma]'); if(as){ Asma.click(as); return; }
@@ -344,7 +349,7 @@
     I18N.sync(S.settings.lang);
     prayerCfg();
     drawHome();
-    Music.load();
+    Mu.load();
     // `2026-12-11.5` (Siza: "it won't show updating or anything") after a new release has loaded, say so once
     try{ const v=self.QIYAM_VERSION, was=localStorage.getItem('qiyam.ver'); if(v&&was&&was!==v) setTimeout(()=>toast('✓ QIYAM updated · '+v),600); if(v) localStorage.setItem('qiyam.ver',v); }catch(_){}
     autoLocate();
@@ -358,9 +363,9 @@
     // .34 no more reload in front of Siza: a new release waits until the app is hidden (home button, lock, other app), then reloads unseen
     let pending=false;
     const reloadNow=()=>{ if(reloading) return; reloading=true; location.reload(); };
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!hadController) return; if(document.hidden&&!Music.state().playing) reloadNow(); else pending=true; });
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!hadController) return; if(document.hidden&&!Mu.state().playing) reloadNow(); else pending=true; });
     // `2026-12-11.4` …but never while a song is playing (the lock screen would cut it): it waits for the next time the app is hidden with the music stopped
-    document.addEventListener('visibilitychange',()=>{ if(document.hidden&&pending&&!Music.state().playing) reloadNow(); });
+    document.addEventListener('visibilitychange',()=>{ if(document.hidden&&pending&&!Mu.state().playing) reloadNow(); });
     const hadController=!!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').then(r=>{ document.addEventListener('visibilitychange',()=>{ if(!document.hidden) r.update().catch(()=>{}); }); }).catch(()=>{});
   }
