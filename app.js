@@ -93,7 +93,7 @@
 
   // ---- The cards: add a new card by adding an entry here ----
   // `2026-12-11.6` an older index.html (kept by the phone) may not load music.js yet: a silent stand-in keeps the Home working; the Music card just waits
-  const Mu=window.QMusic||{init(){},load(){},on(){},onTick(){},toggle(){},next(){},prev(){},setShuffle(){},add:async()=>({added:0,skipped:0,failed:0}),remove:async()=>{},removeAll:async()=>{},state:()=>({ready:false,count:0,list:[],playing:false,shuffle:true,pos:0,dur:0})};
+  const Mu=window.QMusic||{init(){},load(){},on(){},onTick(){},toggle(){},next(){},prev(){},setShuffle(){},add:async()=>({added:0,skipped:0,failed:0}),remove:async()=>{},removeAll:async()=>{},state:()=>({ready:false,count:0,list:[],playing:false,shuffle:true,repeat:false,pos:0,dur:0}),setRepeat(){}};
   const MI={prev:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20 9 12l10-8z" fill="currentColor"/><path d="M5 19V5"/></svg>',next:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l10 8-10 8z" fill="currentColor"/><path d="M19 5v14"/></svg>',play:'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5 19 12 7 19.5z" fill="currentColor"/></svg>'};
   const TILES=[
     {title:'Ramadan', cls:'ramadan', html(){ return Ramadan.tileHtml(); }},
@@ -118,18 +118,21 @@
       if(!m.ready) return gear+`<div class="mbody"><div class="sub">Loading…</div></div>`;
       if(!m.count) return gear+`<div class="mbody"><div class="mname">No songs yet</div><div class="sub">Add your songs from the Files app</div><button class="ghost madd" type="button" data-music="add">+ ADD SONGS</button></div>`;
       const pct=m.dur?Math.min(100,m.pos/m.dur*100):0;
-      return gear+`<div class="mbody"><div class="mhead">${m.art?`<img class="mart" alt="" src="${esc(m.art)}">`:''}<div class="mtxt"><div class="mname${m.playing?' on':''}">${esc(m.active?m.name:'Your songs')}</div>
+      return gear+`<div class="mbody"><div class="mhead" data-noswipe>${m.art?`<img class="mart" alt="" src="${esc(m.art)}">`:''}<div class="mtxt"><div class="mname${m.playing?' on':''}">${esc(m.active?m.name:'Your songs')}</div>
         <div class="msub">${m.count} song${m.count===1?'':'s'} · Shuffle ${m.shuffle?'on':'off'}</div></div></div>
         <div class="mctl"><button type="button" class="mbtn sh${m.shuffle?' on':''}" data-music="shuffle" aria-label="Shuffle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg></button>
           <button type="button" class="mbtn" data-music="prev" aria-label="Previous song">${MI.prev}</button>
           <button type="button" class="mbtn big" data-music="play" aria-label="${m.playing?'Pause':'Play'}">${m.playing?'<svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.2"/></svg>':MI.play}</button>
-          <button type="button" class="mbtn" data-music="next" aria-label="Next song">${MI.next}</button></div>
+          <button type="button" class="mbtn" data-music="next" aria-label="Next song">${MI.next}</button>
+          <button type="button" class="mbtn rp${m.repeat?' on':''}" data-music="repeat" aria-label="Repeat one"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/><path d="M11.5 10.5 13 9.5v5" stroke-width="1.8"/></svg></button></div>
         <div class="mbar"><i style="width:${pct}%"></i></div><div class="mtimes"><span class="mpos">${fmtT(m.pos)}</span><span>${m.dur?fmtT(m.dur):''}</span></div></div>`;
     }},
   ];
   // ---- MUSIC (`2026-12-11.4`, copied from RISEN app.js): the songs sheet; the card redraws itself (in place, no flicker) when the player changes ----
   function fmtT(s){ s=Math.max(0,Math.round(s||0)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
-  Mu.init({shuffle:()=>S.settings.qiyamShuffle!==false,setShuffle:v=>{ S.settings.qiyamShuffle=v; RisenDB.setSetting('qiyamShuffle',v).catch(()=>{}); }});
+  Mu.init({shuffle:()=>S.settings.qiyamShuffle!==false,setShuffle:v=>{ S.settings.qiyamShuffle=v; RisenDB.setSetting('qiyamShuffle',v).catch(()=>{}); },
+    repeat:()=>S.settings.qiyamRepeat===true,setRepeat:v=>{ S.settings.qiyamRepeat=v; RisenDB.setSetting('qiyamRepeat',v).catch(()=>{}); }});      // `2026-12-11.9` repeat one
+  if(Mu.swipe) Mu.swipe($('tiles'));                                        // `2026-12-11.9` swipe the cover = next / previous song
   // `2026-12-11.6` the 'My songs' sheet is made HERE (not in index.html): an older index.html kept by the phone next to this newer app.js can never
   // break the Home again (Siza: the cards stopped answering after the Music release)
   if(!$('musicSheet')) document.body.insertAdjacentHTML('beforeend',`<div class="sheet-wrap" id="musicSheet" hidden> <div class="sheet"> <h2>My songs</h2> <button class="prtopdone" type="button" id="muDone">DONE</button> <p>Your own audio, kept on this phone only (not in the backup). Audio files up to 30 MB.</p> <div class="mulist" id="muList"></div> <button class="primary nogl" type="button" id="muAdd">+ ADD SONGS</button> <input type="file" id="musicFile" accept="audio/*,.mp3,.m4a,.wav,.aac" multiple hidden> <button class="ghost danger mudelall" type="button" id="muDelAll" hidden>DELETE ALL SONGS</button> <button class="ghost mudone2" type="button" id="muDone2">DONE</button> </div> </div>`);
@@ -305,7 +308,7 @@
     const cv=e.target.closest('[data-chev]'); if(cv){ toggleTile(cv.dataset.chev); return; }
     const mt=e.target.closest('.tile.min'); if(mt){ toggleTile(mt.dataset.tile); return; }
     const mu=e.target.closest('[data-music]');                                           // the buttons on the MUSIC card
-    if(mu){ const c=mu.dataset.music; if(c==='play') Mu.toggle(); else if(c==='next') Mu.next(); else if(c==='prev') Mu.prev(); else if(c==='shuffle') Mu.setShuffle(!Mu.state().shuffle); else if(c==='set') openSongs(); else if(c==='add'){ openSongs(); $('musicFile').click(); } return; }
+    if(mu){ const c=mu.dataset.music; if(c==='play') Mu.toggle(); else if(c==='next') Mu.next(); else if(c==='prev') Mu.prev(); else if(c==='shuffle') Mu.setShuffle(!Mu.state().shuffle); else if(c==='repeat') Mu.setRepeat(!Mu.state().repeat); else if(c==='set') openSongs(); else if(c==='add'){ openSongs(); $('musicFile').click(); } return; }
     const dk=e.target.closest('[data-dhikr]'); if(dk){ Dhikr.click(dk); return; }
     const qn=e.target.closest('[data-quran]'); if(qn){ Quran.click(qn); return; }
     const as=e.target.closest('[data-asma]'); if(as){ Asma.click(as); return; }

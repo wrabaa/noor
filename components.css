@@ -175,3 +175,7 @@ html.ar .tile.music .mhead{padding-left:0}
 /* `2026-12-11.7` the sacred months on the Hijri headline (moved here from styles.css: RISEN's Deen page does not load QIYAM's styles.css, only this file) */
 .greet h1 .sacred{color:var(--clock-red,#FF2800);font-style:italic}
 .greet h1 .sacredstar{color:var(--clock-red,#FF2800);font-size:.55em;vertical-align:.45em;margin-inline-start:.12em}
+
+/* `2026-12-11.9` MUSIC: repeat-one button (lit when on) + the cover swipes sideways (next / previous song) */
+.mbtn.rp{color:var(--muted)}.mbtn.rp.on{color:var(--volt);border-color:var(--volt)}
+.tile.music .mhead{touch-action:pan-y;will-change:transform}

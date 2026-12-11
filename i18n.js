@@ -99,7 +99,7 @@ const AR = {
   'Tasabih list': 'قائمة التسابيح', 'Write your dhikr': 'اكتب ذكرك', 'How many times (e.g. 3)': 'كم مرة (مثلاً ٣)', 'Target (e.g. 100)': 'الهدف (مثلاً ١٠٠)', 'e.g. 5': 'مثلاً ٥',
   // `2026-12-11.4` MUSIC card + My songs sheet
   'Music': 'الصوتيات', 'Songs': 'الأغاني', 'No songs yet': 'لا أغاني بعد', 'No songs yet.': 'لا أغاني بعد.', 'Add your songs from the Files app': 'أضف أغانيك من تطبيق الملفات',
-  '+ ADD SONGS': '+ أضف أغاني', 'Your songs': 'أغانيك', 'Loading…': 'جارٍ التحميل…', 'Shuffle': 'عشوائي', 'Previous song': 'السابقة', 'Next song': 'التالية',
+  '+ ADD SONGS': '+ أضف أغاني', 'Your songs': 'أغانيك', 'Loading…': 'جارٍ التحميل…', 'Shuffle': 'عشوائي', 'Repeat one': 'تكرار الأغنية', 'Previous song': 'السابقة', 'Next song': 'التالية',
   'Play': 'تشغيل', 'Pause': 'إيقاف مؤقت', 'My songs': 'أغانيّ', 'DELETE ALL SONGS': 'حذف كل الأغاني', 'DELETE ALL': 'حذف الكل', 'Delete this song?': 'حذف هذه الأغنية؟',
   'All songs deleted': 'حُذفت كل الأغاني', 'Your own audio, kept on this phone only (not in the backup). Audio files up to 30 MB.': 'ملفاتك الصوتية، محفوظة على هذا الهاتف فقط (ليست في النسخة الاحتياطية). حتى 30 ميغابايت للملف.',
   'Every song is deleted from this phone. Songs are not in the backup, so they cannot be restored from it.': 'تُحذف كل الأغاني من هذا الهاتف. الأغاني ليست في النسخة الاحتياطية، فلا يمكن استرجاعها منها.',
