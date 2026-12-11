@@ -219,8 +219,27 @@
     orderedTiles().forEach((t,i)=>{
       const art=document.querySelector('#tiles [data-tile="'+t.title+'"]'); if(!art) return;
       const prev=tileSaid[t.title], html=tileHtml(t,i); if(tileSaid[t.title]===prev) return;
-      art.outerHTML=html;
+      if(!patchTile(art,html)) art.outerHTML=html;
     });
+    Qibla.after();
+  }
+  // `2026-12-11.3` NO FLICKER (Siza saw QIYAM 'restart' every minute): the minute tick changes only the words and numbers that changed, inside the card
+  // that is already on screen (the prayer countdown…), instead of throwing the whole card away (pictures, ring, glow were drawn again = a flash on iPhone).
+  // Only when the card's layout itself changed (another prayer, Ramadan starts…) is it rebuilt as before.
+  function patchTile(old,html){
+    const tpl=document.createElement('template'); tpl.innerHTML=html.trim(); const nw=tpl.content.firstElementChild; if(!nw) return false;
+    const same=(a,b)=>{ if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName) return false; if(a.nodeType!==1) return true;
+      if(a.childNodes.length!==b.childNodes.length) return false; for(let k=0;k<a.childNodes.length;k++) if(!same(a.childNodes[k],b.childNodes[k])) return false; return true; };
+    if(!same(old,nw)) return false;
+    const tr=v=>I18N.tr(v), LBL=/^(aria-label|placeholder|title)$/;
+    const patch=(a,b)=>{
+      if(a.nodeType===3){ const v=tr(b.nodeValue); if(a.nodeValue!==v) a.nodeValue=v; return; }
+      if(a.nodeType!==1) return;
+      for(const at of [...b.attributes]){ const v=LBL.test(at.name)?tr(at.value):at.value; if(a.getAttribute(at.name)!==v) a.setAttribute(at.name,v); }
+      for(const at of [...a.attributes]) if(!b.hasAttribute(at.name)&&at.name!=='style') a.removeAttribute(at.name);
+      for(let k=0;k<a.childNodes.length;k++) patch(a.childNodes[k],b.childNodes[k]);
+    };
+    patch(old,nw); return true;
   }
   $('tiles').onclick=e=>{
     if(arranging) return;

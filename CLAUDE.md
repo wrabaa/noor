@@ -25,6 +25,9 @@ RISEN's `qiyam/` page (repo wrabaa/risen, Siza's me.html, crescent in the tab ba
 3. Add a line to the log below. Commit, push.
 
 ## Log
+- `2026-12-11.3` NO FLICKER every minute (Siza): the minute tick no longer rebuilds a whole card when only its text changed (prayer countdown): `patchTile` in app.js updates just the changed words/numbers in place (Arabic kept via I18N.tr); a card whose layout changed is still rebuilt.
+- `2026-12-11.2` Ramadan added to the red headline months (5 in all, Siza's choice; Ramadan is not one of the 4 sacred months).
+- `2026-12-11.1` Sacred months (Muharram, Rajab, Dhul-Qa'dah, Dhul-Hijjah): Hijri headline month name red italic + ★ (`paintHello` .sacred / .sacredstar in styles.css; i18n PAT rule for a month name on its own).
 - `2026-12-04.1` First release: Ramadan · Prayer · Dhikr · Quran cards, Hijri date as the Home headline, Backup (export / import JSON), lime crescent icon.
 - `2026-12-04.2` Palette "Ramadan 2026 — Modern Luxury": bg Obsidian #191C1B, cards #222826, lines Deep Olive #303D32, text Porcelain #F5F2EB, muted Warm Taupe #A99B89, accent Muted Bronze #A58A62 (was lime), soft Soft Sand #E9E0D3 / Oat Beige #D8CBB8; tasbih ring bronze → gold #C9A46A (65 %) → muted red #B5523F; prayer 'to go' Oat Beige; icon crescent bronze on Obsidian (placeholder).
 - `2026-12-04.3` Siza's own icon (embossed mosque, crescent, Quran, lantern, misbaha): cropped to the tile and stretched ~4 % to square so the iPhone's rounding hides its own corners.
