@@ -119,6 +119,19 @@
       <div class="aslist" id="asmaList"></div>
     </div>
   </div>
+  <!-- Home > MUSIC card: the songs on this phone (`2026-12-11.4`, copy of RISEN's sheet) -->
+  <div class="sheet-wrap" id="musicSheet" hidden>
+    <div class="sheet">
+      <h2>My songs</h2>
+      <button class="prtopdone" type="button" id="muDone">DONE</button>
+      <p>Your own audio, kept on this phone only (not in the backup). Audio files up to 30 MB.</p>
+      <div class="mulist" id="muList"></div>
+      <button class="primary nogl" type="button" id="muAdd">+ ADD SONGS</button>
+      <input type="file" id="musicFile" accept="audio/*,.mp3,.m4a,.wav,.aac" multiple hidden>
+      <button class="ghost danger mudelall" type="button" id="muDelAll" hidden>DELETE ALL SONGS</button>
+      <button class="ghost mudone2" type="button" id="muDone2">DONE</button>
+    </div>
+  </div>
   <!-- Backup: the gear at the top right -->
   <div class="sheet-wrap" id="backupSheet" hidden>
     <div class="sheet">
@@ -149,6 +162,7 @@
 <script src="i18n.js"></script>
 <script src="shared.js"></script>
 <script src="prayer.js"></script>
+<script src="music.js"></script>
 <script src="app.js"></script>
 <script src="qibla.js"></script>
 <script src="fasting.js"></script>

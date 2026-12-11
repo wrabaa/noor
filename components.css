@@ -155,3 +155,19 @@
   .pweek i.later{opacity:.35}
   html.ar .pweek{flex-direction:row-reverse}
   html.ar .pcount{direction:ltr;unicode-bidi:isolate}
+
+/* MUSIC card (`2026-12-11.4`, from RISEN styles-2/3): cover, title, the sheet's DELETE ALL; buttons and bar are in styles.css */
+.tile.music .mtxt{min-width:0}
+.mhead{display:flex;align-items:center;gap:14px;padding-right:44px}
+.mart{flex:none;width:92px;height:92px;border-radius:14px;object-fit:cover;background:var(--field);box-shadow:var(--shadow)}
+.tile.music .mhead{flex-direction:column;align-items:stretch;gap:14px;padding-right:0}
+.tile.music .mhead:not(:has(.mart)){padding-right:44px}
+.tile.music .mart{width:100%;height:auto;aspect-ratio:1/1;border-radius:16px}
+.tile.music .mart+.mtxt .mname{font-size:34px}
+.mudelall{display:block;width:100%;margin-top:12px;border-color:var(--danger);color:var(--danger)}
+.mudelall[hidden]{display:none}
+html.ar .mname{text-transform:none}
+html.ar .tile.music .wtools{right:auto;left:4px}
+html.ar .mhead,html.ar .tile.music .mhead:not(:has(.mart)){padding-right:0;padding-left:44px}
+html.ar .tile.music .mhead{padding-left:0}
+.mctl,.mbar,.mtimes{direction:ltr}                                          /* back · play · next always read left to right, like every music app */

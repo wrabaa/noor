@@ -10,6 +10,7 @@ Started from RISEN release 2026-12-03.6. These files are RISEN's own, UNCHANGED,
 `db.js` is NOOR's own but exposes `RisenDB.getSettings / setSetting` so the card files work as they are.
 `app.js` = the Home (8 cards in TILES, order by `homeOrder`, minimize chevron, peek line), the Prayer sheet code (copied from RISEN app.js) and the Backup sheet.
 Once NOOR's look starts to change, these files will drift from RISEN: note here which ones were changed.
+- COPIED from RISEN `2026-12-11` (QIYAM edits marked in the file): `music.js`.
 - CHANGED from RISEN: `styles.css` (colours, .2 / .4), `quran.js` (.5 Juz mode, .18 Ramadan goal), `ramadan.js` (.18 Ramadan mode), `prayer.js` (.27 worldwide).
 
 ## Shared with RISEN (4 Dec, Siza)
@@ -25,6 +26,7 @@ RISEN's `qiyam/` page (repo wrabaa/risen, Siza's me.html, crescent in the tab ba
 3. Add a line to the log below. Commit, push.
 
 ## Log
+- `2026-12-11.4` MUSIC card (Siza: one player for QIYAM, one for the gym): `music.js` = a COPY of RISEN's music.js (artist QIYAM, `window.musicPause` / `musicPlaying` so RISEN's player and this one never play together). db.js v2: stores `songs` + `songdata` (not in the backup). Card + 'My songs' sheet copied from RISEN (app.js, index.html), shuffle setting `qiyamShuffle`, minimized card shows the song name, redraws in place (patchTile). Inside RISEN the loader tags these songs kind:'qiyam' in RISEN's stores, RISEN's gym player skips them. A new release never reloads while a song plays. Arabic: card title الصوتيات; controls stay left→right.
 - `2026-12-11.3` NO FLICKER every minute (Siza): the minute tick no longer rebuilds a whole card when only its text changed (prayer countdown): `patchTile` in app.js updates just the changed words/numbers in place (Arabic kept via I18N.tr); a card whose layout changed is still rebuilt.
 - `2026-12-11.2` Ramadan added to the red headline months (5 in all, Siza's choice; Ramadan is not one of the 4 sacred months).
 - `2026-12-11.1` Sacred months (Muharram, Rajab, Dhul-Qa'dah, Dhul-Hijjah): Hijri headline month name red italic + ★ (`paintHello` .sacred / .sacredstar in styles.css; i18n PAT rule for a month name on its own).

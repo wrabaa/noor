@@ -96,7 +96,13 @@ const AR = {
   'Back': 'رجوع', 'Back one': 'خطوة للخلف', 'Change place': 'غيّر الموضع', 'Read one more': 'قرأت المزيد', 'Count one': 'عُدّ واحدة', 'Delete': 'حذف',
   'Hold to reset the counter': 'اضغط مطوّلاً لتصفير العدّاد', 'New dhikr': 'ذكر جديد', 'One day earlier': 'يوم قبل', 'One day later': 'يوم بعد',
   'Open morning azkar': 'افتح أذكار الصباح', 'Open evening azkar': 'افتح أذكار المساء', 'Prayer times settings': 'إعدادات المواقيت', 'Take one back': 'أنقص واحدة',
-  'Tasabih list': 'قائمة التسابيح', 'Write your dhikr': 'اكتب ذكرك', 'How many times (e.g. 3)': 'كم مرة (مثلاً ٣)', 'Target (e.g. 100)': 'الهدف (مثلاً ١٠٠)', 'e.g. 5': 'مثلاً ٥'
+  'Tasabih list': 'قائمة التسابيح', 'Write your dhikr': 'اكتب ذكرك', 'How many times (e.g. 3)': 'كم مرة (مثلاً ٣)', 'Target (e.g. 100)': 'الهدف (مثلاً ١٠٠)', 'e.g. 5': 'مثلاً ٥',
+  // `2026-12-11.4` MUSIC card + My songs sheet
+  'Music': 'الصوتيات', 'Songs': 'الأغاني', 'No songs yet': 'لا أغاني بعد', 'No songs yet.': 'لا أغاني بعد.', 'Add your songs from the Files app': 'أضف أغانيك من تطبيق الملفات',
+  '+ ADD SONGS': '+ أضف أغاني', 'Your songs': 'أغانيك', 'Loading…': 'جارٍ التحميل…', 'Shuffle': 'عشوائي', 'Previous song': 'السابقة', 'Next song': 'التالية',
+  'Play': 'تشغيل', 'Pause': 'إيقاف مؤقت', 'My songs': 'أغانيّ', 'DELETE ALL SONGS': 'حذف كل الأغاني', 'DELETE ALL': 'حذف الكل', 'Delete this song?': 'حذف هذه الأغنية؟',
+  'All songs deleted': 'حُذفت كل الأغاني', 'Your own audio, kept on this phone only (not in the backup). Audio files up to 30 MB.': 'ملفاتك الصوتية، محفوظة على هذا الهاتف فقط (ليست في النسخة الاحتياطية). حتى 30 ميغابايت للملف.',
+  'Every song is deleted from this phone. Songs are not in the backup, so they cannot be restored from it.': 'تُحذف كل الأغاني من هذا الهاتف. الأغاني ليست في النسخة الاحتياطية، فلا يمكن استرجاعها منها.',
 };
 const AR_MONTH = { January: 'كانون الثاني', February: 'شباط', March: 'آذار', April: 'نيسان', May: 'أيار', June: 'حزيران', July: 'تموز', August: 'آب',
   September: 'أيلول', October: 'تشرين الأول', November: 'تشرين الثاني', December: 'كانون الأول',
@@ -112,6 +118,12 @@ const PAT = [
   [/^(\d+) times$/, (_, n) => n === '2' ? 'مرتان' : n + ' مرات'],
   [/^(\d+)\s+(.+?)\s+(\d+) AH$/, (_, d, m, y) => { const h = AR_HIJRI.find(x => x[0] === m); return d + ' ' + (h ? h[1] : m) + ' ' + y + ' هـ'; }],
   [/^(\d+) AH$/, (_, y) => y + ' هـ'],
+  [/^(\d+) songs? · Shuffle (on|off)$/, (_, n, o) => n + ' ' + (n === '1' ? 'أغنية' : 'أغاني') + ' · عشوائي ' + (o === 'on' ? 'مفعّل' : 'متوقف')],
+  [/^(\d+) songs?$/, (_, n) => n + ' ' + (n === '1' ? 'أغنية' : 'أغاني')],
+  [/^([\d.]+) MB$/, (_, n) => n + ' ميغابايت'],
+  [/^Adding (\d+) songs?…$/, (_, n) => 'جارٍ إضافة ' + n + '…'],
+  [/^Delete all (\d+) songs\?$/, (_, n) => 'حذف كل الأغاني (' + n + ')؟'],
+  [/^(\d+) added(.*)$/, (_, n, r) => 'أُضيف ' + n + (r ? ' · ' + (r.match(/(\d+) skipped/) ? r.match(/(\d+) skipped/)[1] + ' تم تخطيها (ملفات صوتية أقل من 30 ميغابايت فقط)' : '') : '')],
   [/^(\d+)\s+(.+)$/, (_, d, m) => { const h = AR_HIJRI.find(x => x[0] === m); return h ? d + ' ' + h[1] : _; }],
   [/^(Muharram|Rajab|Ramadan|Dhu.+)$/, (_, m) => { const h = AR_HIJRI.find(x => x[0] === m); return h ? h[1] : _; }],   // a sacred month on its own (red on the headline)
   [/^Expected (.+)$/, (_, d) => 'المتوقّع ' + arDate(d)],
