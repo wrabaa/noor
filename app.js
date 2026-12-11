@@ -345,6 +345,8 @@
     prayerCfg();
     drawHome();
     Music.load();
+    // `2026-12-11.5` (Siza: "it won't show updating or anything") after a new release has loaded, say so once
+    try{ const v=self.QIYAM_VERSION, was=localStorage.getItem('qiyam.ver'); if(v&&was&&was!==v) setTimeout(()=>toast('✓ QIYAM updated · '+v),600); if(v) localStorage.setItem('qiyam.ver',v); }catch(_){}
     autoLocate();
     setInterval(tickHome,30000);
     document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ tickHome(); autoLocate(); } });
