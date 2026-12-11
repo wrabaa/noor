@@ -1,6 +1,6 @@
 # QIYAM · songs (QIYAM app and the QIYAM page inside RISEN)
 
-Drop your own songs here (Suno, mp3 / m4a / wav) and they appear in QIYAM's **Music** card (in the QIYAM app AND in QIYAM inside RISEN) with a ☁ mark.
+Drop your own songs here (Suno: mp3 best; also m4a, wav, aac, flac, mp4) and they appear in QIYAM's **Music** card (in the QIYAM app AND in QIYAM inside RISEN) with a ☁ mark.
 
 **How:** on github.com open this folder → **Add file → Upload files** → drag the songs → **Commit changes**.
 About 1–2 minutes later: open QIYAM (or tap the crescent in RISEN) and the songs are in the list.
