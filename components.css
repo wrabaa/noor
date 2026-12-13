@@ -185,3 +185,31 @@ html.ar .tile.music .mhead{padding-left:0}
 .musave .icon{width:20px;height:20px}
 .musave.on{color:var(--volt)}
 .musaveall{width:100%;margin:2px 0 6px}
+
+/* `2026-12-14.1` THE MUSIC WAVE, three looks (fluid · particles · mesh) + the picker in the song sheet. Copied from RISEN styles-3.css; here in
+   components.css so QIYAM inside RISEN gets it too. Colour = each app's own accent (--volt: gold in QIYAM, lime in RISEN) */
+.mliq{position:relative;height:40px;margin:14px 0 8px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent)}
+.mliq>span{position:absolute;inset:0;display:block;transform:scaleY(.22);transition:transform .8s var(--ease,ease)}
+.mliq svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 3px var(--volt-glow,rgba(201,168,110,.4)))}
+.mliq path{fill:none;stroke:var(--volt);stroke-linecap:round;vector-effect:non-scaling-stroke}
+.mliq g{transform:translateX(0)}
+.mliq.on>span{transform:scaleY(1);animation:mbreath 3.2s ease-in-out infinite alternate}
+.mliq.on g{animation:mflow var(--t) linear infinite}
+.mliq.on g.rev{animation-direction:reverse}
+@keyframes mflow{to{transform:translateX(var(--p))}}
+@keyframes mbreath{0%{transform:scaleY(.7)}50%{transform:scaleY(1.08)}100%{transform:scaleY(.85)}}
+.mliq .wh,.mliq path.w{stroke:#fff}
+.mliq .dt{stroke:var(--volt);stroke-linecap:round;fill:none}
+.mliq .tri path{fill:var(--volt);stroke:none}
+.mliq.lk-particles>span,.mliq.lk-mesh>span{transform:none;opacity:.32;transition:opacity .8s var(--ease,ease)}
+.mliq.lk-particles.on>span,.mliq.lk-mesh.on>span{opacity:1;animation:none}
+.mliq.on .tw1{animation:mtwk 1.6s ease-in-out infinite alternate}
+.mliq.on .tw2{animation:mtwk 2.3s ease-in-out -.9s infinite alternate}
+@keyframes mtwk{from{opacity:.25}to{opacity:1}}
+.mulooks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+.mulk{display:flex;flex-direction:column;align-items:stretch;gap:4px;min-height:64px;padding:8px 6px 7px;border:1px solid var(--line);border-radius:14px;background:var(--field);color:var(--muted);font:600 11px/1.2 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;direction:ltr}
+.mulk .mliq{height:26px;margin:0}
+.mulk.on{border-color:var(--volt);color:var(--text)}
+.mulk:active{background:var(--press)}
+@media (prefers-reduced-motion:reduce){.mliq.on g,.mliq.on>span,.mliq.on .tw1,.mliq.on .tw2{animation:none}}
