@@ -108,7 +108,8 @@
         <div class="prow">${cols}</div>${trackHtml(now)}${S.settings.prayerLat!=null?`<div class="pwhere">📍 ${esc(placeLine())}</div>`:''}</div>`;
     }},
     {title:'Quran', cls:'quran', html(){ return Quran.tileHtml(); }},
-    {title:'Dhikr', cls:'dhikr', html(){ return Dhikr.tileHtml(); }},
+    {title:'Dhikr', label:'Tasabih', cls:'dhikr', html(){      // `2026-12-21.2` (Siza) shown as TASABIH (title 'Dhikr' stays: order / minimized are saved under it)
+ return Dhikr.tileHtml(); }},
     {title:'Asma al-Husna', cls:'asma', html(){ return Asma.tileHtml(); }},
     {title:'Fasting', cls:'fasting', html(){ return Fasting.tileHtml(); }},
     {title:'Week', cls:'week', html(){ return Week.tileHtml(); }},

@@ -5,7 +5,7 @@
 // TO ADD A TEXT: put its exact English (as it shows, before CSS upper-casing) in AR. A text with numbers goes in PAT.
 const AR = {
   // Home + cards
-  'Qiyam': 'قيام', 'QIYAM': 'قيام', 'Ramadan': 'رمضان', 'Prayer': 'الصلاة', 'Dhikr': 'الذكر', 'Quran': 'القرآن', 'Azkar': 'الأذكار', 'Tasbih': 'التسبيح',
+  'Qiyam': 'قيام', 'QIYAM': 'قيام', 'Ramadan': 'رمضان', 'Prayer': 'الصلاة', 'Dhikr': 'الذكر', 'Tasabih': 'التسابيح', 'Quran': 'القرآن', 'Azkar': 'الأذكار', 'Tasbih': 'التسبيح',
   'Days to Ramadan': 'يوماً على رمضان', 'DAYS': 'يوماً', 'DAY': 'يوم', 'LEFT': 'متبقّية', 'to go': 'يتبقّى', 'TO GO': 'يتبقّى',
   'Fajr': 'الفجر', 'Sunrise': 'الشروق', 'Dhuhr': 'الظهر', 'Asr': 'العصر', 'Maghrib': 'المغرب', 'Isha': 'العشاء',
   'Morning': 'الصباح', 'Evening': 'المساء', 'Open ›': '‹ افتح', 'Free count': 'عدّ حر', '✓ DONE': '✓ تمّ',
