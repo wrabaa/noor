@@ -113,7 +113,8 @@
     {title:'Fasting', cls:'fasting', html(){ return Fasting.tileHtml(); }},
     {title:'Week', cls:'week', html(){ return Week.tileHtml(); }},
     {title:'Qibla', cls:'qibla', html(){ return Qibla.tileHtml(); }},
-    {title:'Music', cls:'music', html(){       // `2026-12-11.4` QIYAM's own player (copy of RISEN's MUSIC card): play / pause / next / back / shuffle; the note button lists, adds and deletes songs
+    {title:'Music', label:'Zikir', cls:'music', html(){      // `2026-12-21.1` (Siza) the player is called ZIKIR on screen (title 'Music' stays: card order / minimized are saved under it)
+       // `2026-12-11.4` QIYAM's own player (copy of RISEN's MUSIC card): play / pause / next / back / shuffle; the note button lists, adds and deletes songs
       const m=Mu.state(), gear=`<div class="wtools"><button type="button" class="wgear" data-music="set" aria-label="Songs"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button></div>`;
       if(!m.ready) return gear+`<div class="mbody"><div class="sub">Loading…</div></div>`;
       if(!m.count) return gear+`<div class="mbody"><div class="mname">No songs yet</div><div class="sub">Add your songs from the Files app</div><button class="ghost madd" type="button" data-music="add">+ ADD SONGS</button></div>`;
@@ -189,7 +190,7 @@
     return TILES.slice().sort((a,b)=>pos(a)-pos(b));
   }
   const GRIP='<svg class="icon grip" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg>';
-  const arrHtml=(t,i)=>`<article class="tile min arr" data-tile="${t.title}"><div class="tile-head"><b>${String(i+1).padStart(2,'0')}</b>${t.title}${GRIP}</div></article>`;
+  const arrHtml=(t,i)=>`<article class="tile min arr" data-tile="${t.title}"><div class="tile-head"><b>${String(i+1).padStart(2,'0')}</b>${t.label||t.title}${GRIP}</div></article>`;
   function startArrange(){ if(arranging) return; arranging=true; drawHome(); if(navigator.vibrate) try{navigator.vibrate(15)}catch(_){} }
   async function endArrange(){
     const order=[...document.querySelectorAll('#tiles [data-tile]')].map(a=>a.dataset.tile);
@@ -250,8 +251,8 @@
   function tileHtml(t,i){
     const min=collapsed(t), chev=`<button type="button" class="tchev" data-chev="${t.title}" aria-label="${min?'Show':'Minimize'} ${t.title}" aria-expanded="${!min}">${CHEV}</button>`;
     if(min){ let mini=''; const pk=peekOf(t); if(pk) mini=`<span class="tpeek${pk.red?' red':''}${pk.center?' center':''}">${pk.html}</span>`;
-      const html=`<article class="tile min" data-tile="${t.title}"><div class="tile-head"><b>${String(tileNo(i)).padStart(2,'0')}</b>${t.title}${chev}${mini}</div></article>`; tileSaid[t.title]=tileText(html); return html; }
-    const h=t.html(), head=`<div class="tile-head"><b>${String(tileNo(i)).padStart(2,'0')}</b>${t.title}${chev}</div>`;
+      const html=`<article class="tile min" data-tile="${t.title}"><div class="tile-head"><b>${String(tileNo(i)).padStart(2,'0')}</b>${t.label||t.title}${chev}${mini}</div></article>`; tileSaid[t.title]=tileText(html); return html; }
+    const h=t.html(), head=`<div class="tile-head"><b>${String(tileNo(i)).padStart(2,'0')}</b>${t.label||t.title}${chev}</div>`;
     const html=`<article class="tile${t.cls?' '+t.cls:''}" data-tile="${t.title}">${head}<div class="tile-body">${h}</div></article>`;
     tileSaid[t.title]=tileText(html); return html;
   }
