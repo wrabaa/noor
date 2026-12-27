@@ -76,7 +76,7 @@ const Prayer=(()=>{
     let d=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12);
     const mag=times(now,place,offs).maghrib; if(now.getHours()*60+now.getMinutes()>=mag) d=new Date(d.getTime()+864e5);
     d=new Date(d.getTime()+(Number(adj)||0)*864e5);
-    try{ const p=new Intl.DateTimeFormat('en-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}).formatToParts(d), g=t=>(p.find(x=>x.type===t)||{}).value;
+    try{ const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).formatToParts(d), g=t=>(p.find(x=>x.type===t)||{}).value;
       return g('day')+' '+g('month')+' '+String(g('year')).replace(/\s*AH$/i,'')+' AH'; }catch(e){ return ''; }
   }
   return {NAMES,LABEL,DEF,times,next,left,clock,hijri,METHODS,region,config,HANAFI_AUTO,get cfg(){ return CFG; }};

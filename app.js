@@ -351,10 +351,19 @@
     const a=document.createElement('a'); a.href=URL.createObjectURL(file); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   };
   $('bkImport').onclick=()=>$('bkFile').click();
+  // `2026-12-27.1` a damaged file is refused: every saved setting the cards read must have the right shape (empty = fine, unknown names = left alone)
+  const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v), isNum=v=>v!==''&&Number.isFinite(Number(v));
+  const listOf=ok=>v=>Array.isArray(v)&&v.every(ok), mapOf=ok=>v=>isObj(v)&&Object.values(v).every(ok);
+  const isStr=v=>typeof v==='string', SHAPE={
+    homeOrder:listOf(isStr), homeCollapsed:listOf(isStr), tasbihList:listOf(isObj), azkarMine:listOf(isObj),
+    prayLog:mapOf(listOf(isStr)), prayerOffsets:mapOf(isNum), fastLog:isObj, ramadanLog:mapOf(isObj), weekLog:mapOf(isObj), azkarLog:isObj, quranDay:isObj,
+    prayerLat:isNum, prayerLon:isNum, prayerHijri:isNum, quranPage:isNum, quranGoal:isNum, quranGoalJuz:isNum, quranKhatmas:isNum, tasbihCount:isNum };
+  const soundBackup=s=>Object.entries(s).every(([k,v])=>v==null||!Object.hasOwn(SHAPE,k)||SHAPE[k](v));
   $('bkFile').onchange=async e=>{
     const f=e.target.files[0]; e.target.value=''; if(!f) return;
     let d; try{ d=JSON.parse(await f.text()); }catch(_){ return toast('This is not a QIYAM backup file'); }
     if(!d||(d.app!=='qiyam'&&d.app!=='noor')||!d.settings||typeof d.settings!=='object') return toast('This is not a QIYAM backup file');
+    if(!soundBackup(d.settings)) return toast('This backup file is damaged. Nothing was changed.');
     if(!(await ask({title:'Restore this backup?',text:'Everything in QIYAM on this phone is replaced by the file.',ok:'RESTORE',danger:true}))) return;
     await RisenDB.replaceAll(d.settings); S.settings=await RisenDB.getSettings(); closeBackup(); renderHome(); toast('Restored'); I18N.sync(S.settings.lang);
   };

@@ -91,7 +91,7 @@ const AR = {
     'يحفظ قيام كل شيء على هذا الهاتف فقط. احفظ نسخة احتياطية من وقت لآخر (في الملفات / iCloud)، واستعملها للاسترجاع على هاتف جديد.',
   'SAVE BACKUP FILE': 'حفظ نسخة احتياطية', 'RESTORE FROM FILE': 'استرجاع من ملف', 'Restore this backup?': 'استرجاع هذه النسخة؟',
   'Everything in QIYAM on this phone is replaced by the file.': 'كل ما في قيام على هذا الهاتف سيُستبدل بمحتوى الملف.', 'RESTORE': 'استرجاع',
-  'Restored': 'تمّ الاسترجاع', 'This is not a QIYAM backup file': 'هذا ليس ملف نسخة احتياطية لقيام',
+  'Restored': 'تمّ الاسترجاع', 'This backup file is damaged. Nothing was changed.': 'ملف النسخة الاحتياطية تالف. لم يتغيّر شيء.', 'This is not a QIYAM backup file': 'هذا ليس ملف نسخة احتياطية لقيام',
   // buttons read by VoiceOver
   'Back': 'رجوع', 'Back one': 'خطوة للخلف', 'Change place': 'غيّر الموضع', 'Read one more': 'قرأت المزيد', 'Count one': 'عُدّ واحدة', 'Delete': 'حذف',
   'Hold to reset the counter': 'اضغط مطوّلاً لتصفير العدّاد', 'New dhikr': 'ذكر جديد', 'One day earlier': 'يوم قبل', 'One day later': 'يوم بعد',
